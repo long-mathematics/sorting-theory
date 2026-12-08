@@ -1,0 +1,114 @@
+\subsection{A necessary four-element antichain near the minima}
+For this consequence we allow arbitrary width. First remove forced initial
+minima as in Section 1. In what follows all predecessor sets are taken in
+the resulting poset.
+
+\paragraph{Proposition.}
+In any counterexample at least one of the following must occur.
+\begin{enumerate}
+\item A four-element antichain contains a point with at most two strict
+predecessors.
+\item The majority order starts \(b,a,x,y\), where \(b,a\) are the
+two minima and \(D(x)=D(y)=\{b\}\). The set
+\(\min(P-\{b,a,x,y\})\) contains four distinct points whose strict
+predecessor sets, in abbreviated set notation, are
+\[
+ bax,\quad bax,\quad bay,\quad bay.
+\]
+In particular these four points are an antichain.
+\end{enumerate}
+
+\paragraph{Proof.}
+Suppose neither condition holds. Every antichain of points incomparable
+with a minimal point has size at most two. This is enough for all the
+width arguments at the first, minimal pivot. Thus the forced configuration
+\(b,a,x,y\) of the fork lemma exists, with \(x\) beating \(y\).
+
+Call a set \emph{restricted} if it contains a point with at most two
+strict predecessors. No four-element antichain can contain a
+restricted subset. Repeat the adaptive search subject to three changes.
+An advance is made only when the retained set is restricted, so that
+at most three points are available in the next state. At a quadratic
+leaf discard \(E_I\) on account of a larger marked ideal \(J\) only
+when there are at least three available marked choices after \(J\)
+and the choices form a restricted set. A fourth point would form
+a forbidden antichain with three of the available choices.
+
+At a greatest-element leaf require \(C-\{g\}\) to be restricted.
+These two retained points are both incomparable with every member
+of \(S-L\), so \(S-L\) is a chain. They both belong to \(\min(P-S)\),
+so this set has size at most three. When it has size three, adjoining
+the greatest point of \(S\) cannot give an antichain. This proves
+the width bounds needed in the greatest-element argument, including
+the existence of a choice above that greatest point.
+
+\paragraph{Two additional steps.}
+The first occurs with \(L=bax\), \(C=\{y,w,t\}\) in that relative
+majority order and \(D(w)=D(t)=bax\). Inspect the minimal points
+after removing \(baxy\), other than \(w,t\). Each has strict
+predecessor set \(by,bay,bxy\) or \(baxy\), since it requires \(y\).
+
+If none has predecessor set \(by\) or \(bay\), keep the original six
+marks. Then an exterior step requires \(w\) or \(t\) already present,
+or all of \(bxy\) already present. Indeed an exit without \(w,t\)
+requires \(y\), and prior to \(x\) would require an additional point
+with predecessors \(by\) or \(bay\).
+
+Otherwise choose \(z\) with predecessor set \(by\) or \(bay\).
+If \(D(z)=by\), no other point is minimal after \(baxy\) besides
+\(w,t,z\), by restriction at \(z\). If \(D(z)=bay\), an additional
+point with predecessors \(by\) would also violate the restriction,
+and a second point with predecessors \(bay\) gives the second
+alternative of the proposition. Indeed the original majority prefix
+was \(b,a,x\), and \(y\) was the first of \(C\), hence fourth.
+
+Mark \(z\) and test its three positions relative to \(w,t\).
+If \(D(z)=by\), the usual support rule applies. If \(D(z)=bay\),
+there may be further minimal points after \(baxy\). In this case
+allow an exterior step whenever a label among \(w,t,z\) is present
+or all of \(bxy\) is present. This covers all exits, since the
+remaining newly minimal points require both \(x\) and \(y\).
+
+The second additional step uses the relative order \(b,a,x,y,w,t,z\)
+among the seven marked points, with
+\[
+ D(w)=D(t)=bax,\qquad D(z)=bay.
+\]
+After deleting \(baxw\) instead, \(y,t\) are available. Since \(y\)
+has only one predecessor, at most one more point \(j\) is available.
+Any such point has \(D(j)=baxw\), as it was unavailable after \(bax\)
+and lies above \(w\). Test the case of no \(j\), and each of its three
+possible positions after \(w\) relative to \(t,z\).
+Mark the original seven points and \(j\) if present.
+
+A first exterior step requires at least one of the present labels
+among \(t,z,j\), or all of \(bxy\). In fact without these labels
+and without all of \(bxy\), the preceding support rule requires
+\(w\) already present. Since \(D(w)=bax\), this means \(y\) is still
+missing. The deleted set is then \(baxw\), where every available
+point is marked, a contradiction.
+
+For these four leaves we additionally use the following inequalities
+for incomparable marked ideals \(I,J\). Write \(H=I\cap J\) and
+\(K=I\cup J\). Then
+\[
+ F_K F_H\ge F_I F_J,\qquad
+ E_K F_H\ge E_I F_J,\qquad E_K F_H\ge E_J F_I.
+\]
+The first inequality results by successive applications of deletion
+monotonicity along any legal order of \(I-H\), starting once at \(H\)
+and once at \(J\). The others follow from it since the chance of an
+exterior step can only increase when more marked points are removed.
+If \(E_H\) is identically zero by the support conditions, also use
+\[
+ E_K F_H\ge E_I F_J+E_J F_I .
+\]
+Indeed the exterior points available at \(I\) and \(J\) are disjoint,
+as any common one would be available at \(H\). Thus
+\(E_K/F_K\ge E_I/F_I+E_J/F_J\) by deletion, proving the inequality.
+
+The file \texttt{rectangle\_check.py} verifies the resulting tree from
+\texttt{rectangle\_weights.json} with the same integer sign tests as in
+the fork lemma. It checks 345 polynomial combinations, 53 ordinary
+advances, 10 greatest-element leaves and two additional steps.
+This proves the proposition.

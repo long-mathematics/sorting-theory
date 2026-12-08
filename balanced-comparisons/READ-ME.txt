@@ -1,0 +1,94 @@
+BALANCED COMPARISONS   |   RESEARCH DRAFT   |   8 DECEMBER 2026
+
+The unrestricted 1/3–2/3 conjecture remains unresolved in this work.
+The included arguments are proposals for independent mathematical review.
+No publication or priority claim is made.
+
+START HERE
+
+1. Read papers/width-three.pdf. Sections 1–6 give the proposed
+   computer-assisted proof for every finite nonchain of width at most
+   three. Section 7 proves additional restrictions in arbitrary width.
+   The main theorem depends on the elementary two-minimum deletion
+   inequality and the two certificate families below. None of the
+   companion papers is needed for the main theorem.
+
+2. Run the supplied checks from this directory with Python 3.11 or later.
+
+       python3 -I -S -B verify_all.py
+
+   This needs only the standard library. It runs the primary checkers,
+   separately implemented replays of the main computations, and the
+   additional tests. It stops on the first failed command. The transcript
+   in verified.txt is from a clean run. To check only the main theorem,
+   run the following two commands.
+
+       python3 -I -S -B verify/check.py
+       python3 -I -S -B verify/adaptive_check.py
+
+   check.py uses weights.json. It covers 54 parameter cases and 6,309
+   linear combinations. adaptive_check.py uses adaptive_weights.json.
+   It checks one initial case, 55 expansions, 10 applications of the
+   greatest-element lemma and 354 quadratic combinations. Its three
+   counts are printed in the order [354, 55, 10].
+
+3. Review the counting arguments separately from the certificates.
+   In particular, check equations (2)–(7), the coverage of choices
+   when advancing the list C, and the support conditions on the E_I.
+   The scripts verify the algebra and case trees. They do not formally
+   prove the mathematical translation from posets into those systems.
+   replay.py reconstructs the linear systems one column at a time.
+   adaptive_replay.py tests the quadratic forms by evaluation on basis
+   vectors and their pairwise sums. These second implementations share
+   the certificates and the mathematical plan.
+
+4. The three extra tests locality_check.py, front_check.py and
+   rectangle_check.py concern only Section 7. The last two have their
+   own JSON certificates and second implementations. The examples.py
+   script separately counts actual extension words in 1,284 small
+   examples. That test is a consistency check, independent of the
+   proof's coverage of arbitrarily large posets.
+
+COMPANION PAPERS
+
+The leading minimum
+
+   winner.pdf proves that the leading minimum is first with probability
+   greater than 1/3 if all comparisons between minima are unbalanced.
+   It uses first-rates.pdf and harmonic-ranks.pdf. The last of these
+   gives matching exponential growth bounds for marked minima.
+   second-minimum.pdf and coupons.pdf restrict the position of the
+   second minimum. The latter uses coupon-check.py. A short argument
+   for exactly three minima appears in three-minima.pdf.
+   marked.pdf treats subsets of minima with other minima unrestricted.
+   Its last section uses odds.pdf and hitting.pdf.
+   See also the arithmetic checks in winner-check.py and second-check.py.
+
+Local restrictions in arbitrary width
+
+   boundary.pdf proves a local criterion using a separate certificate
+   in verify/boundary. It needs only two maxima and two minima at the
+   indicated comparison cut, without a global width assumption.
+   hitting.pdf bounds the probability of winning several comparisons
+   at once. cutoff.pdf uses this and the harmonic-ranks argument to
+   bound the size of the earlier ideal when the later set has at most
+   three minima. See also first-rates.pdf for the deletion lemma.
+
+Related tools
+
+   odds.pdf gives a convexity inequality for the first point in a
+   marked set. flow.pdf and one-sided.pdf give consequences of the
+   harmonic-ranks argument for consecutive comparisons and for
+   comparisons in which one point is minimal.
+
+SOURCES AND REGENERATION
+
+The sources directory inside this archive contains LaTeX for the papers.
+Run pdflatex twice there on the file matching a PDF name. The other .tex
+files are included by width-three.tex. The optional *_generate.py files
+and --generate mode of check.py use NumPy and SciPy to suggest weights.
+They are unnecessary for verification. If experimenting with generation,
+work in a copy since some generators write new JSON files. Results of
+floating-point optimization have no role in accepting a certificate.
+
+SHA256SUMS covers the extracted files apart from the checksum list itself.

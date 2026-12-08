@@ -1,0 +1,29 @@
+\paragraph{A consequence without any width bound.}
+Suppose a poset without a balanced pair has exactly two minima \(b,a\),
+and the majority order starts \(b,a\). Suppose the number \(k\) of points
+whose strict predecessor set is exactly \(\{b\}\) is two or three.
+Let \(x\) be the first of those points in majority order. Then
+\[
+ \big|\min(P-\{a,b,x\})\big|\ge k+1.
+\]
+In particular when \(k=3\) and the width is four, all four possible
+positions in this set of minimal points are occupied.
+
+To prove the bound, write the \(k\) points in majority order as \(x,y\)
+or \(x,y,z\). If the conclusion fails, the minimal points after
+deleting \(a,b,x\) are precisely \(y\), also \(z\) if present, and
+at most one further point \(u\). If present its predecessor set
+is among \(a,ba,bx,bax\), in abbreviated set notation. Indeed it is a
+nonempty ideal of \(\{b,a,x\}\) distinct from \(\{b\}\).
+Use the marked ideal consisting of \(a,b,x\) and these remaining minima.
+Test all relative majority orders obtained by inserting \(u\), when
+present, into the list beginning \(x,y\) or \(x,y,z\), after \(x\)
+if \(x\in D(u)\). This also allows \(u\) before \(x\) when legal.
+
+The definitions of \(F_I,E_I\) and the inequalities
+\(\mathrm{(F1)}\) and \(\mathrm{(F2)}\) in the fork lemma apply unchanged.
+Set \(E_I=0\) when \(I\) contains none of the minimal points after
+\(a,b,x\). No restriction on the width is used. The checker
+\texttt{front\_check.py} verifies the 26 integer combinations supplied
+in \texttt{front\_weights.json}, each with nonpositive coefficients
+and a strictly negative coefficient of \(E_D^2\). This proves the bound.

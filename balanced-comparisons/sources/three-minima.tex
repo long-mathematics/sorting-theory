@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad THREE MINIMA}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}When there are exactly three minima\par}
+\medskip
+
+\textbf{Proposition.} Suppose a finite poset has exactly three minimal elements \(A,B,C\), and all three comparisons among them are unbalanced in a uniform linear extension. Then the first of them in the majority order has probability greater than \(8/15\) of appearing first in the extension.
+
+In particular, the branch \(p_0\le8/15\) of \emph{The second minimum and the majority order} requires at least four minimal elements. With just two minima the first probability already exceeds \(2/3\).
+
+\sub{Prefix inequalities}
+Label the minima in majority order \(A,B,C\). Their first probabilities \(a,b,c\) decrease in that order by the comparison bound of \emph{First probabilities and balanced pairs}. In particular \(b,c<1/3\) since each loses to \(A\). Let \(u,v,w\) be the probabilities of the respective initial words \(AB,AC,BC\). Reversing either letter pair leaves its probability unchanged. By deletion monotonicity, \(v\ge ac\) and \(w\ge bc\), so \(u\le b-w\le b(1-c)\).
+
+If \(C\) is first and neither \(A\) nor \(B\) is second, the chance of \(B\) next is at least \(b\). Similarly after \(A\) and a second point outside \(\{B,C\}\), the chance of \(C\) next is at least \(c\). Counting disjoint events gives
+\[
+\begin{aligned}
+ 1/3>\PP(B\bef A)&\ge b+w+b(c-v-w)\ge b(1+2c-bc-v),\\
+ 1/3>\PP(C\bef B)&\ge c+v+c(a-u-v)\ge c[1+a-b(1-c)]+(1-c)v.
+\end{aligned}
+\]
+Multiply the first inequality by \(1-c\) and the second by \(b\) and add, cancelling \(v\). Substituting \(a=1-b-c\) yields
+\[
+ F(b,c):=b(2+9c-9c^2-9bc+6bc^2)-1+c<0.
+\]
+Also \(b+w\ge b(1+c)\), and using \(v\ge ac\) in the second bound gives
+\[
+ b(1+c)<1/3,\qquad G(b,c):=c(3-3b-3c+2bc+c^2)<1/3 .
+\]
+
+\sub{Contradiction if \(a\le8/15\)}
+Assume \(b+c\ge7/15\). On the square \(0\le b,c\le1/3\), differentiation shows that \(F\) increases in both coordinates, while \(G\) decreases in \(b\) and increases in \(c\). All decimals below are exact rationals.
+
+Since \(1/3>b(1+c)\ge b(22/15-b)\), and the right side increases with \(b\), we have \(b<.282\), hence \(c>.184\). If \(b\le.275\), then
+\[
+ G(b,c)\ge G(.275,7/15-.275)=577001/1728000>1/3.
+\]
+Thus \(b>.275\). If \(b\ge.277\), then \(F(b,c)\ge F(.277,.184)>.0008\). Otherwise \(c\ge7/15-b>.189\), so \(F(b,c)\ge F(.275,.189)>.0059\). Both contradict \(F<0\). \fin
+\end{document}

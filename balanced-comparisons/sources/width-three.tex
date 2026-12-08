@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.99in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A computer-assisted argument for the 1/3--2/3 conjecture through width three}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons through width three}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\prec}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\ds}{\downarrow}
+\newcommand{\pos}{\operatorname{pos}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Balanced comparisons through width three\par}
+{\large\color{teal}A computer-assisted argument for a special case of the \(1/3\)--\(2/3\) conjecture\par}
+\medskip
+
+\textbf{Proposed theorem.} Every finite partially ordered set of width at most three that is not a chain contains two elements whose two relative orders each occur in at least one third of its linear extensions.
+
+The width of a poset is the largest cardinality of an antichain. This argument has no bound on the number of elements, height, or degree of incomparability. It does not resolve the conjecture for arbitrary width. The combinatorial reductions and the accompanying certificate verifiers are supplied for review. No claim of priority is intended.
+
+\section{What a counterexample would have to look like}
+Let \(P\) be a counterexample. Use \(<\) for its partial order and \(s\bef t\) for the event that \(s\) precedes \(t\) in a uniform random linear extension. Say \(s\) \emph{beats} \(t\) when \(\PP(s\bef t)>2/3\). Every pair has a winner. If \(s\) beats \(t\) and \(t\) beats \(w\), then \(\PP(s\bef w)>1/3\), hence \(s\) beats \(w\). Thus beating is a total order extending \(P\), called the majority order. For any element \(w\), \(D(w)\) is its set of strict predecessors in \(P\).
+
+Delete a unique minimum whenever one exists. It comes first in every extension and its removal preserves all remaining comparison probabilities. This cannot turn a nonchain into a chain. After these deletions there are two or three minima.
+
+For a \emph{pivot} \(w\), let \(S\) be the set beating \(w\), \(h=|S|\), and \(T\) the elements that lose to \(w\) and are incomparable with it. Thus \(S\) is an order ideal containing \(D(w)\). Removing \(S\) leaves \(w,T\) and the strict successors of \(w\). We will always have \(h>0\) and all maxima of \(S\) incomparable with \(w\). In particular both \(S\)'s maxima and \(T\)'s minima have cardinality at most two.
+
+\textbf{Proof plan.} Choose the last minimum in majority order as pivot. Sections 2--4 show that exactly one element beats it. This forces an initial configuration with two minima, one of which has two successors with no other predecessors. Section 5 rules out this configuration by exposing a few more points at a time. Section 6 records the verification procedure. Section 7 explains how the proof also covers some posets of arbitrary width. There is no induction hypothesis on smaller posets.
+
+\textbf{Why the search is finite.} The first calculation treats all large values of \(h\) at once by bounds on the probabilities of initial segments. The second calculation tracks only the current initial segment of the majority order and the minimal points left after it. For each such configuration it either proves a contradiction or checks all possible next steps. The supplied finite tree certifies termination.
+\newpage
+\section{Prefix counts}
+Write \(e(H)\) for the number of linear extensions of an induced poset \(H\). If \(u,v\) are distinct minima of \(H\), Fishburn's inequality for the filters \(H-u,H-v\) [1] gives
+\[
+ e(H)e(H-\{u,v\})\ge \frac{|H|}{|H|-1}e(H-u)e(H-v).
+\]
+After division by \(e(H)e(H-v)\), this says that the probability that \(u\) comes first cannot decrease when another minimum is deleted. We use this fact repeatedly and also in dual form for last probabilities. Given a legal prefix, the suffix is uniform on the remaining poset. Conditional on its set, a prefix is uniform in its internal order and independent of the suffix, since all prefix orders have the same completions.
+
+Write \(r>0\) for the probability that the first \(h\) elements form \(S\), and \(z\) for the mass of this event followed immediately by \(w\). The minima of \(P-S\) other than \(w\) are precisely the minima of \(T\). Call these \(u,v\) temporarily, with first probabilities \(d,e\) in \(P-S\). Missing labels have probability zero and events requiring a missing label are empty. Then
+\[
+ z=r(1-d-e),\qquad
+ \PP(u\bef w)\ge rd(1+e),\qquad \PP(v\bef w)\ge re(1+d). \tag{1}
+\]
+After prefix \(S\), count a first \(u\) or initial \(v,u\), applying the deletion bound, and exchange the labels for the other inequality.
+
+Let \(R_D\) be the rank of the last point of \(D(w)\) in a uniform order of \(S\), or zero if there is none. Put \(H=h-\EE R_D\). Moving \(w\) from immediately after \(S\) into each earlier slot after \(D(w)\) gives a disjoint event of mass \(Hz\). These moves are reversible, and \(w\) has no successor in \(S\).
+
+\subsection{A greatest element in the earlier ideal}
+Suppose \(g=\max S\) and \(H\ge2\). Then \(Hz\le\PP(w\bef g)<1/3\), so \(z<1/6\). Put \(s=\PP(g\bef w)>2/3\). If \(T\) has at most one minimum, \(g\bef w\) requires either that minimum before \(w\), or prefix \(S,w\), impossible. Otherwise name the two minima so that \(g<u\), using width at most three on \(g,u,v,w\).
+
+Put \(t=re\). Immediately after \(g\) appears before \(w\), all of \(S\) is gone and \(u\) has just become available. Its chance of coming next is at least \(d\) by deletion from \(P-S\). Also count the disjoint prefix \(S,v,u\). If \(g\bef w\) but \(S\) is not the prefix set, \(v\) must precede \(g\). Using (1) gives
+\[
+ d(s+t)<1/3,\qquad s-r+t(1+d)<1/3.
+\]
+Thus \(d(2+3t)<1\) and \(r>1/3+t(1+d)\). Multiplying the latter inequality by \(1-d\) and using \(r(1-d)=t+z<t+1/6\) yields \((1-2d)/6<td^2\). But \((1-2d)/6>td/2\) and \(d<1/2\), a contradiction.
+\newpage
+\section{Two maxima and early exits}
+Let \(X,Y\) be the maxima of \(S\), with \(\PP(X\bef Y)<1/3\). Write \(\alpha\) for the probability of \(X\bef Y\) in a uniform extension of \(S\) alone, equivalently that \(Y\) comes last. Every minimum of \(T\) lies above at least one of \(X,Y\). If there are two such minima, each maximum is below at least one of them. Otherwise three points incomparable with \(w\) would be pairwise incomparable. Match injectively so that \(X<u\) and \(Y<v\) when present.
+
+Look at the first element outside \(S\). Either \(S\) has been completed, of mass \(r\), or that first outsider is \(w,u,v\) before completion. Denote these last three masses and events by \(B,U,V\), respectively. Thus \(r+B+U+V=1\). Event \(U\) requires \(X\) present and \(Y\) absent when \(u\) appears. The reverse holds for \(V\). Define
+\[
+ \begin{array}{ll}
+ C=\PP(B,\ X\bef w), &G=\PP(B,\ Y\bef w),\\
+ L=\PP(U,\ w\bef Y), &M=\PP(V,\ w\bef X).
+ \end{array}
+\]
+Use \(f=1/3\). Besides \(U\ge L,\ V\ge M\), we have
+\[
+ B-C+M=\PP(w\bef X)<f,\qquad B-G+L=\PP(w\bef Y)<f. \tag{2}
+\]
+On the part of \(V\) outside \(M\), the appearance of \(X\) finishes \(S\) before \(w\). At this instant \(u\), if present, has just become available and its chance of coming next is at least \(d\). These histories, those from \(U\), and those counted in (1) are disjoint. Thus
+\[
+ U+rd(1+e)+d(V-M)<f,\qquad V+re(1+d)+e(U-L)<f. \tag{3}
+\]
+
+\subsection{Unfinished chains}
+Write \(\ds X=\{i\in S:i\le X\}\). In Sections 3--4 take \(w\) minimal, so \(S\) has width at most two. In particular the elements outside \(\ds X\) form a chain, since they are incomparable with \(X\).
+
+Put \(k=|\ds X|\), \(n=h-k\), \(j=|\ds Y|\), \(n'=h-j\). Thus \(n+n'\le h\). In a uniform order of \(S\), the probability that at least \(i\) points follow \(X\) is at most \(\alpha^i\). Indeed, delete the last points one at a time. As long as \(X\) remains, its chance of being last is at least \(1-\alpha\). Thus for its mean rank \(R_X\),
+\[
+ h-R_X\le\alpha/(1-\alpha),\qquad h-R_X\le n/2. \tag{4}
+\]
+For the second inequality, given the other points in order, the allowed ranks for the maximal \(X\) form a final interval starting at rank at least \(k\).
+\newpage
+\subsection{Bounding the mass of early exits}
+Let \(p_i\) be the mass of prefixes of length \(h-i\) consisting of elements of \(S\) and containing \(X\), with \(p_0=r\). For \(1\le i\le n\), write \(a_i,u_i\) for the masses of these prefixes followed immediately by \(w,u\), respectively. Since \(Y\) is missing, \(v\) is unavailable. The only remaining possibility is another point of \(S\). Its mass is at most \(\alpha p_{i-1}\). Indeed, conditional on each larger prefix set \(J\) counted in \(p_{i-1}\), its final point must be different from \(X\) for this transition. By dual deletion from \(S\), that probability is at most \(\alpha\). Consequently
+\[
+ p_i\le a_i+u_i+\alpha p_{i-1},\quad
+ u_i\le d p_i,\quad \sum_{i=1}^n a_i=C,\quad \sum_{i=1}^n u_i=U.
+\]
+Here deletion of any remaining members of \(S\) raises the first probability of \(u\) whenever it is already available. Summing, and separately iterating the bound, yields
+\[
+ (1-\alpha)U\le d(U+C+\alpha r), \qquad
+ U\le\frac{d(\alpha r+C)}{1-d}\sum_{\ell=0}^{n-1}\left(\frac{\alpha}{1-d}\right)^\ell . \tag{5}
+\]
+In the iteration, each \(a_i\) uses at most \(n\) terms of this geometric sum. The same results hold for \(G,V,e,1-\alpha,n'\) in place of \(C,U,d,\alpha,n\). The argument does not require the unfinished sets to be chains.
+
+\subsection{Uniform insertion}
+Stop before the first point outside \(S\cup\{w\}\), or at termination. If \(w\) is in this prefix, denote the other prefix points by \(I\). Given \(I\) and the suffix, each order of \(I\) together with a legal insertion slot after \(D(w)\) has the same probability. In particular, when averaging over orders of \(I\), one must count slots before normalizing.
+
+The part \(I=S\) has mass \((1+H)z\), of which \(Hz\) lies in \(B\). The contribution to \(C\) from that part is at most \((h-R_X)z\), by counting slots after \(X\) before the end. Proper prefixes of this type have total mass \(B-Hz\). They can contain at most one of \(X,Y\). Write \(P_X,P_Y\) for the respective masses containing them. We have
+\[
+ P_X+P_Y\le B-Hz,\quad
+ \alpha r+U+C<f,\quad
+ \alpha r+U+H_X z+P_X<f, \tag{6}
+\]
+where \(H_X=\EE_S[\mathbf1_{\{X\bef Y\}}(h-R_D)]\). Both comparison bounds count disjoint events forcing \(X\bef Y\). In the second bound \(H_X z\) comes from the earlier legal slots on orders of \(S\) ending in \(Y\).
+\newpage
+\section{The first pivot is minimal}
+Choose \(w\) last among the minima in majority order. Then \(h\ge1\), \(H=h\), and \(H_X=\alpha h\) when there are two maxima. Suppose \(h\ge2\). Section 2 rules out a greatest element. We give the exact system for the remaining case.
+
+In a proper \(I\) containing \(X\), the mean rank of \(X\) in the uniform order of \(I\) is at least \((|I|+k)/2\) by the final-interval argument. All \(|I|+1\) slots for \(w\) are legal, so the chance of \(X\bef w\) is at most \(c_n=(n+1)/(2h)\). Thus
+\[
+ C\le c_n P_X+\min\{n/2,\alpha/(1-\alpha)\}z . \tag{7}
+\]
+Use the analogous bound for \(G\). Since \(c_n,c_{n'}\le1/2\) and \(n+n'\le h\), we get \(2(C+G)\le B\), and then (2) gives \(B<4/9\).
+
+\textbf{Certificate for \(h\ge11\).} Use the identity for \(z\) from (1), (2), (3), \(L\le U,\ M\le V,\ 2(C+G)\le B\), and the first bound of (5) on both sides. Also use \(B\ge11z\) and \(\alpha(r+11z)+U<f\), weakening (6). These inequalities are independent of the actual size.
+
+\textbf{Sizes 5 through 10.} Use \(h\) in place of 11, add (7) with \(P_X\le B-hz\) and the finite bound in (5) on both sides. Loop over \(1\le k<h\), using \(h-k\) as a lower bound on \(j\). Increasing \(n'\) weakens the bounds. Since either maximum can be inserted last, \(1/h\le\alpha\le1-1/h\).
+
+\textbf{Sizes 2 through 4.} Use exact \(k,j<h\) with \(k+j\ge h\), adding (6) with \(P_X,P_Y\) replaced by the lower bounds \((C-nz/2)/c_n,(G-n'z/2)/c_{n'}\). If \(k+j=h\), the principal ideals are disjoint with no cross relations, so uniform shuffling gives \(\alpha=j/h\). For \((h,k,j)=(3,2,2)\) use symmetry, \(\alpha=1/2\).
+
+For \((3,2,1)\), \(S\) consists of a two-point chain ending at \(X\) and an isolated \(Y\). The three orders give \(h-R_X=1/3,\ h-R_Y=1\). Here the full-prefix contributions are exact since all slots are legal. Thus \(G\ge z,\ C\ge z/3,\ 3C\le B-2z\). Further \(M\ge zV\), since after an early \(v\), \(w\) may come next with probability at least its original first probability, itself at least \(z\) by putting \(w\) first. Split \(32z\) into intervals \([i,i+1]\), \(0\le i\le4\), imposing \(32M\ge iV\). These cover \(z\le B/3<4/27\).
+
+The certificate \texttt{check.py} rules out all these systems as detailed in Section 6. Thus \(h=1\). There are exactly two minima. Denote them by \(b,a\), with \(a=w\), \(S=\{b\}\).
+
+\textbf{The forced configuration.} We have \(r=\PP(b\text{ first})>2/3\), while \(z=\PP(ba)=\PP(ab)\le\PP(a\text{ first})<1/3\), writing a word for an initial segment. On a start with \(b\), either \(ba\) occurs or some minimum of \(T\) precedes \(a\). Each such minimum precedes \(a\) with probability less than \(1/3\). Accordingly there must be two, say \(x,y\), and \(D(x)=D(y)=\{b\}\). This is exactly the configuration excluded next.
+
+\newpage
+\input{adaptive_lemma.tex}
+This contradiction completes the proof of the proposed theorem. \fin
+\newpage
+\section{Reproducing the proof}
+The two computations are certificates of infeasibility for relaxed necessary conditions. No numerical estimate of a comparison probability is used to decide a case. Both calculations use only integers and rational numbers for verification.
+
+\subsection{The first pivot}
+The variables \(r,B,z,U,V,L,M,C,G\) in Section 4 are nonnegative. Replace strict inequalities by weak ones and replace 1 by \(r+B+U+V\) to make every inequality homogeneous. Start with the indicated ranges for \(d,e,\alpha\), using \([0,1]\) unless further restricted. A binary node bisects a longest interval (first in case of ties) and requires both closed halves. At a leaf with \(d\in[d_0,D_0]\), \(e\in[e_0,E_0]\), \(\alpha\in[t,T]\), use endpoints that make the bounds weaker. For example
+\[
+ (1-D_0-E_0)r\le z\le (1-d_0-e_0)r,\qquad
+ (1-T)U\le D_0(U+C+Tr).
+\]
+In the finite geometric sum (5) first increase \(d,\alpha\) to the upper endpoints, then multiply through by \((1-D_0)^n\), using the polynomial limit for \(D_0=1\). Each leaf supplies nonnegative integers multiplying the resulting linear forms, oriented to be nonnegative. The checker requires the combination to have \emph{strictly negative coefficient on every variable}. This contradicts normalization.
+
+\subsection{Verification commands}
+Run the following in the supplied \texttt{verify} directory with Python 3.11 or later. Only the standard library is needed.
+\begin{verbatim}
+python3 -I -S check.py
+python3 -I -S adaptive_check.py
+python3 -I -S locality_check.py
+python3 -I -S front_check.py
+python3 -I -S rectangle_check.py
+\end{verbatim}
+The first program checks 54 cases with 6,309 exact linear combinations. The final three commands verify the extensions in Section 7. The second checks the search in Section 5, covering 55 expansions, 10 uses of Section 2 and 354 quadratic combinations. Alternative implementations \texttt{replay.py} and \texttt{adaptive\_replay.py} evaluate the same certificates independently of the primary checkers.
+
+The certificates check the algebra. The structural arguments and the translation to the rows are separate parts of the proof to review. In particular, the matching in Section 3 and the enumeration of available choices in Section 5 rely on the width hypothesis.
+
+{\small\textbf{References.} [1] P.\ C.\ Fishburn, \emph{A correlational inequality for linear extensions of a poset}, Order 1 (1984), 127--137. See \href{https://arxiv.org/pdf/2610.25227\#page=4}{Virtanen, Section 2} for the factorial form. For general bounds see \href{https://arxiv.org/abs/2609.30888}{Aires, Chan, Pak and Panova, Theorem 1.2}. For related width-three reductions see \href{https://aixiv.online/abs/2612.00670}{Malek, December 2026}.}
+\newpage
+\section{Consequences for larger widths}
+\input{locality.tex}
+\input{front_lemma.tex}
+
+\newpage
+\input{rectangle.tex}
+\newpage
+\subsection{A further restriction in the second alternative}
+Suppose the first alternative in Section 7.2 fails. Write \(Q=P-\{b,a,x,y\}\). Exactly two points \(w,t\) have predecessor set \(bax\), since a third would form a four-element antichain with \(y\). Likewise exactly two have predecessor set \(bay\). Any further minimum of \(Q\) must require \(bxy\) or \(baxy\). Indeed its predecessors form an ideal of \(baxy\), and if it had at most two predecessors it would violate the first exclusion together with three other minima of \(Q\).
+
+Choose a uniform extension of \(Q\) alone. Write \(h_y,h_x,h_a\) for the lengths of the initial runs requiring no \(y,x,a\), respectively, as predecessors in \(P\). Denote their expectations by \(H,L,R\). Every point of \(Q\) requires at least two of \(a,x,y\), so at most one run is nonempty. For a fixed order of \(Q\), one may place all four deleted elements first in eight orders. Otherwise exactly one of \(y,x,a\) is still missing when \(Q\) starts. For each positive number of initial letters up to the corresponding run length, the other three deleted points can be ordered in \(3,3,2\) ways respectively. Hence, with \(D=e(P)/e(Q)\),
+\[
+ D=8+3H+3L+2R,\qquad
+ D\PP(x\bef a)=3+H+2R,\qquad D\PP(y\bef x)=4+3L+R.
+\]
+The last two identities follow by counting the indicated orders among the eight or among the three respective sets of insertions. Since both probabilities are below one third,
+\[
+ 3L>1+4R,\qquad 3H>4+6L+R,\qquad H>2+3R .
+\]
+
+Write \(s,d,c\) for the probabilities that \(Q\) starts with a point having predecessor set \(bax,bay,bxy\), respectively. Until the run missing \(y\) ends, all initially available points requiring \(y\) are still available, and their combined next probability is at least \(1-s\) by deletion. Thus \(H\le s/(1-s)\). The analogous bounds for \(L,R\) yield
+\[
+ s>\tfrac23+\frac{R}{3(1+R)},\quad d>\tfrac14+\frac{3R}{4(1+R)},\quad
+ c\ge\frac{R}{1+R}.
+\]
+Since \(s+d+c\le1\), we have \(R<1/24\) and \(2/3<s<3/4\).
+
+In fact both \(w,t\) have first probability greater than \(1/4\) in \(Q\). Let \(J\) be the expected length of the initial run requiring no \(y\) and avoiding \(w\). Then \(D\PP(w\bef y)=3(H-J)\) by the same insertion count. Since \(y\) beats \(w\), we get \(9J>6H-3L-8-2R>9L\). The only initial choice in this run is \(t\), so \(J\le p_t/(1-p_t)\) by deletion, where \(p_t\) is its first probability in \(Q\). Thus \(p_t>1/4\). Exchange \(w,t\) to get the other bound.
+
+\textbf{A balanced pair in the smaller poset.} For each \(j\ge0\), count extensions of \(Q\) starting with \(j\) points requiring no \(x\), followed immediately by \(t\). Neither \(w\) nor \(t\) is in those \(j\) points. By deletion the conditional probability of \(t\) next is at least \(p_t\). The events are disjoint, so
+\[
+ \PP_Q(t\bef w)\ \ge\ p_t\sum_{j\ge0}\PP_Q(h_x\ge j)
+ =p_t(1+L)>\tfrac14(1+\tfrac13)=\tfrac13.
+\]
+By symmetry of the argument, \(\PP_Q(w\bef t)>1/3\) as well. The two points are therefore balanced in \(Q\). Their relative order in \(P\) is weighted by the number \(8+3h_y+3h_x+2h_a\) of possible insertions. Controlling the effect of this weight on their comparison remains an open step here.
+\end{document}

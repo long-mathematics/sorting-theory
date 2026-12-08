@@ -1,0 +1,9 @@
+N 5 inputs 28 feasible root sizes [(2, 3, 15), (3, 4, 14)]
+Exact depth 6
+N 9 inputs 64 feasible root sizes []
+Exact depth 7
+R inputs 15 depth 5
+A[2] inputs 21 depth 5
+B[1] inputs 25 depth 5
+B full inputs 35 depth 6
+paired inputs 46 depth 6

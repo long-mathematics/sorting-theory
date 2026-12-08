@@ -1,0 +1,11 @@
+Coefficient lower bounds certified: 1/100 113/1000 -139/125 69/125
+i  L  q  certified lower bound for slack (thousandths)
+1 3 1 445
+2 7 2 307
+3 11 3 124
+4 16 4 36
+5 20 4 54
+6 25 4 82
+7 30 4 140
+8 34 5 62
+9 39 5 46

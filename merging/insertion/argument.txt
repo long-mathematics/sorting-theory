@@ -1,0 +1,85 @@
+Arbitrary insertion into a partial merge
+
+Proposition, conditional with finite verification. Let P be an interval of
+merge words for m A's and n B's, m<=n and n>0. Let I(P) consist of all
+words obtained by inserting one A anywhere in an admissible word. Then
+D(I(P))>=D(P)+1 provided the local test below succeeds on all connected
+intervals of total at most m+n.
+
+Proof. Use induction on total length, then on the number of admissible
+words. When the bounding paths of P share an interior lattice point the
+family is a direct product of two smaller intervals, at least one with a
+nonzero number of B's and no more A's than B's. Insert into that factor and
+use additivity of comparison depth for independent merging tasks. When P
+has one word, placing an A on either side of a B already gives two outputs.
+
+Let d=D(P). In a putative depth-d tree, the initial query has form
+y_j>=r+1, where y_j counts A's preceding the j-th B in the enlarged word.
+Write x_j for the old count. Inserting at the very start or end preserves
+all old comparison information, so min x_j<r<max x_j is necessary. The two
+strict exterior families with x_j<r and x_j>r must each have depth at most
+d-2, by applying induction to all possible insertions in the corresponding
+child. These are exactly the pivots tested.
+
+Put k=r+j-1. The family of old words through (r,j-1) is a direct product X
+Y', and through (r,j) it is X' Y. Their intersection consists of X B Y. For
+a factor Z let Z_i be the ordinary merge interval obtained by inserting a
+new A at specified A-rank i. Let a(Z)=max_i D(Z_i). The high child contains
+each X_i Y' and the low child contains each X' Y_i. Thus it suffices that
+max(a(X)+D(Y'),D(X')+a(Y))>=d.
+
+One extra comparison can be certified in either product. For the high child
+require some old word with more than r A's in the first k places. Then
+every X_i Y' word ending its first factor in B and starting the second in A
+also admits the transposition of these two neighboring letters. Removing
+the designated A from X_i shows this directly. The old order is changed at
+just one prefix length k, where the required upper bound holds. The high
+outcome is preserved. For the low child reverse the argument, requiring
+some old word with fewer than r A's in the first k+1 places and
+interchanging end A and initial B.
+
+Let W(Z) be minimax depth with a one-unit penalty on outputs having the
+indicated endpoint. If W(Z)=D(Z)+1 for both factors, independently answer
+all factor-internal queries according to weighted worst-case strategies.
+Answer all cross-factor queries according to the concatenation. Each factor
+individually incurs at least D(Z) internal queries. If neither paid more,
+both endpoint events hold. Their adjacent transposition is possible, so the
+tree must additionally have queried this cross pair. This proves the gain
+of one. The weighted depth equals the ordinary depth after adding a single
+optional endpoint crossing. For the last-B penalty, append an A forced
+after every B except the last. Only the last A:B query can distinguish the
+two completions when the old word ends B. Conversely a weighted tree
+followed by this query if needed attains the bound. Other penalties follow
+by symmetry.
+
+It therefore suffices that either a direct product has depth >=d or a
+product of depth d-1 satisfies the corresponding crossing criterion. The
+finite test runs this condition on every connected skew interval with m<=n,
+every B_j and every pivot r for which both exterior depths are <=d-2. No
+assumption on the depth of the middle slice is required. For a mix of A and
+B ending symbols, the weighted check only needs the maximum weighted score
+over insertion ranks to exceed the maximum unweighted score. This
+guarantees some maximizing rank has the penalty.
+
+Reproduction and scope
+
+In the directory containing pivots.cpp, run
+
+  g++ -std=c++17 -O3 -march=native pivots.cpp -o pivots
+  ./pivots 16 > actual.txt
+  diff -u check.txt actual.txt
+
+For a word read low bit first, one represents A and zero represents B. The
+old state is specified by two words bounding the positions of successive A
+items. D chooses a comparison threshold on any uncertain A position and
+takes one plus the smaller attainable worst child cost. Where the bounding
+paths meet, the two portions of the merge have additive depths. The stored
+results are indexed by the two bounding words after stripping their common
+fixed ends.
+
+The check covered 8,205,595 connected states with m <= n and a total of 2
+through 16 keys. Of 26,273,743 pivots passing the exterior tests,
+26,261,807 were resolved by the two products and 11,936 by the extra
+boundary comparison. There were no remaining cases. Extending the argument
+to arbitrary lengths would require a general proof of the local condition
+or another bound on the exceptional pivots.

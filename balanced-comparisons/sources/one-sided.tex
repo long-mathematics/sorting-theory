@@ -1,0 +1,72 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad ONE-SIDED GAPS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}One-sided harmonic gaps}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Harmonic gaps with one minimal element\par}
+{\large\color{teal}Addendum to \emph{Harmonic numbers and balanced pairs}\par}
+\medskip
+
+Let \(x\) be minimal and \(y\) be incomparable with \(x\) in a finite poset. Use ranks in a uniform linear extension and put \(h_v=\EE H_{r(v)-1}\) for every vertex. The distinction from the earlier score \(s_v\) is that no predecessor rank is subtracted here.
+\[
+ \begin{aligned}
+ \PP(x\bef y)>2/3&\quad\Longrightarrow\quad h_y-h_x>1/3,\\
+ \PP(y\bef x)>2/3&\quad\Longrightarrow\quad h_x-h_y>\log 3-1 .
+ \end{aligned}
+\]
+Consequently, in the absence of a balanced pair, the comparisons involving a minimal element are strictly ordered by \(h_v\), with the quantitative gaps above.
+
+\sub{The planar reduction}
+Use the times \(X=T_x,Y=T_y\) as in the main note. Then \(\EE\log(Y/X)=h_y-h_x\). Their joint density is log-concave by convexity of the order polytope and Brunn--Minkowski. It is nonincreasing in \(X\) with fixed \(Y\), since decreasing the time of a minimum preserves every constraint. It is positive in the open unit square, since incomparable vertices can take either order and the remaining coordinates can be placed strictly between the corresponding bounds.
+
+The radial argument on page 3 of the main note therefore gives a convex region \(K\) with the same angular law. The proof works on rays strictly inside the positive quadrant, since their densities are positive in the interior of their radial support. Take the closure to include boundary limits. The region is closed under decreasing \(x\) at fixed \(y\). Scale it so that the last point on the diagonal is \((1,1)\). Write \(A\) for area \(x<y\), \(B\) for area \(x>y\), and \(I_+,I_-\) for the respective integrals of \(|\log(y/x)|\).
+
+Let \(x=G(y)\) be the right boundary on \(0\le y\le t\). Thus \(G\) is nonnegative and concave, and \(G(y)\ge y\) for \(y\le1\), \(G(y)\le y\) for \(y>1\). In particular \(A\ge1/2\). Put \(b=2B\), \(N=\int_0^1G=(b+1)/2\). The line \(g(y)=b+(1-b)y\) has the same integral on \([0,1]\) as \(G\). Since \(G(1)\ge1\), the sign of \(G-g\) goes from negative to positive at most once there. Also \(G(y)/y\) is nonincreasing by concavity and \(G(0)\ge0\). The tangent inequality on page 4 of the main note therefore gives
+\[
+ I_-\le J(b)=\int_0^1\big[g(y)\log(g(y)/y)-g(y)+y\big]\,dy .
+\]
+If \(t>1\), then \(G(1)=1\) by continuity. Concavity and the sign change imply \(G(y)\le g(y)\) for \(y>1\).
+\newpage
+\hd{The two orientations}
+\sub{If \(x\) beats \(y\)}
+Here \(A>2B=b\). When \(b\le1\), direct integration gives \(J(b)=b^2\log(b)/(2(b-1))\le b/2\) by \(b\log b\ge b-1\), with the continuous endpoint values. The integral above the diagonal at each height, from 0 to \(w=\min(y,G(y))\), is \(w[1+\log(y/w)]\ge w\). Thus \(I_+\ge A\) and \(I_+-I_->(A+B)/3\).
+
+If \(b\ge1\), the positive portion of \(K\) is closed under reducing \(y\) as far as the diagonal. Indeed it contains the full upper triangle of the unit square, and \(G\) is nonincreasing beyond \(y=1\) if this part exists, by the bound with \(g\) and concavity. The proof on page 4 of the main note applies unchanged on this portion. It gives the stronger bound \(I_+-I_->(A+B)\log(3/2)\).
+
+\sub{If \(y\) beats \(x\)}
+Write \(A=1/2+M\). Now \(B>2A\), so \(N>3/2+2M\). The convexity of \(z\log z\), with weight \(2y\) on \([0,1]\), gives
+\[
+ I_-=\int_0^1 [G(y)\log(G(y)/y)-G(y)+y]\,dy
+ \ge N\log(2N)-N+1/2.
+\]
+The upper triangle of the unit square contributes \(1/2\) to \(I_+\). If \(M>0\), the remainder lies between heights 1 and \(t\) with \(t-1\le2M\), by concavity and \(G(1)=1\). Apply Jensen's inequality for \(\log\) with probability density \(G(y)/M\) on this interval to obtain
+\[
+ I_+\le 1/2+M\left[1+\log\left(\frac1M\int_1^t y\,dy\right)\right]
+ \le 1/2+M[1+\log(2+2M)].
+\]
+The final inequality also holds at \(M=0\). Hence the difference \(I_--I_+-(A+B)(\log 3-1)\) is at least
+\[
+ N\log(2N/3)-M\log(6(1+M)).
+\]
+This is strictly positive at \(M=0\). For \(M>0\) put \(w=4M/3\). Since \(N>3(1+w)/2\), division by \(M\) gives a strict lower bound
+\[
+ \frac{2(1+w)}{w}\log(1+w)-\log(6(1+M))
+ \ \ge\ \frac{2+w}{w}\log(1+w)-\log 6\ \ge\ 2-\log 6>0,
+\]
+using \(\log(1+w)\ge2w/(2+w)\) by differentiation. This proves the second orientation. \fin
+\end{document}

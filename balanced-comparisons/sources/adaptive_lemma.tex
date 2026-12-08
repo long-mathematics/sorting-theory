@@ -1,0 +1,132 @@
+\section{A single search for the two-minimum fork}
+
+\paragraph{Fork lemma.}
+Suppose a finite poset of width at most three has just two minima
+\(b,a\), and distinct points \(x,y\) satisfying \(D(x)=D(y)=\{b\}\), where \(D(t)\) denotes the strict
+predecessors of \(t\). If there is no balanced pair, the majority
+order cannot start \(b,a\).
+
+\paragraph{The initial case.}
+Suppose otherwise. Number \(x,y\) so that \(x\) beats \(y\).
+Initially put \(L=\{b\}\) and \(C=\min(P-L)\). Since \(a,x,y\) are
+already available, the width bound gives \(C=\{a,x,y\}\).
+Their relative majority order is \(a,x,y\). No assumption on the
+third point of the full majority order is needed.
+
+At every stage \(L\) is a majority initial segment, \(C=\min(P-L)\)
+is listed in relative majority order, and the strict predecessor sets
+on the marked ideal \(D=L\cup C\) are known. The relative order of
+the marked points is the given order on \(L\) followed by the list
+\(C\), with possible intervening unmarked points after \(L\).
+The following operations cover the search.
+
+\paragraph{Advance one point.}
+The first majority point outside \(L\) must be minimal in \(P-L\),
+so it is the first point \(g\) of \(C\). Replace \(L\) by \(L+g\).
+The retained points \(C-\{g\}\) stay minimal. By width the new list
+has size at most three. Enumerate every possible number of newly
+minimal points, including zero, and label those points in their
+relative majority order. For each new point test every ideal of
+\(L+g\) containing \(g\) as its strict predecessor set, since it was
+unavailable before this step. Test every interleaving of the new list
+with the retained list, preserving both orders. This enumeration can
+include configurations that do not occur, but covers all legal ones.
+Advances are used only with two or three points in \(C\), so the
+next list is nonempty.
+\paragraph{Apply the greatest-element argument.}
+Suppose \(|C|=3\), with \(g\) first. Suppose \(D(g)=L\), and for
+each \(s\in C-\{g\}\) some \(r\in L\) satisfies \(D(s)\subseteq D(r)\).
+Let \(s\) be the first of these two points in majority order, and \(S\)
+the entire majority initial segment before \(s\). Each member of
+\(S-L\) is incomparable with both points in \(C-\{g\}\). Indeed these
+points are still to come and all their predecessors are in \(L\).
+Thus \(S-L\) is a chain by the width bound. Its least member is \(g\),
+which is above all of \(L\), so \(S\) has a greatest element.
+In every extension of \(S\), the two points \(r,g\) lie after every
+member of \(D(s)\). Thus \(H\ge2\) for the pivot \(s\) in the
+greatest-element argument, a contradiction.
+
+
+\paragraph{Use a quadratic certificate.}
+Here \(\prec\) denotes precedence in a random linear extension.
+For each ideal \(I\) of \(D\), write \(e(I)\) for its
+extension count and put
+\[
+ F_I=\frac{e(P-I)}{e(P)},\qquad
+ E_I=F_I-\sum_{j\in\min(D-I)}F_{I+j}.
+\]
+Here \(I+j=I\cup\{j\}\). The mass \(F_I\) is the probability of any
+\emph{fixed} legal ordering of \(I\) as prefix. The nonnegative variable
+\(E_I\) is its mass followed by a point outside \(D\), counting termination
+as outside when \(I=D=P\). In particular the event of exiting just after
+the set \(I\), in any internal order, has mass \(e(I)E_I\).
+Each exterior point is above some element of \(C\), so \(E_I=0\)
+if \(I\cap C=\varnothing\). Also set \(E_I=0\) if some ideal
+\(J\supseteq I\) of \(D\) has three available marked choices.
+Indeed any exterior point available after \(I\) remains available
+after \(J\), contradicting the width bound. The convention for
+termination is unaffected since \(C\) is always nonempty and
+\(J=D\) has no marked choices.
+All \(F_I\) are linear forms in the
+remaining \(E_I\), by backwards substitution. Write \(N=F_\varnothing=1\)
+to keep the inequalities homogeneous.
+
+We use the following consequence of Fishburn's inequality. The first
+probability of a minimal point does not decrease when other minimal
+points are deleted. Indeed for distinct minima \(j,k\) of \(H\),
+\[
+ e(H)e(H-\{j,k\})\ge e(H-j)e(H-k)
+\]
+by the filter form of that inequality. It follows that for distinct
+available marked choices \(j,k\) at \(I\), and for any available
+marked choice \(j\) in the second inequality,
+\[
+ F_I F_{I+j+k}\ge F_{I+j}F_{I+k},
+ \qquad F_I E_{I+j}\ge E_I F_{I+j}.
+ \tag{F1}
+\]
+The latter follows by summing over all currently available exterior
+points, which remain available when \(j\) is removed. Newly available
+exterior points only enlarge the sum.
+
+For each majority comparison \(s\) ahead of \(t\) among the marked
+points, omit comparisons already forced in the poset. Count minority
+histories in which \(t\) appears before the first exterior point. This gives
+\[
+ A_{st}=\sum_{\substack{I:\ s\notin I\\ t\in\min(D-I)}}e(I)F_{I+t},
+ \qquad R_{st}=N-3A_{st}\ge0 .
+\]
+For additional disjoint histories, let \(\mathcal J\) collect those
+possible exit ideals \(I\) missing both \(s,t\) for which
+\(D(t)\subseteq I\cup D(s)\). For \(\mathcal K=\mathcal J\) when
+nonempty, and also for each singleton subfamily, set
+\[
+ H=D(s)\cup\bigcap_{I\in\mathcal K}I,\qquad
+ R_{st}F_H\ \ge\ 3F_{H+t}\sum_{I\in\mathcal K} e(I)E_I .
+ \tag{F2}
+\]
+To see this, after the exterior step wait until all predecessors of
+\(s\) have appeared, using the current instant if they are already
+present. If \(t\) has appeared it won. Otherwise \(s\) is still absent,
+\(t\) is available, and the deleted set contains \(H\).
+The chance \(t\) comes next is at least \(F_{H+t}/F_H\) by Fishburn.
+This proves (F2) even though the intervening unmarked points are not
+specified.
+
+
+\subsection{Exact verification}
+The file \texttt{adaptive\_check.py} implements the preceding search
+from the single initial case. The data in
+\texttt{adaptive\_weights.json} specify the operation at each node.
+The checker generates every required child of an advance and checks
+the hypotheses at each use of the greatest-element argument.
+
+At the remaining leaves it constructs the inequalities
+\(\mathrm{(F1)}\) and \(\mathrm{(F2)}\) and the nonnegative products
+\(R_{st}R_{ij}\) and \(R_{st}E_I\). The data supply a nonnegative
+integer combination for which every coefficient of the resulting
+quadratic is nonpositive and the coefficient of \(E_D^2\) is strictly
+negative. This is impossible since all \(E_I\) are nonnegative and
+\(E_D=F_D=e(P-D)/e(P)>0\). The exact check uses integer arithmetic
+and covers 55 advances, 10 applications of the greatest-element
+argument and 354 quadratic certificates. This proves the fork lemma.

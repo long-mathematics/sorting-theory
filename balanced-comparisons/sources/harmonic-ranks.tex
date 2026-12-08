@@ -1,0 +1,155 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad HARMONIC NUMBERS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Harmonic numbers and balanced pairs}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Harmonic numbers and balanced pairs\par}
+{\large\color{teal}A comparison inequality and the sharp exponential scale for marked minima\par}
+\medskip
+
+Let \(P\) be a finite poset of size \(n\). Write \(r(v)\) for the rank of \(v\) in a uniformly random linear extension and \(x\bef y\) for the event \(r(x)<r(y)\). A pair is balanced when \(\PP(x\bef y)\in[1/3,2/3]\). Define the strict predecessor and successor sets \(D(v)\) and \(U(v)\). Write \(H_0=0\) and \(H_i=\sum_{j=1}^i 1/j\).
+
+\sub{A gap forced by an unbalanced comparison}
+Define a number for each vertex by
+\[
+ s_v=\EE H_{r(v)-1-\max_{w\in D(v)}r(w)},\qquad \max\varnothing=0.
+\]
+This measures the number of intervening positions after the last predecessor on a harmonic scale. The same number results if we instead count positions before the first successor, using rank \(n+1\) in the absence of a successor.
+
+\textbf{Theorem 1.} If \(x,y\) are incomparable and \(\PP(x\bef y)>2/3\), then
+\[
+ \begin{array}{lll}
+ D(x)\supseteq D(y)&\Longrightarrow&s_y-s_x>\log(3/2),\\[2pt]
+ U(x)\subseteq U(y)&\Longrightarrow&s_x-s_y>\log(3/2).
+ \end{array}
+\]
+In particular two minimal elements whose scores differ by at most \(\log(3/2)\) are balanced. All logarithms in this note are natural.
+
+\sub{The number of marked minima}
+For \(k\ge1\), let \(D_k\) be the least possible maximum number of incomparable partners of any of \(k\) marked minima of one finite poset in which no marked pair is balanced. The other comparisons are unrestricted.
+
+\textbf{Theorem 2.} One has \(D_1=0\), and for \(k\ge2\),
+\[
+  (3/2)^{k-1}<D_k+1\le6(3/2)^{k-1}-5 .
+\]
+In particular \(D_k=\Theta((3/2)^k)\). This also holds if the bound on incomparable partners is imposed on every vertex, or if the marked minima must be all the minima.
+
+Theorem 2 addresses the single-poset question described in the abstract of Fathi [2]. Its proof uses a property of a uniform law on one order polytope that need not hold for a mixture of such laws. Neither theorem settles the general \(1/3\)--\(2/3\) conjecture. These arguments are offered for independent review.
+\newpage
+\hd{1 \quad Continuous times and the two available intervals}
+Assign uniform times \(T_v\in[0,1]\) independently and condition on their order respecting \(P\). Equivalently choose a uniform linear extension and assign it an independent sorted sample of \(n\) uniform times. This holds because each ordering has equal volume and the conditional law of the sorted sample is the same for every ordering.
+
+For vertex \(v\), write \(L_v=\max_{w<v}T_w\) and \(J_v=\min_{w>v}T_w\), using endpoints 0 and 1 for missing bounds. Given all other times, \(T_v\) is uniform on \([L_v,J_v]\). Therefore the lower and upper gaps \(T_v-L_v\) and \(J_v-T_v\) have the same law.
+
+\textbf{Harmonic numbers.} Conditional on the extension, a gap across \(m\) consecutive spacings of the sorted sample, including endpoint spacings, has a beta distribution with parameters \(m,n+1-m\). Indeed the \(n+1\) spacings are uniform on their sum-one simplex, so their partial sum has density proportional to \(t^{m-1}(1-t)^{n-m}\). Its expected logarithm is \(H_{m-1}-H_n\), by differentiating the logarithm of
+\[
+ \int_0^1 t^{a-1}(1-t)^{n-m}\,dt
+ =\frac{(n-m)!}{a(a+1)\cdots(a+n-m)}
+\]
+at \(a=m\). Thus \(\EE\log(T_v-L_v)=s_v-H_n\), with the corresponding upper-gap identity proving the claimed symmetry of \(s_v\).
+
+\sub{A decreasing log-concave joint density}
+Fix incomparable \(x,y\) and let \(X=T_x-L_x\), \(Y=T_y-L_y\). Conditional on the remaining times, the two available intervals are independent choices and their endpoints depend only on those remaining times. Translate both intervals to start at zero. This preserves volume on each such slice. The resulting region is convex. In addition to the order constraints on the remaining coordinates, it is described by \(X,Y\ge0\) and
+\[
+ X+T_d\le T_u\quad(d\in D(x)\cup\{\hat0\},\ u\in U(x)\cup\{\hat1\}),
+\]
+and the analogous inequalities for \(Y\) with \(y\), where \(T_{\hat0}=0\), \(T_{\hat1}=1\).
+
+The joint density \(f\) of \(X,Y\) is proportional to the volume of each fiber in the remaining coordinates. Thus \(f\) is nonincreasing in each argument in the positive quadrant. It is log-concave by the Brunn--Minkowski inequality: the fiber over a convex combination contains the same convex combination of the fibers, whose volume is at least the weighted geometric mean of their volumes. In dimension zero the density is simply constant on the allowed region. The density is bounded, compactly supported, and positive near the origin in this quadrant, by choosing a strictly feasible assignment of the remaining times.
+\newpage
+\hd{2 \quad Replacing a density by a planar region}
+The needed planar fact is the following.
+\medskip
+
+\textbf{Lemma.} For a bounded, compactly supported, coordinatewise nonincreasing log-concave probability density \(f\) on the positive quadrant, positive near the origin, one has
+\[
+ \PP(X<Y)>2/3\quad\Longrightarrow\quad
+ \EE\log(Y/X)>\log(3/2).
+\]
+
+\textbf{Reduction to uniform area.} For a unit direction \(\theta\) in the quadrant, put
+\[
+ R(\theta)^2=2\int_0^\infty r f(r\theta)\,dr .
+\]
+The set \(K\) of radial segments of lengths \(R(\theta)\) has area one and exactly the same angular distribution under uniform area as \(f\), by polar integration. We may take the closure without changing area. Equivalently, its points \(w\) obey \(\int_0^\infty r f(rw)\,dr\ge1/2\) up to boundary conventions. This shows it is closed under coordinatewise decrease within the quadrant.
+
+Convexity is Ball's radial integral theorem [1]. Here is a direct proof for this setting. For radial endpoints \(w_0,w_1\), define \(r_i=r_i(t)\) by
+\[
+ \int_0^{r_i} r f(rw_i)\,dr=t/2,\qquad 0<t<1,\qquad i=0,1.
+\]
+Thus \(r_i'=1/(2r_i f(r_iw_i))\). The radial densities are positive and continuous in the interiors of their supporting intervals by log-concavity. Fix weights \(b_0,b_1>0\) summing to 1, set \(w=\sum b_iw_i\), \(r=(\sum b_i/r_i)^{-1}\) and \(\lambda_i=b_i r/r_i\). Then \(\sum\lambda_i=1\), \(r=\sum\lambda_i r_i\) and \(rw=\sum\lambda_i r_iw_i\). Differentiation, weighted arithmetic--geometric mean and log-concavity give
+\[
+ \begin{aligned}
+ r r' f(rw)
+ &=\frac{r^2 f(rw)}2\sum_i\frac{\lambda_i}{r_i^2 f(r_i w_i)}
+ \ \ge\ \frac{r^2}{2\prod_i r_i^{2\lambda_i}}\ \ge\ \frac12 .
+ \end{aligned}
+\]
+Integrating in \(t\) and changing variables to the increasing \(r\) gives \(\int_0^\infty r f(rw)\,dr\ge1/2\). This proves convexity, since the region contains the radial segments as well as their endpoints.
+
+Both the indicator of \(X<Y\) and \(\log(Y/X)\) depend only on the angle. The logarithm is integrable since \(K\) is bounded. Rescale \(K\) uniformly so that the last point on its diagonal is \((1,1)\). This leaves the angular law unchanged.
+\newpage
+\hd{3 \quad The two sides of the diagonal}
+Write \(A,B\) for the areas above and below the diagonal in the rescaled \(K\), and \(I_+,I_-\) for the integrals there of \(|\log(y/x)|\). We have \(A>2B\) by hypothesis and \(B\ge1/2\) since \(K\) contains the unit square.
+
+\textbf{Above.} This part is \(0<x<1,\ x<y<F(x)\) up to boundary, where \(F\) is concave and nonincreasing with \(F\ge1\). Put \(H=\int_0^1F=A+1/2\). Jensen's inequality for \(s\log s\) and the nonnegative covariance of \(F(x)\) and \(-\log x\), both nonincreasing, give
+\[
+ I_+=\int_0^1 [F(x)\log(F(x)/x)-F(x)+x]\,dx\ge H\log H+1/2 .
+\]
+Indeed \(\int_0^1-\log x\,dx=1\) and the covariance bound follows by integrating the product of the two differences at \(x,x'\).
+
+\textbf{Below.} Use the boundary \(x=G(y)\) for \(0<y<1\). Put \(b=2B\ge1\), and \(g(y)=b-(b-1)y\). Both \(G\) and \(g\) integrate to \((b+1)/2\). The difference \(G-g\) is concave and nonnegative at the right endpoint, so its sign goes from negative to positive at most once, unless it vanishes identically. Because \(\log(G(y)/y)\) decreases, the integral of its product with \(G-g\) is nonpositive. For \(\phi_y(s)=s\log(s/y)-s+y\), convexity gives \(\phi_y(G)-\phi_y(g)\le(G-g)\log(G/y)\). Hence
+\[
+ I_-\le J(b):=\int_0^1\phi_y(1+(b-1)(1-y))\,dy .
+\]
+
+\textbf{Comparison.} Set \(c=\log(3/2)\). We need \(I_+-I_->c(A+B)\). The lower bound on the difference after subtracting \(c(A+B)\) is
+\[
+ H\log H+1/2-J(b)-c(H-1/2+b/2).
+\]
+It increases strictly in \(H\ge b+1/2\). Since \(A>2B\), it suffices to show nonnegativity at \(H=b+1/2\). Denote this last function of \(b\) by \(W\). From \(J(1)=1/2\), \(J'(1)=\int_0^1(1-y)(-\log y)\,dy=3/4\), we get \(W(1)=0\), \(W'(1)=1/4-c/2>0\). Finally
+\[
+ J''(b)=\int_0^1\frac{(1-y)^2}{1+(b-1)(1-y)}\,dy\le\frac1{2b}<\frac1{b+1/2}.
+\]
+Thus \(W''>0\) for \(b\ge1\). Division by \(A+B\) proves the lemma. \fin
+
+If \(D(x)\supseteq D(y)\) then \(L_x\ge L_y\), so \(T_x<T_y\) implies \(X<Y\). The lemma yields \(s_y-s_x=\EE\log(Y/X)>c\). Applying this result to the dual gives the second assertion of Theorem 1.
+\newpage
+\hd{4 \quad Matching exponential bounds}
+\sub{Lower bound}
+For a minimal element \(v\) with at most \(D\) incomparable partners, \(r(v)\le D+1\). The rank probabilities are nonincreasing, since moving \(v\) one step earlier is injective at each fixed rank greater than 1. Therefore its rank is stochastically at most uniform on \(1,\ldots,D+1\), giving
+\[
+ 0\le s_v\le\frac1{D+1}\sum_{i=0}^D H_i=H_{D+1}-1\le\log(D+1).
+\]
+Every pair of marked minima has the same empty predecessor set. If no marked pair is balanced, Theorem 1 forces their \(k\) scores to differ pairwise by more than \(\log(3/2)\). For \(k\ge2\) the range is greater than \((k-1)\log(3/2)\), proving the lower bound.
+
+\sub{A chain with prescribed upper bounds}
+Set \(m_1=2\), \(m_{i+1}=\lfloor3m_i/2\rfloor+2\) and \(d_i=m_i-i\) for \(1\le i\le k\), using the recurrence through \(i=k-1\). Take a chain \(c_1<\cdots<c_{d_k-1}\) and \(k\) additional points \(v_i\). Impose \(v_i<c_{d_i}\) for \(i<k\) and no other relations except transitive consequences. The point \(v_k\) is isolated. Since \(d_1=1\) and the \(d_i\) increase strictly, the \(v_i\) are exactly the minima for \(k\ge2\).
+
+Write \(t_\ell=T_{c_\ell}\) and \(t_{d_k}=1\). Given the chain times, the marked times are independent uniforms on \([0,t_{d_i}]\), so the chain density is proportional to \(\prod_{i<k}t_{d_i}\) on the sorted region. For \(s_\ell=t_\ell/t_{\ell+1}\), the inverse is \(t_\ell=\prod_{j=\ell}^{d_k-1}s_j\) with Jacobian \(\prod_{\ell<d_k}s_\ell^{\ell-1}\). Consequently the \(s_\ell\) are independent with densities proportional to \(s_\ell^{\ell+i-1}\) on \([0,1]\) for \(d_i\le\ell<d_{i+1}\). It follows that
+\[
+ \PP(v_{i+1}\bef v_i)
+ =\frac12\EE\frac{t_{d_i}}{t_{d_{i+1}}}
+ =\frac12\prod_{\ell=d_i}^{d_{i+1}-1}\frac{\ell+i}{\ell+i+1}
+ =\frac{m_i}{2(m_{i+1}-1)}<\frac13.
+\]
+For any \(j>i+1\), replacing the denominator \(t_{d_{i+1}}\) by \(t_{d_j}\) can only decrease this probability. The size is \(m_k-1\le6(3/2)^{k-1}-5\), by iterating \(m_{i+1}+4\le(3/2)(m_i+4)\). Every degree is at most the size minus one. A singleton treats \(k=1\). This proves Theorem 2. \fin
+
+{\small [1] K.\ Ball, radial integral theorem. See \href{https://www.math.tau.ac.il/~klartagb/papers/perturb.pdf\#page=5}{B.\ Klartag, Theorem 2.2}, for the log-concave version.\\
+{[2]} K.\ Fathi, \emph{Gold Certificates and Balanced Pairs}, \href{https://aixiv.online/abs/2611.00391}{indexed abstract}, 2026.}
+\end{document}

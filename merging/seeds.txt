@@ -1,0 +1,1 @@
+Independent moving window, M(7,12) <= 17, M(10,20) <= 27

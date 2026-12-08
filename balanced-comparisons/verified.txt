@@ -1,0 +1,33 @@
+Running check.py
+PASS: 54 cases, 6309 exact negative combinations, 0 boxes with d+e>1
+Running adaptive_check.py
+PASS. Certificates, expansions, greatest-element cases [354, 55, 10]
+Running replay.py
+6309
+Running adaptive_replay.py
+[354, 55, 10]
+Running locality_check.py
+Adaptive replay [354, 55, 10]
+PASS. All required sets contain a point with predecessors in {b,a,x}.
+Running front_check.py
+PASS. Certificates 26
+Running front_replay.py
+PASS. Independent replays 26
+Running rectangle_check.py
+PASS. Certificates, expansions, greatest-element cases, special steps, reveals [345, 53, 10, 1, 1]
+Running rectangle_replay.py
+[345, 53, 10, 1, 1]
+Running boundary/check.py
+PASS: 352 cases, 1974 exact negative combinations, 0 boxes with d+e>1
+Running winner-check.py
+Verified next upper bounds 427/1000 227/1000
+Verified next upper bounds 103/250 207/1000
+Verified next upper bounds 203/500 1/5
+PASS: all leading minimum inequalities
+Running second-check.py
+PASS: four exponential bounds and three prefix bounds
+Running coupon-check.py
+PASS: five first-probability bounds, twelve repeat bounds, three flow bounds
+Running examples.py
+PASS: 1284 marked examples, 189013 extension words. Cases by number of minima of T: {0: 401, 1: 691, 2: 192}
+All checks completed successfully.

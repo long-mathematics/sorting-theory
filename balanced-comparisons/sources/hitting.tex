@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad JOINT COMPARISONS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Joint comparisons at a minimal element\par}
+{\large\color{teal}A lower bound for beating an arbitrary collection of sets\par}
+\medskip
+
+For a uniformly random linear extension of a finite poset \(P\), write \(a\bef A\) when \(a\) precedes every point in \(A\). Let \(a\) be a minimal element. Our bound uses only the individual probabilities \(p_i=\PP(a\bef A_i)\) for sets \(A_i\subseteq P\setminus\{a\}\). These sets can overlap. They need not consist of minimal elements or form antichains.
+
+\sub{Theorem 1}
+Define \(c_i\ge0\) by
+\[
+ p_i=\int_0^1\frac{du}{1+c_i u}=\frac{\log(1+c_i)}{c_i},
+\]
+with value 1 at zero. The function is continuous, strictly decreasing from 1 to 0, and \(p_i>0\), so these parameters are unique. Then
+\[
+ \boxed{\displaystyle
+ \PP\left(a\bef\bigcup_{i=1}^m A_i\right)
+ \ \ge\ \int_0^1 \prod_{i=1}^m\frac{1}{1+c_i u}\,du.} \tag{1}
+\]
+The integral is at least \(\prod_i p_i\) by positive correlation of decreasing functions of one variable. The inequality is strict over that product whenever at least two of the \(p_i\) are less than 1. This strengthens the product estimate from the XYZ inequality [1] for this choice of minimal pivot.
+
+\sub{Consequences at the conjectured threshold}
+If every \(p_i>2/3\), we have \(c_i<c_*\), where \(\log(1+c_*)/c_*=2/3\) and \(c_*\approx1.144033\). For \(m\ge2\), integration gives
+\[
+ \PP\left(a\bef\bigcup_i A_i\right)>
+ \frac{1-(1+c_*)^{1-m}}{(m-1)c_*}.
+\]
+For two sets the lower bound is about \(0.466411\), and for three it is about \(0.341975\). In particular, if \(a\) beats each of three points with probability greater than \(2/3\), it precedes all three simultaneously with probability greater than \(1/3\).
+
+For exact arithmetic one can use \(c_*<229/200\). Indeed, with \(x=229/300\), the terms through degree five of the exponential series give \(\sum_{j=0}^5x^j/j!>429/200\). Substitution gives the rational lower bounds \(200/429\) for two sets and \(62900/184041\) for three. No numerical root estimate is needed.
+
+The proof uses an order-polytope representation and the FKG inequality. Section 2 gives a restriction on the order ideals that may occur in a counterexample to the \(1/3\)--\(2/3\) conjecture.
+\newpage
+\hd{1 \quad Proof of Theorem 1}
+Assign each point \(w\) a time \(T_w\in[0,1]\), uniformly on the region where times respect the poset. Sorting the times yields a uniform extension, since every admissible ordering has the same simplex volume and ties have measure zero.
+
+Condition on \(T_a=t\), for \(0<t<1\). Map earlier times by \(s\mapsto (s-t)/t\), and later times by \(s\mapsto(s-t)/(1-t)\). The other coordinates now lie in \([-1,1]\), respect their order constraints, and all strict successors of \(a\) are positive. Apart from boundaries this is a fixed domain, independent of \(t\). Let \(N\) count the negative coordinates and put \(r=t/(1-t)\). By the Jacobian, the conditional density in these new coordinates is proportional to
+\[
+ t^N(1-t)^{|P|-1-N}\ \propto\ r^N.
+\]
+This law is positively associated. Indeed the domain is closed under coordinatewise minimum and maximum, and the weight is a product of one-coordinate weights. On a uniform grid the FKG inequality [2] applies, as the weight of the minimum times that of the maximum equals the product of the two original weights. Passing to the limit is justified for the sign events and counts used here by Riemann sums. All their discontinuities and the boundary lie on finitely many hyperplanes.
+
+\sub{How the odds change}
+For a fixed set \(A_i\), write \(D\) for the event that some coordinate in \(A_i\) is negative. Exclude the trivial case \(p_i=1\), whose factor in (1) is 1. Both \(D,D^c\) have positive measure for every \(t\in(0,1)\) because the transformed domain is fixed. Differentiating the two finite sums of powers of \(r\) gives
+\[
+ \frac{d}{d\log r}\log\frac{\PP_t(D)}{\PP_t(D^c)}
+ =\EE_t[N\mid D]-\EE_t[N\mid D^c]\ \ge 1. \tag{2}
+\]
+Here the subscript indicates conditioning on \(T_a=t\). Inside \(A_i\) the difference is at least one. Outside \(A_i\) it is nonnegative by positive association, since the count of negative outside coordinates and the indicator of \(D\) are both decreasing. Thus the odds divided by \(r\) are nondecreasing.
+
+Let \(u=F_a(t)=\PP(T_a\le t)\). Minimality of \(a\) makes its density nonincreasing, since fixing its time at a larger value only shrinks the permitted region of the other coordinates. Hence \(F_a(t)/t\) is nonincreasing, so \(r/u\) is nondecreasing. With \(g_i(u)=\PP_t(D^c)\), (2) implies that \((1/g_i(u)-1)/u\) is nondecreasing.
+
+\sub{One crossing}
+Each \(g_i\) is decreasing and integrates to \(p_i\), because the quantile \(u\) is uniform. The difference \(g_i(u)-(1+c_i u)^{-1}\) changes sign at most once, from positive to negative, and integrates to zero. Against any bounded decreasing weight its integral is nonnegative, as one sees by subtracting the weight at the crossing. Conditional positive association gives a lower bound \(\int_0^1\prod_i g_i(u)\,du\) on the joint probability. Replace each factor successively by \((1+c_i u)^{-1}\), using the product of the other factors as the decreasing weight. This proves (1). \fin
+\newpage
+\hd{2 \quad A restriction on the preceding ideal}
+Suppose no pair in \(\{a\}\cup Q\) is balanced, where \(Q=\{w:w\parallel a\}\). Write
+\[
+ S=\{w\in Q:\PP(w\bef a)>2/3\},\quad T=Q\setminus S,\qquad
+ H=\PP(a\bef T).
+\]
+Then \(S\) is an ideal of \(P\). Suppose \(S\ne\varnothing\) and let \(l=|\max S|\), \(h=|S|\).
+
+\textbf{Theorem 2.} If \(H>1/3\), then
+\[
+ \boxed{\displaystyle h<\frac{l}{3H-1}.} \tag{3}
+\]
+In particular, if \(T\) has at most two minimal elements, then \(h<(143/57)l\). With at most three minimal elements of \(T\), we have \(h<(184041/4659)l<40l\). These follow from the rational bounds on the first page applied to the singleton sets of minima, padding by empty sets when necessary.
+
+\textbf{Proof.} For any maximal \(x\) of \(S\), write \(\beta_x=h\,\PP_S(x\text{ last})\), with the subscript indicating a uniform extension of \(S\) alone. We prove \(\beta_x<1/(3H-1)\) for every such \(x\). Summing over the maxima then proves (3).
+
+For any ideal \(J\) of \(S\) containing \(x\), write \(n=|J|\). Delete \(S\setminus J\) by maximal deletions. At each deletion from size \(k\), the factorial form of Fishburn's inequality [3] multiplies the last probability of \(x\) by at least \(k/(k-1)\). Thus
+\[
+ \PP_J(x\text{ last})\ge \beta_x/n.
+\]
+Let \(D(J)\) be the expected number of points after \(x\) in a uniform extension of \(J\), plus one. Induction on \(n\) gives
+\[
+ D(J)\le\frac{n+1}{1+\beta_x}.
+\]
+Indeed condition on the last element. If it is \(x\) the count is 1. Otherwise deleting it leaves an ideal containing \(x\) of size \(n-1\), and its conditional order is uniform. Hence
+\[
+ D(J)\le1+\left(1-\frac{\beta_x}n\right)\frac{n}{1+\beta_x}
+ =\frac{n+1}{1+\beta_x}.
+\]
+The base case in which \(x\) is always last follows immediately from \(\beta_x\le n\).
+
+Conditional on \(a\bef T\), stop just before the first point outside \(S\cup\{a\}\), or at the end if there is none. The prefix has set \(I\cup\{a\}\) with \(I\) an ideal of \(S\). Given this set, the order of \(I\) is uniform and \(a\) occupies a uniform slot. Thus \(x\bef a\) has conditional probability zero if \(x\notin I\), and otherwise probability \(D(I)/(|I|+1)\le1/(1+\beta_x)\). Consequently
+\[
+ 1-\frac1{3H}<\PP(x\bef a\mid a\bef T)\le\frac1{1+\beta_x},
+\]
+where the strict inequality uses \(\PP(a\bef x)<1/3\). Rearrangement gives the claimed bound. \fin
+\newpage
+\hd{3 \quad Waiting for all of \(S\)}
+There is a companion to (1) for simultaneous failures. With the same notation,
+\[
+ \PP\big(\text{some member of each }A_i\text{ precedes }a\big)
+ \ \ge\ \int_0^1 \prod_{i=1}^m\frac{c_i u}{1+c_i u}\,du. \tag{4}
+\]
+In Section 1 the difference \((1-g_i(u))-c_i u/(1+c_i u)\) changes sign at most once, from negative to positive. Its integral against any bounded increasing weight is nonnegative. Apply conditional positive association to the negative-coordinate events, and replace each increasing factor in turn, exactly as in (1).
+
+Keep the hypotheses of Section 2. Let \(s=\PP(\text{all of }S\text{ precedes }a)\), and now write \(m=|\min T|\). Use (4) on the singleton sets of maxima of \(S\). With \(C\) given by \(\log(1+C)/C=1/3\), we have
+\[
+ s>\int_0^1\left(\frac{C u}{1+C u}\right)^l du.
+\]
+For \(l=1,2,3\) the three integrals respectively are
+\[
+ \frac23,\qquad \frac13+\frac1{1+C},\qquad
+ \frac{4+5C}{2(1+C)^2}.
+\]
+In particular \(s>1/3\) in all three cases. Indeed \(C<40/7\) since the exponential series through degree eight at \(40/21\) exceeds \(47/7\). Thus for \(l=2,3\) we have \(s>68/141,798/2209\), respectively.
+
+\sub{Theorem 3}
+For \(s>1/3\), let \(\theta>0\) solve
+\[
+ \Phi(\theta):=\int_0^1e^{-\theta t}\,dt=\frac{1-e^{-\theta}}{\theta}=1-\frac{1}{3s}.
+\]
+Then
+\[
+ h\le\frac{1-s}{s}(1+m\theta).
+ \tag{5}
+\]
+In particular,
+\[
+ \begin{array}{rll}
+ l=1&\Longrightarrow&h<\tfrac12(1+\tfrac85m),\\[2pt]
+ l=2&\Longrightarrow&h<\tfrac{73}{68}(1+\tfrac{13}4m),\\[2pt]
+ l=3&\Longrightarrow&h<\tfrac{1411}{798}(1+13m).
+ \end{array}
+\]
+For example, with a greatest element of \(S\) and three minima of \(T\), we necessarily have \(h\le2\). These estimates allow the minima of \(T\) to appear before completion of \(S\).
+
+For the constants, \(\Phi\) decreases, \(\Phi(13/4)<4/13<21/68\), and \(\Phi(13)<1/13<185/2394\). Also \(\Phi(8/5)<1/2\) since \(e^{8/5}<5\). For the latter inequality use the exponential series through degree six and bound the remaining tail by \((5/4)(8/5)^7/7!\).
+\newpage
+\hd{4 \quad Proof of Theorem 3}
+Write \(u_1,\ldots,u_m\) for the minima of \(T\). The minima of \(P-S\) are exactly \(a,u_1,\ldots,u_m\). Let \(p,d_1,\ldots,d_m\) be their respective first probabilities in \(P-S\), with \(p+\sum_i d_i=1\).
+
+Condition on the event \(E\) that all of \(S\) precedes \(a\). Observe the prefix through the last point of \(S\) and let \(b\) be the conditional probability of \(a\) immediately next. Given any such prefix the remainder is uniform, since the prefix already ensures \(E\). Deletion monotonicity applied to \(P-S\) gives \(b\ge p\). Write \(\bar b=\EE[b\mid E]\).
+
+\sub{Insertion bounds the next probability}
+An extension in \(E\) with \(a\) immediately after the last point of \(S\) yields at least \(h\) distinct extensions outside \(E\) by moving \(a\) to earlier positions. The move is legal because \(a\) is minimal. The images are disjoint since moving \(a\) back to just after the last point of \(S\) recovers the source. Thus
+\[
+ h s\bar b\le1-s. \tag{6}
+\]
+
+\sub{Control every minimum of \(T\)}
+We use the comparison estimate in Theorem 1 of the companion note \emph{First probabilities and balanced pairs}. For distinct minimal elements \(x,y\) with first probabilities \(p_x,p_y\), it gives
+\[
+ \PP(x\bef y)\le\Phi(p_y/p_x).
+\]
+At a prefix as above, \(u_i\) either has appeared, or it is available with first probability at least \(d_i\) by deletion monotonicity. In either case
+\[
+ \PP(a\bef u_i\mid\text{prefix})\le
+ \Phi(d_i/b)=\frac b{d_i}\left(1-e^{-d_i/b}\right).
+\]
+For fixed \(d_i>0\) the right side increases with \(b\) and has second derivative \(-d_i e^{-d_i/b}/b^3\). Jensen's inequality and \(\PP(u_i\bef a)<1/3\) therefore give
+\[
+ 1-\frac1{3s}<\PP(a\bef u_i\mid E)\le\Phi(d_i/\bar b).
+\]
+Consequently \(d_i<\theta\bar b\). Summing with \(p\le\bar b\) yields \(1\le(1+m\theta)\bar b\). Together with (6) this proves (5). \fin
+
+\sub{References}
+{\small [1] L.\ A.\ Shepp, \emph{The XYZ conjecture and the FKG inequality}, Annals of Probability 10 (1982), 824--827.\par
+[2] C.\ M.\ Fortuin, P.\ W.\ Kasteleyn and J.\ Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Communications in Mathematical Physics 22 (1971), 89--103.\par
+[3] P.\ C.\ Fishburn, \emph{A correlational inequality for linear extensions of a poset}, Order 1 (1984), 127--137. For the factorial form see \href{https://arxiv.org/pdf/2610.25227\#page=4}{Virtanen, \S2}.}
+\end{document}

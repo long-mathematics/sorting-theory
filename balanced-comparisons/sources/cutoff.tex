@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad LOCAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Bounding the number of earlier points\par}
+{\large\color{teal}A finite bound when a minimal element faces few later choices\par}
+\medskip
+
+Let \(a\) be a minimal element of a finite poset \(P\). Write \(x\bef y\) for precedence in a uniform linear extension. Suppose there is no balanced pair among \(a\) and the elements incomparable with \(a\). Split those incomparable elements into \(S\), which precede \(a\) with probability greater than \(2/3\), and \(T\), which follow \(a\) with probability greater than \(2/3\). Write
+\[
+ H=\PP(a\text{ precedes every member of }T),\quad
+ h=|S|,\quad l=|\max S|,\quad m=|\min T|.
+\]
+Here \(S\) is an ideal. This note combines the estimates in \emph{Joint comparisons at a minimal element} and the planar integration lemma in \emph{Harmonic numbers and balanced pairs}. The full poset may have arbitrary width.
+
+\sub{Theorem}
+If \(S\ne\varnothing\) and \(H>1/3\), then
+\[
+ l<1+\frac{24(7/9-H/2)}{\sqrt{2}\,(H-1/3)},\qquad h<\frac{l}{3H-1}.
+\]
+Consequently the following integer upper bounds hold.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Assumption & Lower bound on \(H\) & \(l\) at most & \(h\) at most\\\midrule
+\(m\le2\)& \(200/429\)&63&158\\
+\(m\le3\)& \(62900/184041\)&930&36,737\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second inequality and the strict rational lower bounds in the table are Theorems 2 and 1 of \emph{Joint comparisons at a minimal element}. The first inequality is proved below. Section 4 improves the count by integrating a variable lower bound on the gaps and verifies the integer bounds in the table.
+
+\sub{An estimate for a real random variable}
+For a real variable \(Z\) with a log-concave density, positive near 0, suppose \(p=\PP(Z<0)<1/3\). The distribution function \(F\) is log-concave by integration over a half-line (in our application also directly by convexity of half-space sections). Thus \(F(t)\le p e^{ct}\) by the tangent at zero, with \(c=F'(0)/p>0\). Integrating on the two sides of zero gives
+\[
+ \EE Z_-\le p/c,\qquad \EE Z_+\ge (-\log p-1+p)/c.
+\]
+It follows that
+\[
+ \EE Z\ \ge\ \frac{-\log p-1}{-\log p-1+2p}\EE|Z|>\tfrac18\EE|Z|.
+ \tag{1}
+\]
+For the last step use \(\log 3>1+2/21\), for example by the first three nonzero terms in the series for \(2\operatorname{arctanh}(1/2)\).
+\newpage
+\hd{1 \quad Inserting the minimal element}
+Use uniform times \(T_i\) on the order polytope, so their order is a uniform extension. Write \(\EE_0\) for expectation on the order polytope of \(P-a\), and \(\EE\) for the original poset. Define
+\[
+ W=\min_{i>a} T_i,\qquad C=\min\big(W,\min_{i\in T}T_i\big),\qquad
+ \mu=\EE_0 W,\qquad \lambda=\EE_0 W^2/\mu^2,
+\]
+taking a missing minimum to be 1. One can insert \(a\) anywhere from 0 to \(W\), so a function of the other times has expectation \(\EE f=\EE_0[W f]/\mu\). Thus
+\[
+ \EE_0 C=H\mu,\qquad \EE T_a=\lambda\mu/2,\qquad
+ \EE_0\min(T_x,W)=\mu\PP(a\bef x)<\mu/3\quad (x\in S).
+ \tag{2}
+\]
+Also \(1\le\lambda\le2\). Indeed \(G(t)=\PP_0(W>t)\) is log-concave by convexity of the defining region and Brunn--Minkowski. As \(G(0)=1\), \(G(s+t)\le G(s)G(t)\) for nonnegative \(s,t\). Integrating gives \(\EE_0 W^2/2\le\mu^2\).
+
+\sub{The available interval at a maximum}
+Let \(x\) be maximal in \(S\). Given all times except \(T_x\) in the smaller poset \(P-a\), its conditional distribution is uniform on \([L_x,U_x]\), from the largest predecessor time to the smallest successor time, with endpoints 0 and 1 if needed. This interval is the same in \(P\), since \(x\) and \(a\) are incomparable. Write \(w_x=U_x-L_x\). Every successor of \(x\) lies in \(T\) or above \(a\), so \(U_x\ge C\). Neither \(C\) nor \(W\) depends on the unspecified time \(T_x\).
+
+Consequently the conditional mean of \(T_x\) is at least \(C/2\), and that of \(\min(T_x,W)\) is at least \(C-w_x/2\), since \(\min(T_x,W)\ge C-(U_x-T_x)\). Using (2) gives
+\[
+ \EE_0 T_x\ge H\mu/2,\qquad
+ \EE_0 w_x>2(H-1/3)\mu .
+ \tag{3}
+\]
+The order polytope is closed under coordinatewise minima and maxima, so its uniform law has positive association by the FKG inequality (or the grid proof in \emph{First probabilities and balanced pairs}). As \(T_x,W\) are increasing,
+\[
+ \EE T_x=\EE_0[WT_x]/\mu\ge\EE_0 T_x\ge H\mu/2.
+\]
+By (1) for \(T_a-T_x\), we also have \(\EE T_x<\EE T_a\). These applications of (1) concern differences of incomparable coordinates. Their densities are log-concave by convexity of slices and positive near zero since both strict comparisons are feasible.
+\newpage
+\hd{2 \quad The number of maxima}
+\sub{Changing the weighting of the intervals}
+The functions \(W,w_x\) on the order polytope of \(P-a\) are nonnegative and concave, since each is a minimum of affine functions. We claim
+\[
+ \EE_0[Ww_x]\ge \tfrac12\sqrt{\EE_0 W^2\,\EE_0 w_x^2}.
+ \tag{4}
+\]
+For \(s,t\ge0\) put \(f(s,t)=\PP_0(W\ge s,w_x\ge t)\). This function is log-concave by Brunn--Minkowski applied to the fibers of the convex region under the two concave functions. It is bounded, nonincreasing in both arguments, compactly supported and positive near the origin.
+
+Use the radial construction on page 3 of \emph{Harmonic numbers and balanced pairs}, multiplying the squared radii by the integral of \(f\) if it has first been normalized. The region with radial lengths \(R(\theta)^2=2\int_0^\infty r f(r\theta)\,dr\) is convex. Its area is \(\int f=\EE_0[Ww_x]\). The two axis lengths are \(\sqrt{\EE_0 W^2}\) and \(\sqrt{\EE_0 w_x^2}\). The triangle with these two endpoints and the origin lies in the region. This proves (4). With (3) it gives
+\[
+ \EE w_x=\EE_0[Ww_x]/\mu
+ \ \ge\ \tfrac12\sqrt\lambda\,\EE_0 w_x
+ \ >\ \sqrt\lambda\,(H-1/3)\mu .
+ \tag{5}
+\]
+
+\sub{Summing consecutive mean differences}
+Order the \(l\) maxima of \(S\) by increasing \(\EE T_x\). All means are distinct and increasing in the majority order by (1). Given all other coordinates of \(P\), two such points \(x,y\) have independent uniform times on their available intervals. Their conditional expected absolute difference is at least \((w_x+w_y)/6\). Indeed write the times as their midpoints plus \(w_x V,w_y V'\) for independent uniforms on \([-1/2,1/2]\). By symmetry and convexity the expectation is smallest when the midpoints coincide. The resulting function of the widths is convex and symmetric, so it can only decrease on replacing both by their average. Equal widths \(w\) give \(w/3\).
+
+For consecutive \(x,y\) in this order, (1) and (5) now give
+\[
+ \EE(T_y-T_x)>\sqrt{\lambda}\,(H-1/3)\mu/24 .
+\]
+We complete the argument by estimating the range of these means using the insertion identities (2).
+\newpage
+\hd{3 \quad A sharper range for the mean times}
+For maximal \(x\in S\), set \(X=T_x\) and define
+\[
+ M=\min(X,W),\qquad b=\EE_0 M,\qquad v=\EE_0 X.
+\]
+By (2), \(b<\mu/3\). We will show
+\[
+ \EE T_x<\mu\left(\frac{\sqrt{2\lambda}}{3}+\frac19\right). \tag{6}
+\]
+
+\sub{A bound under the smaller poset}
+For each \(Z=X,W,M\), the survival function \(G_Z(t)=\PP_0(Z>t)\) is log-concave on \([0,\infty)\), since the region defining the event is cut out by affine inequalities in the coordinates and \(t\). It equals 1 at zero and vanishes for \(t>1\). Consequently
+\[
+ \EE_0 Z^2\le2(\EE_0 Z)^2,
+\]
+as follows by integrating \(G_Z(s+t)\le G_Z(s)G_Z(t)\) over \(s,t\ge0\).
+
+If \(z=\EE_0 Z\), then \(G_Z(t)-e^{-t/z}\) has integral zero and changes sign at most once from positive to negative. Indeed \(\log G_Z(t)+t/z\) is concave and starts at zero. Thus integrating the difference against any bounded decreasing weight gives a nonnegative result, by subtracting the value of that weight at the crossing. Positive association of the increasing events \(X>t\), \(W>t\), followed by two such replacements, gives
+\[
+ b\ge\int_0^\infty G_X(t)G_W(t)\,dt
+ \ge\int_0^\infty e^{-t/v-t/\mu}\,dt
+ =\frac{v\mu}{v+\mu}.
+\]
+Since \(b<\mu/3\), this implies \(v<\mu/2\).
+
+\sub{Returning to the original poset}
+Set \(t=\sqrt{\EE_0 M^2}/\mu<\sqrt2/3\). By \(WX=M(W+X)-M^2\) and Cauchy--Schwarz,
+\[
+ \frac{\EE T_x}{\mu}=\frac{\EE_0 WX}{\mu^2}
+ \le t\left(\sqrt\lambda+\frac{\sqrt2 v}{\mu}\right)-t^2
+ <t(\sqrt\lambda+1/\sqrt2)-t^2.
+\]
+The last expression increases for \(0\le t\le\sqrt2/3\), since \(\lambda\ge1\). Substitution gives (6).
+
+\sub{Sum the gaps}
+By (3) and positive association, \(\EE T_x\ge H\mu/2\). Using (6), the range of the means divided by \(\mu\sqrt\lambda\) is less than
+\[
+ \frac{\sqrt2}{3}+\frac{1/9-H/2}{\sqrt\lambda}
+ \le \frac{7/9-H/2}{\sqrt2}.
+\]
+The inequality holds because \(H>1/3\) and \(\lambda\le2\). Summing the lower bounds for the \(l-1\) consecutive gaps from Section 2 therefore gives
+\[
+ l-1<\frac{24(7/9-H/2)}{\sqrt2(H-1/3)}.
+\]
+This proves the general inequalities in the theorem. We refine the numerical bounds next.
+\newpage
+\hd{4 \quad Use the wider intervals at smaller means}
+Let \(H_0\) be the corresponding rational lower bound on \(H\) in the table. Put
+\[
+ t=\sqrt\lambda,\qquad A=t(H_0-1/3),\qquad R=\sqrt2\,t/3+1/9.
+\]
+Thus \(1\le t\le\sqrt2\). Every maximum \(x\) of \(S\) has normalized mean \(b_x=\EE T_x/\mu\) between \(H_0/2\) and \(R\). By positive association applied to \(W,C\) in the smaller poset and by (2),
+\[
+ \EE U_x\ge\EE C=\EE_0[WC]/\mu\ge\EE_0 C=H\mu.
+\]
+The conditional uniform distribution of \(T_x\) on its available interval gives \(\EE w_x=2(\EE U_x-\EE T_x)\). Combining this with (5) yields
+\[
+ \EE w_x/\mu\ge w(b_x),\qquad w(b)=\max\{A,2(H_0-b)\}.
+\]
+
+\sub{Sum by integration}
+For consecutive maxima \(x,y\) in increasing order of their means, the argument in Section 2 gives
+\[
+ b_y-b_x>\frac{w(b_x)+w(b_y)}{48}.
+\]
+Since \(w\) is convex, its average on this interval is at most the mean of its endpoint values. Applying Jensen's inequality to the reciprocal therefore gives
+\[
+ \int_{b_x}^{b_y}\frac{db}{w(b)}
+ \ge\frac{2(b_y-b_x)}{w(b_x)+w(b_y)}>\frac1{24}.
+\]
+Both choices of \(H_0\) satisfy \(0<A<H_0<R\). Summing over consecutive pairs and integrating on either side of \(H_0-A/2\) gives
+\[
+ l-1 < 24\int_{H_0/2}^R\frac{db}{w(b)}
+ = 12\log(H_0/A)+12+24(R-H_0)/A.
+\]
+The right side increases with \(t\), since its derivative is
+\[
+ -12/t+\frac{24(H_0-1/9)}{t^2(H_0-1/3)}>0.
+\]
+Take \(t=\sqrt2\), so \(R=7/9\), and decrease \(A\) to \(A_0=(7071/5000)(H_0-1/3)\) to get a rational upper estimate for the last term.
+
+\sub{Exact checks}
+In the two rows of the table use \(c=91/100\) and \(c=84/25\), respectively. Direct rational arithmetic gives \(\sum_{i=0}^9c^i/i!>H_0/A_0\) in both cases, so the logarithm is less than \(c\). Substituting \(c,A_0\) gives the upper bounds \(631945931/10076175<63\) and \(85030830668/91510525<930\) for \(l-1\). Hence \(l\le63\) in the first case and \(l\le930\) in the second. The bounds \(h<l/(3H_0-1)\) now yield \(h<3003/19\) and \(h<57052710/1553\), giving the two integer bounds stated on the first page. \fin
+\end{document}

@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad LOCAL CRITERION}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Balanced pairs at a minimal element\par}
+{\large\color{teal}A local criterion with no restriction on the width of the poset\par}
+\medskip
+
+Let \(P\) be a finite poset. Write \(b\bef c\) if \(b\) precedes \(c\) in a uniformly random linear extension. A pair is \emph{balanced} if \(\PP(b\bef c)\in[1/3,2/3]\). Fix a minimal element \(a\) and write
+\[
+ Q=\{w:w\parallel a\},\quad q(w)=\PP(a\bef w),\quad
+ S=\{w\in Q:q(w)<1/3\},\quad T=\{w\in Q:q(w)>2/3\}.
+\]
+
+\textbf{Theorem.} If \(|S|\ge2\), \(|\max S|\le2\) and \(|\min T|\le2\), then \(Q\cup\{a\}\) contains a balanced pair. If \(|\min T|\le1\), the conclusion holds for every nonempty \(S\), with no condition on its maxima.
+
+This strengthens the local width-two hypothesis in Section 4 of the companion note \emph{Balanced comparisons through width three}. Here \(S\) and \(T\) can have arbitrary width. We require no matching between the maxima of \(S\) and the minima of \(T\). The argument uses a finite rational certificate. The general conjecture remains open.
+
+\sub{Setup and two standard inequalities}
+Suppose there is no balanced pair in \(Q\cup\{a\}\). Then \(Q=S\sqcup T\). The set \(S\) is an ideal in \(P\), since predecessors of members of \(Q\) belong to \(Q\), and \(q\) is weakly increasing along chains. Say \(b\) beats \(c\) if \(\PP(b\bef c)>2/3\). This defines a total order on \(Q\cup\{a\}\). Indeed, if \(b\) beats \(c\) and \(c\) beats \(w\), then \(\PP(b\bef w)>1/3\), hence it exceeds \(2/3\). In particular, each point of \(S\) beats every point of \(T\).
+
+Conditional on a specified prefix set, its internal order and the suffix are independent uniform extensions of their respective induced posets. For distinct minima \(b,c\) in a poset \(H\) of size \(m\), the factorial form of Fishburn's inequality [1] gives
+\[
+ e(H)e(H-\{b,c\})\ge\frac{m}{m-1}\,e(H-b)e(H-c),
+\]
+where \(e\) counts extensions. Thus deleting \(c\) increases the probability that \(b\) is first by a factor of at least \(m/(m-1)\). We also use the dual for maxima. In particular, if a point is available, its chance of coming next can only increase as other points are removed in legal order.
+
+Write \(h=|S|\), and let \(F\) be the probability that some member of \(T\) comes before \(a\). If \(T\) has minima \(u,v\), the XYZ inequality of Shepp [2] gives
+\[
+ 1-F=\PP(a\bef u,\ a\bef v)\ge\PP(a\bef u)\PP(a\bef v)>4/9. \tag{1}
+\]
+\newpage
+\hd{1 \quad The cases with a single boundary point}
+Let \(r>0\) denote the probability that the first \(h\) elements form \(S\), and \(z\) the probability of this prefix set followed immediately by \(a\). Moving \(a\) to the front shows that its first probability is at least \(z\).
+
+\sub{At most one minimum of \(T\)}
+Stop immediately before the first element outside \(S\cup\{a\}\), or at the end if there is none. The resulting prefix contains \(a\) exactly when no element of \(T\) precedes \(a\). In this case, conditional on its set \(I\cup\{a\}\), the order of \(I\subseteq S\) is uniform and \(a\) is inserted in a uniform slot. For any fixed maximum \(x\) of \(S\), the chance of \(x\bef a\) is at most \(1/2\). This is immediate if \(x\notin I\). Otherwise \(x\) is maximal in \(I\), so conditional on the order of the other elements its legal ranks form a final interval, giving mean rank at least \((|I|+1)/2\).
+
+When \(T\) is empty, \(F=0\). With a unique minimum \(u\), \(F=\PP(u\bef a)<1/3\). In either case, \(\PP(x\bef a)\le F+(1-F)/2<2/3\), a contradiction. This argument also covers \(h=1\). We henceforth assume \(h\ge2\) and \(\min T=\{u,v\}\).
+
+\sub{A greatest element \(g\) of \(S\)}
+Let \(d,e\) be the probabilities of \(u,v\) coming first in \(P-S\). Its only other minimum is \(a\), so \(z=r(1-d-e)\). Moving \(a\) from just after \(S\) into any of the \(h\) earlier slots gives \(hz\le q(g)<1/3\), hence \(z<1/6\). Put \(s=\PP(g\bef a)>2/3\).
+
+First suppose \(g<u\), relabelling if needed. Let \(t=re\). Whenever \(g\bef a\), the probability of \(u\) immediately after \(g\) is at least \(d\), since \(S\) is then complete and \(u\) was unavailable before \(g\). Also count the disjoint prefix \(S,v,u\), of mass at least \(td\). Conversely, if \(g\bef a\) and \(S\) is not the prefix set, then \(v\bef g\). Together with the disjoint prefixes \(S,v\) and \(S,u,v\) this gives
+\[
+ d(s+t)<1/3,\qquad s-r+t(1+d)<1/3.
+\]
+Thus \(d(2+3t)<1\) and \(r>1/3+t(1+d)\). Multiplying the latter by \(1-d\) and using \(r(1-d)=t+z<t+1/6\) gives \((1-2d)/6<td^2\). Yet the first bound gives \((1-2d)/6>td/2\) with \(d<1/2\), impossible.
+
+Otherwise \(g\) is incomparable with both \(u,v\). Let \(W\) be the probability of a first exit from \(S\) through \(u\) or \(v\) before completing \(S\). Then \(F=r-z+W\). Swapping \(g\) with the next point in prefixes \(S,u\) and \(S,v\) gives \(W\ge r-z\), hence \(W\ge F/2\). Write \(\delta=\PP(\text{some }T\text{ before }a\bef g)\). Taking \(a\) next in the event of mass \(W\) gives \(\delta\ge zF/2\). Thus \(1/3>q(g)\ge 2z+\delta\), so
+\[
+ s=F+z-\delta<F+\frac{1-F/2}{3(2+F/2)}\le\frac59+\frac{13}{123}<\frac23.
+\]
+The middle expression increases with \(F\), and we used (1). \fin
+\newpage
+\hd{2 \quad Two maxima and two minima}
+Label \(\max S=\{x,y\}\) and \(\min T=\{u,v\}\) so that
+\(\PP(x\bef y)<1/3\) and \(\PP(u\bef v)<1/3\). Let \(k=|\downarrow_S x|\), \(j=|\downarrow_S y|\), including the endpoints. Then \(1\le k,j<h\) and \(k+j\ge h\). For a uniform extension of \(S\) alone let \(\alpha\) be the probability that \(x\bef y\), equivalently that \(y\) is last. Removing all elements outside \(\downarrow_S x\) by maximal deletions increases the chance of \(x\) being last by a factor at least \(h/k\). The same argument for \(y\) gives
+\[
+ (h-k)/h\le\alpha\le j/h.
+\]
+If \(k=j=h-1\), the maxima have identical predecessor sets and \(\alpha=1/2\).
+
+\sub{Events and variables}
+Retain \(r,z,d,e\), so \(z=r(1-d-e)\). If an extension exits \(S\) before completing it, its first outsider is \(a,u\), or \(v\). Denote the events and their masses by \(B,U,V\), respectively. Refine \(U\) by the subscript \(x\) if \(x\) has appeared, \(y\) if \(y\) has appeared, and \(o\) if neither has appeared. Both cannot have appeared, since together their ideals cover \(S\). Refine \(V\) similarly. Put
+\[
+ X=U_x+V_x,\quad Y=U_y+V_y,\quad O=U_o+V_o,\qquad r+B+U+V=1.
+\]
+Define six further masses
+\[
+\begin{array}{ll}
+ C=\PP(B,\ x\bef a), &G=\PP(B,\ y\bef a),\\
+ L=\PP(U\cup V,\ a\bef x), &M=\PP(U\cup V,\ a\bef y),\\
+ K=\PP(U,\ a\text{ before completion of }S),&
+ N=\PP(V,\ a\text{ before completion of }S).
+\end{array}
+\]
+The fifteen nonnegative coordinates will be \((r,B,z,C,G,L,M,K,N,U_x,U_y,U_o,V_x,V_y,V_o)\). With \(f=1/3\), the definitions give
+\[
+ B+z=1-F>4/9,\qquad B-C+L=q(x)<f,\qquad B-G+M=q(y)<f. \tag{2}
+\]
+Also \(K\le U,\ N\le V,\ L\le Y+O,\ M\le X+O\). The union of the events counted by \(L,M\) has mass \(K+N\), and their intersection has mass at most \(O\). Thus
+\[
+ \max(L,M)\le K+N\le L+M\le K+N+O.
+\]
+
+\sub{Lower bounds for a minimum of \(T\) preceding \(a\)}
+In \(V\) outside the subevent of mass \(N\), \(S\) finishes before \(a\). At that moment either \(u\) has appeared or its chance of coming next is at least \(d\). Also count all of \(U\) and the disjoint prefixes \(S,u\) and \(S,v,u\), using deletion monotonicity for the last one. Interchanging \(u,v\) gives the companion bound
+\[
+ U+rd(1+e)+d(V-N)<f,\qquad V+re(1+d)+e(U-K)<f. \tag{3}
+\]
+\newpage
+\hd{3 \quad Insert \(a\) and bound the size of \(S\)}
+Use the stopping rule of Section 1. When the prefix contains \(a\), write its set as \(I\cup\{a\}\), with \(I\subseteq S\). The full case \(I=S\) has mass \((h+1)z\), including \(hz\) from \(B\). The other cases have total mass \(B-hz\). Let \(P_x,P_y\) be the masses of proper cases containing \(x,y\), respectively. They are disjoint, so \(P_x+P_y\le B-hz\).
+
+Let \(R_x\) be the mean rank of \(x\) in a uniform extension of \(S\). Write \(n=h-k\), \(c_x=(n+1)/(2h)\), using \(n'=h-j\), \(c_y=(n'+1)/(2h)\) on the other side. On a proper prefix of size \(|I|=m\) containing \(x\), its legal ranks in \(I\) form a final interval starting no earlier than \(k\), given the other points in order. Thus the probability of \(x\bef a\) is at most \(1-(m+k)/(2(m+1))\le c_x\). In the full case, exactly \(h-\operatorname{rank}_S(x)\) slots put \(a\) after \(x\) and before completion. Therefore
+\[
+ (h-R_x)z\le C\le c_x P_x+(h-R_x)z,\qquad
+ h-R_x\le\min\{n/2,\alpha/(1-\alpha)\}. \tag{4}
+\]
+The rank bound \(n/2\) follows from the same final-interval argument. For the second bound, generate an extension of \(S\) backwards. As long as \(x\) remains, the probability that the next deletion is different from \(x\) is at most \(\alpha\) by dual deletion monotonicity. Summing the tail bounds \(\alpha^i\) gives the result. Use (4) also with \((y,G,n',1-\alpha)\) in place of \((x,C,n,\alpha)\).
+
+If \(k+j=h\), the two principal ideals are disjoint and have no cross relations. Uniformly shuffling their internal orders gives \(h-R_x=n/(k+1)\), since the \(n\) elements of the other ideal are distributed symmetrically among \(k+1\) gaps. The dual formula for \(y\) is \(h-R_y=n'/(j+1)\).
+
+\sub{A finite cutoff}
+Since \(c_x,c_y\le1/2\) and \(n+n'\le h\), (4) gives \(2(C+G)\le B\), hence \(B<4/9\) by (2). For this paragraph only, interchange the two sides if needed so that \(n\le n'\). At least one of \(h-R_x,h-R_y\) is at most one by (4). The other is at most \(n'/2\). Thus
+\[
+ C+G\le c_y(B-hz)+(1+n'/2)z=c_yB+z/2,
+ \qquad B-1/3<C\le c_xB-z/2.
+\]
+Using \(c_x+c_y\le1/2+1/h\), we get
+\[
+ 2B-2/3<C+G<1/3-B/2+B/h,\qquad
+ \frac{4h}{9(h+1)}<B<\frac{2h}{5h-2}.
+\]
+The lower bound uses \(z\le B/h\) and (2). The interval is empty for \(h\ge13\). From now on \(2\le h\le12\), and the labelling again satisfies \(\PP(x\bef y)<1/3\).
+\newpage
+\hd{4 \quad Comparisons and possible next elements}
+Write \(g_x=n/(k+1)\) if \(k+j=h\), and \(g_x=n/2\) otherwise. Define \(g_y\) analogously. Then
+\[
+ p_x=(C-g_x z)/c_x\le P_x,\qquad p_y=(G-g_y z)/c_y\le P_y.
+\]
+By (4) we have \(C\le c_x(B-hz)+g_xz\) and \((1-\alpha)[c_x(B-hz)-C]+\alpha z\ge0\), and the corresponding bounds for \(G\). When \(k+j=h\), also \(C\ge g_xz\), \(G\ge g_yz\).
+
+The event of mass \(r\) has uniform internal order on \(S\). So do the \(hz\) extensions counted by moving \(a\) from immediately after \(S\) into an earlier slot. All of \(X\) and \(P_x\) have \(x\bef y\), disjointly from both events. Consequently
+\[
+ p_x+p_y\le B-hz,\qquad
+ \alpha(r+hz)+X+\max(0,p_x)<f. \tag{5}
+\]
+
+\sub{An aggregate prefix recurrence}
+For \(0\le i\le n\) let \(b_i\) be the probability that the first \(h-i\) elements form a subset of \(S\) containing \(x\). Thus \(b_0=r\). For \(i\ge1\) write \(a_i,u_i,v_i\) for the masses of these prefixes followed immediately by \(a,u,v\), respectively. Their sums are \(C,U_x,V_x\), respectively.
+
+The remaining possibility is a next element of \(S\). To count this, condition on the enlarged prefix set \(J\) of size \(h-i+1\), with \(x\in J\subseteq S\). The last member of \(J\) must differ from \(x\). Since \(J\) is an ideal of \(S\), delete \(S\setminus J\) by maximal deletions. The probability of \(x\) being last in \(J\) is at least \(1-\alpha\). Summing over \emph{all} such \(J\) gives
+\[
+ b_i\le a_i+u_i+v_i+\alpha b_{i-1},\qquad
+ \sum_{i=1}^n b_i\le H_x:=(C+X+\alpha r)\sum_{m=0}^{n-1}\alpha^m. \tag{6}
+\]
+The sum bound follows by iteration, since each contribution uses at most \(n\) terms. This step permits arbitrary branching inside \(S\).
+
+At any such prefix, \(u\) is either unavailable or has probability at most \(d\) of coming next. Indeed, deleting the rest of \(S\) can only increase that probability. The same holds for \(v\). Thus
+\[
+ U_x\le dH_x,\qquad V_x\le eH_x,\qquad X\le\min(1,d+e)H_x.
+\]
+All these bounds also hold on the \(y\) side with \((n',G,Y,1-\alpha)\) replacing \((n,C,X,\alpha)\).
+\newpage
+\hd{5 \quad Count additional comparisons}
+In the stopping rule of Section 1, each proper case has at most \(h\) slots for \(a\). In the full case exactly one of the \(h\) slots that contribute to \(B\) puts \(a\) first. Hence \(\PP(a\text{ first})\ge B/h>4/[9(h+1)]\). In what follows let \(\lambda\) be any nonnegative lower bound on \(B/h\), also a lower bound on the probability that \(a\) comes next whenever it is still present.
+
+Taking \(a\) immediately after an early exit through \(u,v\) gives
+\[
+ L\ge\lambda(Y+O),\quad M\ge\lambda(X+O),\quad
+ K\ge\lambda U,\quad N\ge\lambda V.
+\]
+In \(O\), both maxima are missing. Taking \(a\) next contributes twice to \(L+M\) and once to \(K+N\). If a different point is taken next, a maximum is still missing, so taking \(a\) one step later contributes at least once to each sum. If the first chance of taking \(a\) is \(p\ge\lambda\), these contributions are at least \(2p+(1-p)\lambda\) and \(p+(1-p)\lambda\), respectively. Consequently
+\[
+ \begin{aligned}
+ L+M&\ge\lambda(X+Y)+(3\lambda-\lambda^2)O,\\
+ K+N&\ge\lambda(X+Y)+(2\lambda-\lambda^2)O.
+ \end{aligned} \tag{7}
+\]
+
+\sub{Move \(a\) earlier than the first point of \(T\)}
+For any prefix \(I,u\) with \(I\subsetneq S\), the chance of \(a\) coming immediately next is at least \(\lambda\). On those extensions, move \(a\) earlier to any of the \(|I|+1\) positions before \(u\). These are valid disjoint images. Indeed \(a\) is minimal, all the elements it passes are incomparable with it, and the image identifies the first member of \(T\) and all preceding members of \(S\). Each image has \(u\bef v\). The number of positions is at least \(k+1\) for \(U_x\), at least \(j+1\) for \(U_y\), and at least one for \(U_o\).
+
+Also count the prefixes \(S,u\), of mass \(rd\). The part followed immediately by \(a\) has mass at least \(rd(1-d-e)=dz\) by deletion monotonicity. Here there are \(h+1\) earlier positions. The images are disjoint from those for proper \(I\) and from the original extensions, which all have \(u\bef a\). Thus
+\[
+ U+rd+(h+1)dz+\lambda\big[(k+1)U_x+(j+1)U_y+U_o\big]<f. \tag{8}
+\]
+Using only those proper prefixes missing \(x\) or missing \(y\), respectively, bounds \(\PP(u\bef x)\) and \(\PP(u\bef y)\) from below. Since both are below \(f\), this yields
+\[
+ U_y+U_o+\lambda[(j+1)U_y+U_o]<f,\qquad
+ U_x+U_o+\lambda[(k+1)U_x+U_o]<f. \tag{9}
+\]
+Use (9) also for \(V\), since \(x,y\) both beat \(v\).
+\newpage
+\hd{6 \quad The case \(h=2\)}
+Here \(x,y\) are both minimal in \(P\). The first probability of \(x\) is
+\[
+ \xi=C+X+r/2<f,
+\]
+by conditioning on the second point after an initial \(x\). Write \(w_u\in\{0,1,2,3\}\) for the sum of 1 if \(x<u\) and 2 if \(y<u\), and define \(w_v\) similarly. The only possible predecessors of \(u,v\) are \(x,y\).
+
+We have \(U_o=\PP(u\text{ first})\le d\), by deleting \(S\) if \(u\) is minimal. If \(x<u\), then \(U_y=0\), and if \(y<u\), then \(U_x=0\). Either relation gives \(U_o=0\). If \(w_u=0\), then \(U_x\) is the mass of prefixes \(x,u\), equal by swapping to that of \(u,x\). Likewise \(U_y\) is the mass of \(u,y\). Hence
+\[
+ U_o\ge\max(U_x,U_y),\qquad U_x\ge\xi U_o,\qquad
+ U_x,U_y\ge rd/2. \tag{10}
+\]
+The middle inequality follows by deletion of \(u\). For the last two, start with the prefixes \(x,y,u\) and \(y,x,u\), each of mass \(rd/2\), and swap \(u\) one step earlier. The bound \(U_x\ge\xi U_o\) holds trivially if \(w_u\ne0\). All claims hold for \(v,V,e\) as well.
+
+\sub{When neither minimum of \(T\) requires \(x\)}
+Suppose \(x\not<u\) and \(x\not<v\). Let \(\phi\ge\lambda\) be a lower bound on the probability that \(a\) comes next after \(x\) is first. This probability is \(C/\xi\). By (2) and (4), \(C\ge z/2>(4/9-B)/2\).
+
+Any prefix counted in \(X\) is \(x,w\) for \(w\in\{u,v\}\) minimal in \(P\). Its chance of being followed by \(a\) is at least \(\phi\). For \(\PP(x\bef y)\), count prefixes starting with \(x\), then separately \(a,x\) of mass \(C\), and \(w,x\) of total mass \(X\). Additionally each \(x,w,a\) gives two disjoint images \(w,a,x\) and \(a,w,x\), both before \(y\). Thus
+\[
+ \xi+C+(1+2\phi)X<f.
+\]
+For \(M\), count \(x,w,a\), then \(w,x,a\) obtained by swapping the first two, and separately \(w,a\) where \(w\) is first. The last two classes have lower bounds \(\lambda X\) and \(\lambda O\). For \(L\), count the immediate choices of \(a\) after exits in \(Y,O\), then also the images \(w,y,a\) of \(y,w,a\) when \(w\) is minimal. This gives
+\[
+ M\ge\phi X+\lambda(O+X),\qquad
+ L\ge\lambda\big(Y+O+\mathbf1_{w_u=0}U_y+\mathbf1_{w_v=0}V_y\big).
+\]
+\newpage
+\hd{7 \quad The rational certificate}
+The finite check rules out a simultaneous solution of the inequalities above. The checker \texttt{check.py} and certificate \texttt{weights.json} are supplied with this note. Use \texttt{python -I -S check.py} in their directory. Verification uses only the Python standard library. The optional \texttt{--generate} mode uses SciPy to suggest weights, which are then checked exactly.
+
+\sub{Parameter ranges}
+The checker takes all \(2\le h\le12\), \(1\le k,j<h\), \(k+j\ge h\). It starts with \(d,e\in[0,1]\), \((h-k)/h\le\alpha\le j/h\), setting \(\alpha=1/2\) when \(k=j=h-1\). Use \(\lambda=4/[9(h+1)]\) except for the refinements below. For \(h=2\) take all sixteen ordered pairs \((w_u,w_v)\).
+
+\begin{itemize}
+\item For \((w_u,w_v)=(0,0),(0,2),(2,2)\), split \(B\) into intervals \([i/40,(i+1)/40]\) for \(11\le i\le17\). They cover \(8/27<B<4/9\) from Section 3. Increase \(\lambda\) to \(\max(4/27,i/80)\).
+\item For \((w_u,w_v,i)=(0,0,12),(0,2,12),(0,2,13)\), split \(\xi\) into intervals \([l/36,(l+1)/36]\), \(0\le l\le11\), covering \(0<\xi<1/3\). Use \(U_x\ge(l/36)U_o\) and \(V_x\ge(l/36)V_o\) from (10). By Section 6 take
+\[
+ \phi=\max\left\{\lambda,\ \frac{18}{l+1}\left(\frac49-\frac{i+1}{40}\right)\right\}.
+\]
+Otherwise use \(\phi=\lambda\) and omit the products involving \(\xi\) in (10).
+\end{itemize}
+
+\sub{What is verified}
+Write every constant as a multiple of \(r+B+U+V=1\). For each of the resulting 352 cases, recursively bisect a longest side of the \((d,e,\alpha)\) box. The function \texttt{rows} weakens strict inequalities to weak ones and substitutes endpoints so as to make each constraint easier to satisfy. In (3), \(V-N,U-K\) are nonnegative. In (4), \(\alpha/(1-\alpha)\) increases with \(\alpha\), so one may increase it and then clear the denominator. In (6) every coefficient of the upper bound increases weakly with \(\alpha\). On the other side use \(1-\alpha\) in its place.
+
+At every leaf a list of nonnegative integer weights combines the resulting nonnegative linear forms into a form with all fifteen coefficients strictly negative. Such a form is negative on every nonzero nonnegative vector, contradicting normalization. The checker verifies all 1,974 leaf combinations using exact fractions. This completes the proof subject to the supplied computation. \fin
+
+{\small [1] P.\ C.\ Fishburn, \emph{A correlational inequality for linear extensions of a poset}, Order 1 (1984), 127--137. For the factorial form see \href{https://arxiv.org/pdf/2610.25227\#page=4}{Virtanen, \S2}.\par
+[2] L.\ A.\ Shepp, \emph{The XYZ conjecture and the FKG inequality}, Annals of Probability 10 (1982), 824--827.}
+\end{document}

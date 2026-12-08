@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,fancyhdr,xcolor,hyperref}
+\usepackage[margin=0.95in,top=1.02in,bottom=0.98in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{144B56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Knuth's merging conjecture and a near-linear bound}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{ink}MINIMUM-COMPARISON MERGING}\rhead{\small\sffamily Research note\quad /\quad 8 December 2026}
+\rfoot{\small\sffamily\thepage\quad /\quad 7}\lfoot{\small\sffamily\color{ink}Partial result\quad /\quad Proof draft}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\lgv}{\log_2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\raggedbottom
+\begin{document}
+\heading{Knuth's merging conjecture}
+Let $M(m,n)$ denote the minimum worst-case number of comparisons for a deterministic adaptive merge of two sorted lists of distinct keys. Empty lists cost zero. All logarithms are base two. Write $\log^* x$ for the number of logarithms needed to reach a value at most one, starting at $x$.
+
+\lead{Growth bound.} For all integers $N\ge2$ and $n\ge1$, I obtain
+\[
+ \boxed{\quad M(N,n)-M(N-1,n)>\log(1+n/N)-11\log^* N.\quad}
+\]
+In particular, put $N=m+1$. For $1\le m\le n$, both inequalities in Knuth's conjecture
+\[
+ M(m,n+1)\le M(m,n)+1\le M(m+1,n)
+\]
+hold whenever $n\ge N\,2^{11\log^* N}$. The factor is large, but grows more slowly than any positive power of $N$. Thus for every fixed $\varepsilon>0$ the proof covers $n\ge m^{1+\varepsilon}$ for all sufficiently large $m$. No finite search is needed for these statements.
+
+\lead{Computer-assisted results.} Page 6 covers $1\le m\le18$ with no upper bound on $n$. Page 7 describes a sufficient condition for the full conjecture and the finite range in which it was checked. I have no proof of that condition in general.
+
+\lead{Right implies left.} Suppose $M(k+1,n)\ge1+M(k,n)$ for all $0\le k<m$. Comparing the first items gives
+\[
+ M(k,n+1)\le1+\max\{M(k,n),M(k-1,n+1)\}\qquad(k\ge1).
+\]
+Induction from $M(0,n+1)=0$ proves the left inequality through row $m$. The displayed threshold increases with $N$, so it suffices to prove the right inequality.
+
+\lead{Setup.} Put $d=M(N,n)$ and $g=d-M(N-1,n)$. Simulating a known largest key for free proves $g\ge0$. Define
+\[
+ F(i,j)=d-M(N-i,n-j)\qquad(1\le i\le N,\ 0\le j\le n).
+\]
+We have $F(1,0)=g$, $F(N,j)=d$, and
+\begin{equation}
+ F(i,j)\ge M(i,j)\ge \log\binom{i+j}{i}\ge i\log(1+j/i). \tag{1}
+\end{equation}
+The first bound restricts the first $i$ and $j$ keys to precede all others. Independent merge depths add. Indeed, in each part an adversary can keep the remaining optimal cost from falling by more than one per internal comparison, and cross comparisons have fixed answers. The next bound counts leaves. For the last, each factor $1+j/k$ for $1\le k\le i$ is at least $1+j/i$.
+
+\vfill
+{\small\lead{Context.} See \href{https://arxiv.org/pdf/1610.03266}{Li, Sun and Zhang, \emph{On the Optimality of Tape Merge of Two Lists with Similar Size}}, \S7, Conjecture 2. This proof draft concerns one range of lengths. The general case remains open in this analysis.}
+\newpage
+\heading{Starting the argument}
+\lead{Following a branch.} At $(i,j)$ consider any algorithm that consumes a prefix of the remaining lists, then finishes optimally, ignoring any extra information. Some possible outcome consuming $p$ and $s$ keys at preliminary cost at most $c$ must satisfy
+\begin{equation}
+ F(i+p,j+s)\le F(i,j)+c. \tag{2}
+\end{equation}
+Otherwise the algorithm would beat $M(N-i,n-j)$ on every input. The cost bound $c$ can depend on the outcome.
+
+\lead{An initial estimate.} Starting at $(1,0)$, we can reach $i=\min(256,N)$ with $F(i,j)/i<g+1+4\log i$. Use
+\[
+ K_i=2^{g+2}i^4,\quad J_i=iK_i/2,\quad
+ f_i(j)=i\log K_i-\tfrac32 i+j/K_i .
+\]
+Maintain $F(i,j)\le f_i(j)$ and $j<J_i$. Both hold initially since $f_1(0)=g+1/2$. No feasible $j$ in $[J_i,J_i+2K_i]$ can have $F(i,j)\le f_i(j)$. Indeed, for $u=(j-J_i)/K_i\in[0,2]$,
+\[
+ i\log(1+2u/i)\ge\log(1+2u)\ge u.
+\]
+The first inequality uses the binomial expansion and the second follows by concavity at the endpoints. Thus $f_i(j)\le i\log(j/i)<F(i,j)$ by (1).
+
+Let $k$ be the smallest power of two at least $K_i$. Compare the first remaining $A$ with the $k$th remaining $B$. Pad the $B$ list by formal larger keys when necessary.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Discarding $k$ preceding $B$'s costs one. This is covered by $k/K_i\ge1$, and the forbidden interval prevents reaching $J_i$.
+\item Otherwise locate the $A$ in $k$ slots by binary search and consume it with $s<k$ preceding $B$'s. The total cost is at most $1+\log k\le2+\log K_i$. We have $j+s<J_{i+1}$ since $J_{i+1}-J_i\ge(5/2)K_i$. Moreover
+\[
+ f_{i+1}(j+s)-f_i(j)
+ \ge\log K_i+4(i+1)\log(1+1/i)-\tfrac32-2
+ > \log K_i+2.
+\]
+Here $1-(1+1/i)^{-4}\le4/i$ bounds the loss on $j$, and $(i+1)\log(1+1/i)\ge\log e$.
+\end{itemize}
+By (2) at least one move works. Since $i+j$ increases, the desired index is reached. There $F(i,j)/i<\log K_i-1=g+1+4\log i$.
+\newpage
+\heading{Locating a dense part of a merge}
+The next argument permits a jump from $i$ to as much as $2^{i/8}$. It increases the upper bound on $\max(0,F/i-g)$ by at most a constant. We use the elementary estimate
+\begin{equation}
+ M(t,b)\le t\log(1+b/t)+2t\qquad(t\ge1). \tag{3}
+\end{equation}
+Indeed, set $R=1+b/t$ and choose $k=2^{\floor{\log R}}$. Repeatedly use the two moves on page 2 with this fixed $k$. At most $b/k$ full blocks are discarded. Each $A$ costs at most $1+\log k$ more. Now use $v\le1+\log v$ for $v=R/k\in[1,2]$.
+
+\lead{Lemma.} Fix $i\ge256$ and an $a$-by-$s$ merge, where $a,s\ge0$. We can choose three consecutive parts, having middle sizes $(t,b)$, with $t\le i$ and either
+\[
+ (t,b)=(a,s)\quad\text{or}\quad t\ge i/2,\quad b/t\ge s/a.
+\]
+Let $h\in\{0,1,2\}$ count the boundaries of the middle part strictly internal to the $A$ list. Remove the $A$ at each such boundary from the part immediately to its left. Let $t'$ be the remaining middle $A$ count and $C$ the sum of the two exterior merge depths after these removals. The parts can be chosen so that
+\begin{equation}
+ M(a,s)\le C+M(t',b)+\ceil{\log\max(1,a)}+h\ceil{\log(s+1)}. \tag{4}
+\end{equation}
+
+\lead{Proof.} If $a\le i$, take the entire merge as the middle part. Otherwise partition the $a$ items of $A$ into $\ceil{a/i}$ groups whose sizes differ by at most one, all between $\ceil{i/2}$ and $i$. At a boundary after $r$ of the $A$'s let $c(r)$ count the $B$'s preceding $A_r$, with $c(0)=0$ and $c(a)=s$ by convention.
+
+Keep a left boundary with $c(r)-rs/a\le0$ and a right boundary with this difference nonnegative. At a middle boundary one comparison determines whether $c(r)\ge\ceil{rs/a}$, with a zero threshold handled for free. Retain the half with the required endpoint signs. No monotonicity of the differences is needed. Within $\ceil{\log a}$ comparisons the boundaries enclose one group. Subtracting the two inequalities gives $b/t\ge s/a$ for its differences $b$ in $c$ and $t$ in $r$.
+
+Find the $h$ internal boundary ranks by binary search. Each such $A_r$ has known position $r+c(r)$ and is last in the part to its left. This justifies removing it before solving the three remaining merges. Choose a branch maximizing the sum of their depths plus the rank search allowance. This gives (4).
+\newpage
+\heading{A jump to a larger index}
+At a nonterminal index $i\ge256$ put $x=F(i,j)/i$, $u=\max(0,x-g)$ and assume $u\le i/4$. All such $i$ used here are powers of two. Set
+\[
+ z=\min(N,2^{i/8}),\qquad p=z-i,\qquad a=p-1 .
+\]
+We will find $s$ such that $F(z,j+s)/z\le g+u+11$.
+
+Locate the number $s$ of remaining $B$'s before the $p$th remaining $A$. First find $\floor{s/2^g}$ by exponential search on every $2^g$th $B$, then spend at most $g$ comparisons in that block. Pad with larger keys as needed. Doubling probes followed by binary search for an integer $k\ge0$ use at most $2\log(1+k)+2$ comparisons. With $w=\log(1+s/z)$, the search cost is therefore bounded by
+\[
+ L=g+2\log(1+s/2^g)+2
+ \ \le\ g+2\max(0,w-g)+2\log z+4 .
+\]
+The final $A$ of this prefix has known position. Merge the $a$ earlier $A$'s with the $s$ items of $B$. By (2) some $s$ satisfies
+\begin{equation}
+ F(z,j+s)\le ix+L+M(a,s). \tag{5}
+\end{equation}
+
+Apply (4) to this merge. The search overhead in (4) is at most $hw+(h+1)\log z+3$ since $\log(s+1)\le w+\log z$. Put $q=i+1+h$. The exterior parts after removals use $a-h-t'$ items of $A$ and $s-b$ items of $B$, so direct sums give
+\[
+ F(z,j+s)\ge M(z,j+s)\ge C+M(q+t',j+b).
+\]
+The exterior costs cancel from the upper and lower bounds. Thus
+\begin{equation}
+ M(q+t',j+b)-M(t',b)
+ \le ix+g+2\max(0,w-g)+hw+5\log z+7 . \tag{6}
+\end{equation}
+
+For the opposite bound put $v=\log(1+b/(q+t'))$. If the entire merge was used, $v=w$. Otherwise $(q+t')/t\le1+2(i+3)/i\le4$ and $b/t\ge s/a$, so $v\ge w-2$. Applying (1) and (3) yields
+\begin{align*}
+ M(q+t',j+b)-M(t',b)
+ &\ge qv-t'\log(1+q/t')-2t'\\
+ &\ge qw-5i-9 .
+\end{align*}
+Here $t'\log(1+q/t')\le q$ by monotonicity for $t'\le q$, with value zero at $t'=0$. We used $q\le i+3$ and $t'\le i$.
+\newpage
+\heading{Completing the bound}
+When $w\ge g$, comparison with (6) gives
+\[
+ (i-1)(w-g)\le iu+5i+5\log z+16\le i(u+6).
+\]
+Since $u\le i/4$ and $i\ge256$, this implies $w\le g+u+7$. This bound holds also when $w<g$. Thus
+\begin{align*}
+ M(a,s)&\le a w+a\log(z/a)+2a\le a(g+u+7)+3z,\\
+ L&\le g+2(u+7)+i/4+4\le g+z.
+\end{align*}
+The first estimate uses (3) and $a\log(z/a)\le z$, interpreted as zero at $a=0$. Since $i+1+a=z$, (5) gives $F(z,j+s)/z\le g+u+11$. If $z<N$, the next step is admissible because $i/4+11\le 2^{i/8}/4$.
+
+\lead{Counting jumps.} For $N>256$ start at $i=256$ with $u<33$. Initially $i/16=16$, the third term after $T_0=1$ in the sequence $T_{k+1}=2^{T_k}$. Each untruncated update sends $i/16$ to $2^{i/8-4}\ge2^{i/16}$. Thus we reach $N$ in at most $\log^*N-3$ jumps, counting the last truncated jump. For $2\le N\le256$ the initial estimate suffices since $1+4\log N\le11\log^*N$, checked on the intervals ending at $2,4,16,256$. Consequently
+\[
+ \log(1+n/N)\le d/N<g+11\log^*N.
+\]
+This proves the asserted growth bound. \hfill$\square$
+
+\lead{A necessary condition in the remaining range.} Take a smallest failure of strict growth, with $N=m+1$ and $d=M(N,n)=M(m,n)$. The alternating order rules out $m=n$ and $m=n-1$. The left inequality at smaller pairs, already implied by smaller strict growth, gives $M(m,n-k)\ge d-k$ for $k=1,2$. Direct sums with $(1,k)$ give the reverse inequalities. Hence
+\[
+ M(m,n-1)=d-1,\qquad M(m,n-2)=d-2.
+\]
+Also $M(N,n-1)=d$ by strict growth at $(m,n-1)$.
+
+Any optimal first comparison in the large problem must therefore be optimal in the remaining rectangle after cutting off $(1,1)$ or $(1,2)$ at either end, with indices shifted accordingly. Indeed the cut has exact additive cost, so the query cannot cross it. A query in the small part would involve an extreme $A$, which could be fixed as the minimum or maximum, leaving the entire depth-$d$ problem. A suboptimal first query in the remaining rectangle would exceed $d$ after adding the independent small part.
+
+\lead{Location of a possible failure.} Combining the results here with \href{https://arxiv.org/pdf/1610.03266}{Li, Sun and Zhang, Theorem 1}, the smallest failure would have to satisfy
+\[
+ m\ge19,\qquad \frac{38}{25}(m+1)< n <(m+1)\,2^{11\log^*(m+1)}.
+\]
+Indeed, for $m+1\le n\le38(m+1)/25$, their theorem gives $M(m+1,n)=m+n$, while the ordinary two-head merge gives $M(m,n)\le m+n-1$.
+
+\vfill
+{\small\lead{Limitation.} These simultaneous constraints narrow the possible first comparisons. They do not exclude all of them. Neither the near-linear estimate nor the finite verification in the companion files proves the full conjecture.}
+\newpage
+\heading{A finite check for unbounded list lengths}
+\lead{Computer-assisted theorem.} The two inequalities hold for $1\le m\le18$ and every $n\ge m$. The left inequality also holds for $m=19$ by the first-page induction. The companion file \texttt{proof.txt} gives the proof of the recurrences and instructions for reproducing the finite calculation in \texttt{rectangles.cpp}.
+
+\lead{Bounding the finite part.} Compute lower bounds $L(a,b)$ and constructive upper bounds $U(a,b)$. For the upper bounds use decision trees on a window at the heads of the two lists. Emit a known first key, refill that list, and retain earlier comparisons among the visible keys. The largest window in the main calculation has five $A$'s and eleven $B$'s.
+
+The lower bounds allow the adversary to divide the lists into two consecutive parts with fixed cross answers. The parts can share one key provided the adversary keeps that key last in the first part and first in the second. These endpoint conditions are hidden from the algorithm. This distinction is essential for adding the lower bounds. The verifier also retains individual comparison outcomes as public information.
+
+When $L(m+1,n)>U(m,n)$, strict growth follows immediately. Otherwise test first comparisons individually. Comparing an extreme $A$ can be ruled out by placing it first or last. For other comparisons, a hypothetical large tree of cost $U(m,n)$ can itself give improved upper bounds on smaller merges, by restricting the inputs to independent parts. In several cases these imply a smaller tree of cost at most $U(m,n)-1$. For the remaining roots the verifier examines further comparisons.
+
+\lead{Why a finite computation suffices.} Set $N=m+1$ and $J=116$. Extend $F$ on page 1 by replacing $n-j$ with $\max(0,n-j)$. For any $b\le M(N,n)$ compute $G(i,j)$ for $1\le i\le N$, $0\le j\le J$, in descending order. Start at $G(N,j)=b$ and otherwise initialize $G(i,j)=\min(b,L(i,j))$. For every power of two $k$ with $j+k\le J$, raise $G(i,j)$ to at least
+\[
+ \min\{G(i,j+k)-1,\ G(i+1,j)-1-\log k\}.
+\]
+The two block moves on page 2 show $G\le F$, also with formal padding. If $b=L(N,n_0)$ gives $G(1,0)\ge1$, the same table proves strict growth for every $n\ge n_0$ by monotonicity. Only $m\le n<n_0$ requires the finite tests above.
+
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$m$&1&2&3&4&5&6&7&8&9\\
+$n_0$&2&4&6&10&14&18&22&26&33\\
+\midrule
+$m$&10&11&12&13&14&15&16&17&18\\
+$n_0$&38&43&50&58&66&75&84&97&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite part contains 581 pairs. Of these, 16 require checking individual roots. After using the conditional upper bounds, seven roots remain up to reversal. The verifier rules out each by retaining further comparison outcomes.
+\vfill
+{\small\lead{Checks.} The optional \texttt{VERIFY\_SEEDS} build derives both starting upper bounds with a larger window. The separate \texttt{audit.cpp} compares the lower bounds against direct minimax calculations on small states. Neither check assumes the conjecture.}
+\newpage
+\heading{A possible route to a full proof}
+\lead{Insertion at an arbitrary position.} Let $P$ be the set of merges consistent with any prior comparisons. Write $D(P)$ for the remaining optimal depth. Let $I(P)$ contain every word obtained by inserting one $A$ anywhere in a word of $P$, retaining the internal order of each list. Consider
+\[
+ D(I(P))\ge D(P)+1\qquad (m\le n,\ n>0). \tag{7}
+\]
+For unrestricted lists $I(P)$ is the entire larger rectangle. Thus (7) would prove strict growth, which suffices by page 1. In a partial state (7) allows the inserted key to occupy different ranks within the $A$ list. This differs from requiring a new largest $A$.
+
+\lead{Reduction.} Induct on total length, then on the number of admissible words. If every word passes through a fixed interior lattice point, split into two independent factors. At least one nonempty factor has at least as many $B$'s as $A$'s, so insertion there suffices. A singleton state is immediate since the two sides of a $B$ give distinct outputs.
+
+Let $d=D(P)$ and let $x_j$ count the old $A$'s before $B_j$. A putative depth-$d$ tree for $I(P)$ starts by asking whether the new count is at least $r+1$. Necessarily
+\[
+ \min x_j<r<\max x_j,\qquad
+ \max\{D(P\mid x_j<r),D(P\mid x_j>r)\}\le d-2.
+\]
+Indeed at an extreme we can put the new key first or last, preserving the whole old task in one branch. Each strict exterior admits all insertions within one branch, so induction gives the depth bounds.
+
+\lead{The missing step.} At $x_j=r$, write the old family as $X\,B_j\,Y$. Let $X Y'$ be the product of prefixes and suffixes through the point $(r,j-1)$, and $X'Y$ the product through $(r,j)$. Write $a(Z)$ for the maximum depth over insertions in $Z$ at a \emph{specified} rank in the $A$ list. The two children of the new query have lower bounds
+\[
+ a(X)+D(Y'),\qquad D(X')+a(Y).
+\]
+Sometimes one additional boundary comparison is compulsory. For example, in the first product, if the prefix ends in $B$ and the suffix starts in $A$, a legal swap of these neighbors changes just their mutual comparison. We charge that comparison only when the two factor adversaries can each force either their indicated endpoint at full depth or a larger cost. The precise test and proof are in \texttt{insertion/argument.txt}. It remains to show that one of these two bounds, including any such bonus, reaches $d$ for every eligible pivot.
+
+\vfill
+{\small\lead{Finite verification.} Through 16 old keys the test examined 26,273,743 eligible pivots. The product bounds alone settled 26,261,807. The remaining 11,936 needed the boundary comparison. This proves (7) in the tested range only.}
+\end{document}

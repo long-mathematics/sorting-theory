@@ -1,0 +1,5 @@
+Old depth 5
+AB branch size 25 depth 5
+BA branch size 20 depth 5
+Restricted depth 6
+Unrestricted depth 7

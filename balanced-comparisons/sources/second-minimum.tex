@@ -1,0 +1,82 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad INITIAL COMPARISONS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}The second minimum and the majority order\par}
+{\large\color{teal}A consequence of the bounds for the leading minimum\par}
+\medskip
+
+In a uniform linear extension of a finite poset, say \(x\) beats \(y\) if \(\PP(x\bef y)>2/3\), where \(x\bef y\) means that \(x\) precedes \(y\). If there is no balanced pair this is a total order. Indeed two successive wins give probability above \(1/3\) by the union bound, hence above \(2/3\).
+
+\sub{Theorem}
+Suppose a poset with at least two minimal elements has no balanced pair. Label its minimal elements \(v_0,v_1,\ldots,v_m\) in majority order and write \(p_i=\PP(v_i\text{ first})\). If \(p_0\le8/15\), then
+\[
+ \PP(v_1\text{ precedes every nonminimal element})>1/3 .
+\]
+In particular, the entire majority order starts with \(v_0,v_1\). Equivalently, if the second point of the majority order is nonminimal, the first point must occupy the first position in more than \(8/15\) of all extensions.
+
+This gives a restriction on a possible counterexample. It does not by itself produce a balanced pair.
+
+\sub{Bounds on the tail}
+Write \(b=p_1\), \(s_i=\EE H_{R_i-1}\), with \(R_i\) the rank of \(v_i\), \(H_k=\sum_{j=1}^k1/j\), and put \(U=e^{-s_1}\). The consecutive inequalities (2) in the companion note \emph{The first minimum in the majority order} apply starting at \(v_1\), since they only use the bounds for consecutive scores and the indicated first probabilities. Thus
+\[
+ p_{i+1}\le .61\,U(2/3)^{i-1},\qquad
+ p_{i+1}+.36p_i\le .86\,U(2/3)^{i-1}\quad(1\le i\le m).
+\]
+At the last index put \(p_{m+1}=0\) and use \(p_m\le e^{-s_m}\). Summing the second inequality gives
+\[
+ 1.36(1-p_0)\le b+2.58\,U. \tag{1}
+\]
+Moving \(v_1\) to the front at any specified rank is injective, so \(\PP(R_1=j)\le b\) for every \(j\). For each positive integer \(k\) this gives
+\[
+ s_1=\sum_{j\ge1}\PP(R_1>j)/j\ge H_k-kb. \tag{2}
+\]
+If \(b\le .135\), (2) with \(k=7\) gives \(s_1\ge2307/1400\) and \(U<.193\). But \(.135+2.58(.193)<1.36(7/15)\), contradicting (1). We have proved \(b>.135\). All terminating decimals here are exact rationals.
+\newpage
+\hd{Count initial words of minimal elements}
+Put \(z=(p_0,p_2,p_3,\ldots,p_m)\), and let \(\sigma_j\) be the elementary symmetric polynomial with \(\sigma_0=1\). Every prescribed initial word of distinct minima has probability at least the product of their original first probabilities, since deleting any other minimum cannot decrease a minimum's probability of coming first. This is the deletion inequality used in the companion note.
+
+The event that \(v_1\) precedes every nonminimal point is exactly the event that the prefix up to and including \(v_1\) consists of minimal elements. Count any ordered list of \(j\) other minima followed by \(v_1\). All the words over all \(j\) are disjoint, so our desired probability is at least
+\[
+ b\sum_{j\ge0}j!\,\sigma_j(z). \tag{3}
+\]
+If \(b\ge .190\), the first two terms give \(b(2-b)\ge .190(1.810)>1/3\).
+
+\sub{Three intervals}
+For \(L\le b\le V\), use (2) with the indicated \(k\) to get \(U\le e^{kV-H_k}<C\). Thus \(z\) has mass at least \(1-V\) and decreasing coordinate bounds
+\[
+ \frac8{15},\quad .61\,C,\quad .61\,C(2/3),\quad .61\,C(2/3)^2,\quad\ldots
+\]
+Fill these bounds successively to total mass \(1-V\), trimming the last entry as necessary, to get the finite vector \(z_*\). Every \(\sigma_j(z)\ge\sigma_j(z_*)\). To see this, first remove excess mass. Then moving mass from a smaller entry to a larger one while respecting its bound cannot increase an elementary symmetric polynomial, since only the product of those two entries decreases at fixed sum. Fill the entries in order by drawing from the last positive ones. The first probabilities are decreasing by the first-probability ratio bound in the companion note.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+\(L\)&\(V\)&\(k\)&\(C\)&Length of \(z_*\)&Lower bound on \(L\sum_j j!\sigma_j(z_*)\)\\\midrule
+.135&.139&7&.199&7&.33397\\
+.139&.151&6&.215&5&.33359\\
+.151&.190&5&.265&4&.33344\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry in the last column exceeds \(1/3\), proving the joint probability bound. Each individual comparison of \(v_1\) with a nonminimal element therefore has probability above \(1/3\), hence above \(2/3\). Since \(v_0\) beats the other minima and the first point of a total order extending the poset must be minimal, the full majority order starts with \(v_0,v_1\). \fin
+
+\sub{Arithmetic check}
+All upper bounds on exponentials in this note follow from \(e^x>\sum_{i=0}^8x^i/i!\) for \(x=H_k-kV>0\), using \(V=.135\) in the first calculation. For the last column start with \(a_0=1\), all other entries zero. For each new coordinate \(t\), update \(a_j\leftarrow a_j+jt\,a_{j-1}\) in decreasing order of \(j\). This gives \(a_j=j!\sigma_j(z_*)\). The short script \texttt{second-check.py} verifies the numbers using rational arithmetic only.
+\end{document}

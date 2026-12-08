@@ -1,0 +1,34 @@
+\subsection{A local condition in place of width three}
+After removing forced initial minima as in Section 1, the proof works
+under the following weaker assumption. No four-element antichain
+contains a point whose strict predecessor set has size at most two
+or consists of a two-element chain and an isolated point.
+
+Indeed, choosing a minimal pivot \(w\), every antichain of points
+incomparable with \(w\) has size at most two. All width bounds in
+the minimal-pivot argument follow, giving the same initial fork.
+For its adaptive search call a point \(r\) local if
+\(D(r)\subseteq\{b,a,x\}\). Such a point has the stated restriction
+on its strict predecessors. In fact the local set is
+\(\{b,a,x\}\cup\min(P-\{b,a,x\})\), of size at most six since the
+latter minima include the local point \(y\).
+
+The file \texttt{locality\_check.py} checks three properties of the
+same search tree. At an advance at least one retained point is local.
+Thus the new minimal set has size at most three. At a quadratic leaf
+every marked triple of pairwise incomparable points includes a local
+point. This justifies the zero restriction on exterior mass in the
+presence of three available marked choices.
+
+Finally, at a greatest-element leaf at least one point of \(C-\{g\}\)
+is local. Both members of this pair are incomparable with every point
+of \(S-L\), so the chain argument still applies. Both are also minimal
+in \(P-S\). This bounds the size of \(\min(P-S)\) by three. When it has
+size three, its union with the greatest element of \(S\) contains a
+local point and cannot be an antichain. These are exactly the width
+bounds used in the greatest-element argument, even if the chosen
+pivot is the nonlocal member of the pair.
+
+Equivalently, in any counterexample with no forced first point, either
+a minimal point lies in a four-element antichain, or the forced fork
+exists and a four-element antichain meets the indicated local set.

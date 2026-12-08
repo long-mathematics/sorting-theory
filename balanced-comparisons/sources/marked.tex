@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad MARKED MINIMA}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}The first of a marked set of minima}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}The first of a marked set of minima\par}
+{\large\color{teal}Comparison rates when other minimal points may intervene\par}
+\medskip
+
+Mark any nonempty set \(M\) of minimal elements in a finite poset. Suppose no two marked points are balanced in a uniform linear extension. Label the marks \(v_0,\ldots,v_k\) so that for \(i<j\), \(v_i\) precedes \(v_j\) with probability above \(2/3\). This order is total by the union bound. Let
+\[
+ a_i=\PP(v_i\text{ first overall}),\qquad
+ b_i=\PP(v_i\text{ first among the marks}).
+\]
+Other minima may be present, with all their comparisons unrestricted.
+
+\sub{Theorem}
+The leading marked point satisfies
+\[
+ \boxed{\displaystyle b_0>4/15.}
+\]
+For \( |M|\le5\) we prove the stronger bound \(b_0>1/3\) on page 5. Furthermore \(b_{i+1}<7b_i/8\). The companion note \emph{The first minimum in the majority order} gives a stronger one-third bound when every minimum is marked. The theorem here does not settle the general conjecture.
+
+\sub{Time representation}
+Use the rate-one embedding of the companion note. Choose the uniform extension and independently add successive independent exponential waiting times of mean one, assigning the arrival times to the vertices in extension order. The joint density of all times is proportional to
+\[
+ \exp(-\max_v T_v)
+\]
+on the nonnegative order cone where \(T_u\le T_v\) for \(u<v\). Indeed the waiting-time change of variables has determinant one on each possible ordering. Append one forced last point if needed. This leaves the law of all old times unchanged and ensures a strict successor for each mark.
+
+Write \(X_i=T_{v_i}\), \(Z=\min_i X_i\), \(m=\EE Z\), and \(\lambda_i=b_i/m\). The density of \(X_i\) at zero is \(a_i\). It is nonincreasing, since fixing a larger time for a minimum shrinks the allowed region and cannot increase the density there. If \(R_i\) denotes its rank and \(s_i=\EE H_{R_i-1}\) its harmonic score, then
+\[
+ \EE\log X_i=s_i-\gamma ,
+\]
+where \(\gamma\) is Euler's constant. This follows by conditioning on rank and integrating the gamma density. The same formula holds for \(Z\) with the first marked rank. We will use the harmonic gap from \emph{Harmonic numbers and balanced pairs}, namely \(e^{-s_i}\le e^{-s_0}(2/3)^i\).
+
+\newpage
+\hd{1 \quad Conditional rates}
+For a nonempty subset \(A\) of marks define its survival function
+\[
+ S_A(t)=\PP(X_i>t\text{ for every }i\in A).
+\]
+For \(j\in A\), let \(h_j^A(t)\) be the density at zero from the right of \(X_j-t\) conditional on this survival. Equivalently \(S_A(t)h_j^A(t)\) is the density for \(v_j\) to be the first of \(A\) at time \(t\). In particular,
+\[
+ -S_A'=S_A\sum_{j\in A}h_j^A.
+\]
+These functions are smooth at finite positive times, since each possible first rank contributes an exponential times a polynomial, and survival is positive.
+
+\sub{Two monotonicities}
+We claim that \(h_j^A(t)\) is nondecreasing in \(t\), and that \(h_j^A(t)\ge h_j^B(t)\) for \(j\in A\subseteq B\). For the first claim subtract \(t\) from all coordinates. Up to a normalizing constant the density is still the exponential of the negative maximum, now with lower bounds 0 for \(A\) and \(-t\) for all other coordinates. Thus increasing \(t\) relaxes increasing conditions on the remaining coordinates. Dropping any of the other marks from the survival condition likewise relaxes increasing conditions.
+
+Each law is positively associated by the FKG inequality. Indeed the domain is closed under coordinatewise minimum and maximum and the maximum function is submodular on that lattice. One can apply finite FKG on bounded grids and pass to the limit by Riemann sums followed by exhaustion, since the density is integrable and the boundaries have measure zero. Imposing additional lower bounds therefore decreases the probability of the decreasing event \(X_j-t\le\varepsilon\). Dividing by \(\varepsilon\) and taking the limit gives both claims.
+
+\sub{Average rates}
+In particular \(h_j^A\ge a_j\), its value at zero. Its average under the probability density \(S_A/\int S_A\) is the probability of winning within \(A\) divided by the mean first time in \(A\). This average cannot decrease on removing marks other than \(j\). Indeed \(S_A/S_B\) is nondecreasing for \(A\subseteq B\), since
+\[
+ S_B(t)/S_A(t)=\PP(X_i>t\text{ for }i\in B-A\mid X_l>t\text{ for }l\in A)
+\]
+is nonincreasing by the same translation and association argument. Weighting by the increasing ratio only increases the mean of the increasing function \(h_j^B\), and \(h_j^A\ge h_j^B\). Consequently every such average after deletions is at least \(\lambda_j\ge a_j\).
+
+\newpage
+\hd{2 \quad A comparison with an exponential clock}
+Set \(X=X_i\) and let \(Y\) be the minimum time in any nonempty group \(J\) of other marks. Put \(A=\{i\}\cup J\), \(S=S_A\), \(G(t)=\PP(X>t)\),
+\[
+ \chi=h_i^A,\qquad \eta=\sum_{j\in J}h_j^A,\qquad h=-G'/G,\qquad
+ \beta=\frac{\PP(Y<X)}{\int_0^\infty S(t)\,dt}.
+\]
+Here \(\beta\) is the \(S\)-weighted mean of \(\eta\), so \(\beta\ge\sum_{j\in J}\lambda_j\). We show
+\[
+ \PP(Y<X)\ge 1-\EE e^{-\beta X}\ge
+ 1-\EE\exp\bigg(-X\sum_{j\in J}\lambda_j\bigg). \tag{1}
+\]
+In fact \(\chi\le h\), so \(W=S-Ge^{-\beta t}\) satisfies
+\[
+ W'+(\beta+h)W\ge(\beta-\eta)S.
+\]
+Multiply by \(D(t)=\int_0^\infty e^{-\beta u}G(t+u)/G(t)\,du\). This function is bounded by \(1/\beta\) and is decreasing weakly since \(h\) is increasing. It obeys \(D'=(\beta+h)D-1\), so integration by parts gives
+\[
+ \int_0^\infty W(t)\,dt\ge\int_0^\infty D(t)(\beta-\eta(t))S(t)\,dt\ge0 .
+\]
+The boundary terms vanish since \(W(0)=W(\infty)=0\). The last step uses nonnegative covariance of two decreasing functions under the normalized weight \(S\), one having mean zero. Multiply by \(\beta\) to get (1).
+
+Taking every other mark for \(J\), the density bound \(a_i\) gives
+\[
+ b_i\le\EE e^{-(1-b_i)X_i/m}\le a_i m/(1-b_i). \tag{2}
+\]
+For \(J=\{i+1\}\), put \(q=\lambda_{i+1}/a_i\). Among densities bounded by \(a_i\), the uniform density on \([0,1/a_i]\) maximizes the integral against a decreasing function. Thus
+\[
+ 2/3<\EE e^{-\lambda_{i+1}X_i}\le(1-e^{-q})/q,
+ \qquad q<7/8,
+\]
+and \(b_{i+1}<7a_i m/8\le7b_i/8\).
+
+As \(h\ge a_i\), \(G(t)\le e^{-a_i t}\). The integral of this survival difference against \(dt/t\) equals \(\log(1/a_i)-s_i\), by taking the difference of expected logarithms. Therefore (1), using \(u e^{-u}\le1/e\), yields
+\[
+ \frac13>\frac{q}{1+q}-\frac{\log(1/a_i)-s_i}{e}.
+\]
+The endpoint optimization on page 3 of \emph{The first minimum in the majority order} applies verbatim to this \(q\). With (2) it yields
+\[
+ b_{i+1}\le .61 m e^{-s_i},\qquad
+ b_{i+1}+.36 b_i(1-b_i)\le .86 m e^{-s_i}. \tag{3}
+\]
+\newpage
+\hd{3 \quad The leading mark}
+Assume for a contradiction that \(b=b_0\le4/15\). There are at least two marks. Condition on all times other than the marked times. The marked times are independent uniforms on intervals \([0,J_i]\), with \(J_i\) the time of the earliest strict successor of \(v_i\). This follows from incomparability of the minima, and the forced final point ensures that the exponential density factor does not depend on marked times. Define
+\[
+ C=\min_{j\ge1} X_j,\qquad Q=\min(1,C/J_0).
+\]
+After also fixing the rival times, the conditional winning probability of \(v_0\) is \(Q\). Integrating the uniform distribution of \(X_0\) gives
+\[
+ \EE Q=b,\qquad
+ \EE\log(X_0/Z)=\EE[-\log Q-1+Q].
+\]
+
+\sub{A decreasing density}
+Before fixing the rivals, the conditional survival function of \(C/J_0\) at \(u\ge0\) is \(\prod_{i\ge1}(1-uJ_0/J_i)_+\). Each term of its negative derivative is nonnegative and nonincreasing, so \(Q\) has a decreasing density on \((0,1)\) and may have an atom at 1. Thus it is a mixture of uniforms on \([0,d]\), \(0<d\le1\), and the atom at 1. This follows by expressing the density as the integral of the indicators of its superlevel sets and normalizing each interval.
+
+For a uniform component with mean \(v=d/2\), the expected negative logarithm is \(1-\log(2v)\). The tangent to this convex function at \(v=b\) gives a lower bound on each component, including the atom at 1 since \(2-\log(2b)-1/b\le0\) for \(0<b\le1/2\). Averaging yields \(\EE[-\log Q]\ge1-\log(2b)\).
+
+The survival of \(Z\) has increasing hazard, so it crosses the survival of a mean-\(m\) exponential from above to below at most once, by log-concavity and agreement at zero. The two integrals are equal. Integrating the difference against \(dt/t\) therefore gives \(\EE\log Z\ge\log m-\gamma\). It follows that
+\[
+ g:=m e^{-s_0}\le\exp(-\EE\log(X_0/Z))\le 2b e^{-b}<.409 .
+\]
+The last bound uses monotonicity and \(e^{4/15}>\sum_{j=0}^4(4/15)^j/j!\).
+
+\sub{Summation}
+With \(b_{k+1}=0\), the second bound of (3) at \(i=k\) follows from (2) and \(a_k\le e^{-s_k}\). Sum it from \(i=1\) through \(k\), using the first bound of (3) and the harmonic gap. This gives
+\[
+ 1.36(1-b)\le b_1+1.72g+.36\sum_{i\ge1}b_i^2
+ \le 2.33g+.36(.61g)^2\tfrac95<1.36\cdot\tfrac{11}{15},
+\]
+an impossibility. \fin
+\newpage
+\hd{4 \quad Up to five marked minima}
+\textbf{Proposition.} Under the same hypotheses, when \(1\le |M|\le5\) one has \(b_0>1/3\), even in the presence of arbitrary unmarked minima.
+
+\sub{An upper bound for a distant mark}
+For \(j\ge1\), write \(q_j=\PP(X_j<X_0)\) and let \(h_{0j}\) be the expected harmonic number at one less than the earlier rank of \(v_0,v_j\). Then
+\[
+ q_j e^{q_j}\le e^{s_0-s_j}\le(2/3)^j. \tag{4}
+\]
+Indeed the first-arrival bound (1) of \emph{First arrivals in marked sets} gives \(q_j\le e^{h_{0j}-s_j}\). Further,
+\[
+ s_0-h_{0j}=\EE\log\frac{X_0}{\min(X_0,X_j)}\ge q_j.
+\]
+To see this, condition on all times except \(X_j\), and then on \(X_j<X_0\). The time \(X_j\) is now uniform up to an endpoint at most \(X_0\), so the conditional expected logarithm is at least \(\int_0^1-\log u\,du=1\). The complementary event contributes zero. This proves (4).
+
+\sub{Combining four comparisons}
+Set \(q_j=0\) for any missing rivals among positions 1 to 4. The majority assumption at position 1 and (4) at the others give strict upper bounds
+\[
+ (q_1,q_2,q_3,q_4)<(1/3,.323,.235,.168)=:(Q_1,Q_2,Q_3,Q_4)
+\]
+coordinate by coordinate. For each \(j\), define \(c_j\) by \(\log(1+c_j)/c_j=1-q_j\), with value 1 at zero. We have
+\[
+ (c_1,c_2,c_3,c_4)<(1.145,1.087,.672,.430)=:(C_1,C_2,C_3,C_4).
+\]
+These comparisons use only rational arithmetic. With \(P(x)=\sum_{i=0}^{10} x^i/i!\), direct substitution gives \(Q_jP(Q_j)>(2/3)^j\) for \(2\le j\le4\) and \(P((1-Q_j)C_j)>1+C_j\) for all four indices.
+
+The joint comparison bound (1) of \emph{Joint comparisons at a minimal element} applies to each rival as a singleton and to empty sets for missing rivals. Using the arithmetic--geometric mean inequality in the denominator, with \(c=(\sum_j C_j)/4=1667/2000\), yields
+\[
+ b_0\ge\int_0^1\frac{du}{\prod_{j=1}^4(1+c_j u)}
+ >\int_0^1\frac{du}{(1+cu)^4}
+ =\frac{1-(1+c)^{-3}}{3c}>\frac13 .
+\]
+The final comparison is equivalent to \((1-c)(1+c)^3>1\). \fin
+\end{document}

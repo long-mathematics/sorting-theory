@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad MINIMAL ELEMENTS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}First probabilities and balanced pairs}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}First probabilities and balanced pairs\par}
+{\large\color{teal}A sharp ratio bound and an exponential obstruction for marked minima\par}
+\medskip
+
+Let \(P\) be a finite poset of size \(n\). In a uniformly random linear extension, write \(x\bef y\) if \(x\) precedes \(y\), and let \(p_x\) be the probability that \(x\) is first. A balanced pair has \(\PP(x\bef y)\in[1/3,2/3]\). This note concerns the comparisons among minimal elements of a single poset. The general \(1/3\)--\(2/3\) conjecture remains open.
+
+\sub{The comparison bound}
+\textbf{Theorem 1.} For distinct minimal elements \(x,y\), let \(A=np_x\), \(B=np_y\) and \(R=A/B\). Then \(A,B\ge1\) and
+\[
+ \PP(x\bef y)\ \le\ \int_0^1 (1-u/A)^B\,du
+ \ =\ \frac{A}{B+1}\big[1-(1-1/A)^{B+1}\big]
+ \ <\ R(1-e^{-1/R}). \tag{1}
+\]
+For every \(R_0>0\), there are examples with \(R\to R_0\) and \(\PP(x\bef y)\to R_0(1-e^{-1/R_0})\).
+
+The last expression in (1) is \(\int_0^1 e^{-u/R}\,du\), strictly increasing from 0 to 1. Define \(\rho\) by
+\[
+ \rho(1-e^{-1/\rho})=\frac23,\qquad \rho\approx 1.14388014.
+\]
+In particular, \(1/\rho\le p_x/p_y\le\rho\) guarantees a balanced pair. If \(x\) precedes \(y\) with probability greater than \(2/3\), then \(p_x>\rho p_y\).
+
+\sub{How many marked minima can avoid balance?}
+For \(k\ge1\), define \(D_k\) to be the least possible maximum number of incomparable partners of any of \(k\) marked minimal elements, among all finite posets in which no two of those marked elements are balanced. Other pairs are unrestricted.
+
+\textbf{Theorem 2.} One has \(D_1=0\), and for \(k\ge2\),
+\[
+ \frac{\rho^k-1}{\rho-1}<D_k+1\le 2^{k+1}-2-k.
+\]
+Thus \(D_k=\exp(\Theta(k))\). The same order of growth holds if the degree bound is imposed on every point, or if the marked elements must be all the minima. This addresses the single-poset question raised in the abstract of Fathi [2]. The proof does not apply to arbitrary mixtures of extension laws.
+
+The argument uses the monotonicity of a normalized first probability under deletion of another minimum. Page 2 gives a self-contained proof. Pages 3 and 4 prove the bounds and sharpness.
+\newpage
+\hd{1 \quad Random times and deletion of minima}
+For a finite poset \(H\) of size \(m\), give its elements independent uniform times in \([0,1]\), conditioned on the times respecting all strict comparisons. Equivalently, choose a uniform linear extension of \(H\) and independently assign the sorted values of \(m\) independent uniform variables to that order. Indeed, each ordering has equal volume and the sorted sample has the same conditional law for every ordering.
+
+For each minimal \(v\) let \(b_H(v)=m\PP_H(v\text{ first})\). The density of its time at zero is \(b_H(v)\), since the probability of two or more times in \([0,t]\) is \(O(t^2)\). Also \(b_H(v)\ge1\): given an order after deleting \(v\), at most \(m\) insertions are possible and exactly one puts it first.
+
+\sub{Deletion lemma}
+If \(w\ne v\) is another minimum, then \(b_{H-w}(v)\ge b_H(v)\). This is the two-minimum instance of Fishburn's inequality [1]. We include a proof to specify the factor \(m\).
+
+\textbf{Positive association.} In the random-time model the two events that the times of \(w,v\) are at most \(\varepsilon,t\), respectively, are positively correlated. To see this, first take uniform weakly order-preserving assignments of grid values \(0,1/N,\ldots,1\). Redraw one coordinate uniformly in the grid interval between the largest value on its strict predecessors and the smallest value on its strict successors, using 0 and 1 as empty bounds. The update preserves the uniform law by conditional uniformity.
+
+Starting from zeros, repeatedly update each coordinate in a fixed linear extension and then in reverse. Use a fresh independent uniform random number to choose the quantile in each interval. Both endpoints are nondecreasing in every other coordinate, hence each updated value is a nondecreasing function of all the random numbers used so far. Two decreasing functions of independent numbers have nonnegative covariance. In one dimension this follows by averaging \((f(s)-f(t))(g(s)-g(t))\ge0\) over independent copies \(s,t\), and the general case follows by conditioning on one variable and induction.
+
+A forward sweep can reach all zeros from any assignment. A reverse sweep from zeros can reach any prescribed assignment. Thus every entry of the double-sweep transition matrix is positive, and the finite chain converges to its uniform stationary law. The positive correlation therefore holds at stationarity. Passing to the limit by grid Riemann sums gives the claim for continuous times, since ties and all boundary hyperplanes have volume zero.
+
+\textbf{Finish the lemma.} Condition on the time of \(w\) being at most \(\varepsilon\). As \(\varepsilon\downarrow0\), the remaining assignment tends in law to the uniform assignment on \(H-w\). Indeed, the available length for \(w\) divided by \(\varepsilon\) is bounded by 1 and tends to 1 almost everywhere, since \(w\) is minimal. Positive correlation gives \(\PP_{H-w}(T_v\le t)\ge\PP_H(T_v\le t)\). Divide by \(t\) and let \(t\downarrow0\) to compare the two initial densities. \fin
+\newpage
+\hd{2 \quad The first of two competing minima}
+Use random times \(X,Y\) for \(x,y\) in \(P\). Put
+\[
+ F(t)=\PP(X\le t,\ X<Y),\qquad G(t)=\PP(Y\le t,\ Y<X).
+\]
+The survival probability of both times is \(1-F(t)-G(t)\). These functions are polynomials on \([0,1]\) by the sorted-sample representation.
+
+\textbf{Lower bound for the chance of seeing \(y\) next.} Conditional on the ordered prefix seen by time \(t<1\), the remaining assignments are uniform on the residual poset with time interval \([t,1]\). In fact the allowed region factors into the prefix and suffix regions. If \(y\) is still present, the density for it at the lower endpoint is at least \(B/(1-t)\), by iterating the deletion lemma and rescaling. On prefixes containing neither element, the chance of two arrivals in the next interval of length \(\delta\) is \(O_t(\delta^2)\). Consequently
+\[
+ G'(t)\ge\frac{B}{1-t}(1-F(t)-G(t)). \tag{2}
+\]
+The same reasoning for a single minimum \(v\) of \(H\) gives \(S'(t)\le-b_H(v)S(t)/(1-t)\) for \(S(t)=\PP_H(T_v>t)\), hence \(S(t)\le(1-t)^{b_H(v)}\).
+
+\textbf{Upper bound for seeing \(x\) first.} Slice the time region at \(X=t\). Relative to its volume at \(X=0\), the slice counted by \(F'(t)\) requires \(Y>t\) and all strict successors of \(x\) above time \(t\). The reference slice is the entire time region of \(P-x\), since \(x\) is minimal, and its normalized density is \(A\). Thus
+\[
+ F'(t)\le A\,\PP_{P-x}(Y>t)\le A(1-t)^B,\qquad
+ F(t)\le\frac{A}{B+1}\big[1-(1-t)^{B+1}\big]. \tag{3}
+\]
+Here \(b_{P-x}(y)\ge B\) by the lemma.
+
+\textbf{Integration.} Multiply (2) by \((1-t)^{-B}\) after moving the \(G\)-term to the left. Inserting (3) gives
+\[
+ \frac{d}{dt}\big[(1-t)^{-B}G(t)\big]
+ \ge B\left(1-\frac{A}{B+1}\right)(1-t)^{-B-1}+\frac{AB}{B+1}.
+\]
+Integrate from 0 to \(t\) and multiply by \((1-t)^B\). This yields
+\[
+ G(t)\ge\left(1-\frac{A}{B+1}\right)\big[1-(1-t)^B\big]
+       +\frac{AB}{B+1}\,t(1-t)^B .
+\]
+At \(t=1/A\), using continuity if \(A=1\), the right side equals \(1-\frac{A}{B+1}[1-(1-1/A)^{B+1}]\). As \(\PP(x\bef y)=1-G(1)\le1-G(1/A)\), this proves the first inequality of (1). For \(0<u\le1\), \((1-u/A)^B<e^{-uB/A}\), giving the strict inequality. \fin
+\newpage
+\hd{3 \quad Sharpness and the number of marked minima}
+\sub{Asymptotic sharpness of the ratio bound}
+Fix \(R_0>0\). For integers \(b\) tending to infinity put \(M=\lfloor R_0 b^2\rfloor\), taking \(b\) large enough that \(M\ge b\). Use a disjoint union of two components. One is a chain of length \(b\) starting at \(y\). The other consists of a chain \(c_1<\cdots<c_M\) with an additional element \(x<c_b\), imposing only transitive consequences. In this component there are \(b\) possible slots for \(x\), exactly one of which is first. Uniform interleaving of the two components therefore gives
+\[
+ B=b,\qquad A=(M+1)/b,\qquad A/B\longrightarrow R_0 .
+\]
+
+In the random-time model the components are independent. The survival probability of \(Y\) at \(t\) is \((1-t)^b\). The time \(X\) is the \(J\)-th order statistic of \(M+1\) uniform variables, with \(J\) independent and uniform on \(1,\ldots,b\). Conditional on \(J=j\), its mean is \(j/(M+2)\) and its variance is \(j(M+2-j)/[(M+2)^2(M+3)]\), by integrating the beta density. Thus \(bX-bJ/(M+2)\to0\) in mean square, since the conditional variance after scaling is at most \(b^3/[(M+2)(M+3)]\). As \(J/b\) converges in law to uniform on \([0,1]\), \(bX\) converges in law to uniform on \([0,1/R_0]\). Meanwhile \(bY\) converges to a rate-one exponential. The limiting independent variables have no ties, so
+\[
+ \PP(X<Y)\longrightarrow\int_0^1 e^{-u/R_0}\,du=R_0(1-e^{-1/R_0}).
+\]
+This proves the sharpness assertion of Theorem 1. \fin
+
+\sub{Proof of Theorem 2}
+A minimal element \(v\) with at most \(D\) incomparable partners appears within the first \(D+1\) positions. Its rank probabilities are nonincreasing, since moving \(v\) one step earlier is injective on extensions where its rank is fixed and greater than 1. Hence \(p_v\ge1/(D+1)\). Order the \(k\) marked minima by decreasing first probability. Theorem 1 forces each consecutive ratio to exceed \(\rho\) if no marked pair is balanced. For \(k\ge2\) this gives
+\[
+ 1\ge \sum_{\text{marked }v}p_v>\frac{1+\rho+\cdots+\rho^{k-1}}{D+1}.
+\]
+For the upper bound use \(k\) disjoint chains of lengths \(2^i-1\), \(1\le i\le k\), marking their minima. Each larger chain has more than twice the length of each smaller one. Their induced interleaving is uniform, so the larger chain starts first with probability greater than \(2/3\). The total size is \(2^{k+1}-2-k\), and every degree is at most this size minus one. A singleton gives \(D_1=0\). \fin
+
+{\small [1] P.\ C.\ Fishburn, \emph{A correlational inequality for linear extensions of a poset}, Order 1 (1984), 127--137. See also \href{https://arxiv.org/pdf/2610.25227\#page=4}{Virtanen, \S2--3}.\\
+{[2]} K.\ Fathi, \emph{Gold Certificates and Balanced Pairs}, \href{https://aixiv.online/abs/2611.00391}{indexed abstract}, 2026.}
+\end{document}

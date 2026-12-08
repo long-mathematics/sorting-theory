@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad CONSECUTIVE COMPARISONS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Consecutive comparisons and flow on a poset}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}Consecutive comparisons and flow on a poset\par}
+{\large\color{teal}Addendum to \emph{Harmonic numbers and balanced pairs}\par}
+\medskip
+
+For a vertex \(v\) of a finite nonempty poset \(P\), let \(p_v\) be the probability in a uniform linear extension that the position immediately before \(v\) holds one of its strict predecessors. For a minimal element take \(p_v\) to be its probability of appearing first. Use \(D(v),U(v)\) for the sets of strict predecessors and successors, and write \(x\bef y\) for precedence in the extension.
+
+\sub{A comparison bound}
+Put \(c=\sqrt2(\sqrt3-1)>1.035\). If \(x,y\) are incomparable and \(\PP(x\bef y)>2/3\), then
+\[
+ D(x)\supseteq D(y)\ \Longrightarrow\ p_x>c\,p_y,\qquad
+ U(x)\subseteq U(y)\ \Longrightarrow\ p_y>c\,p_x .
+\]
+In particular, let \(S\) consist of those vertices preceding a fixed minimal element \(a\) with probability greater than \(2/3\). For every nonempty antichain \(A\subseteq S\),
+\[
+ (1+c|A|)p_a<1 .
+\]
+Thus \(p_a\ge1/(1+3c)\) implies that \(S\) has width at most two, regardless of the width of the full poset. These statements do not assume the absence of balanced pairs elsewhere.
+
+\sub{A flow identity}
+Use the random times \(T_v\) from the main note, obtained by assigning sorted independent uniform times to a uniform linear extension. Let
+\[
+ X_v=T_v-\max_{u<v}T_u,\qquad Z_v=\min_{u>v}T_u-T_v ,
+\]
+with endpoint conventions 0 and 1. Write \(n=|P|\). The right-hand density of \(X_v\) at zero is \(n p_v\). Indeed, conditional on the extension, the gap spans \(m\ge1\) spacings, and its beta density with parameters \(m,n+1-m\) has value \(n\) at zero if \(m=1\) and zero otherwise. Conditional uniformity of \(T_v\) on its available interval gives \(X_v\) and \(Z_v\) the same law. Hence \(p_v\) is also the probability of an immediate strict successor, or of coming last at a maximal vertex.
+
+Give each upward cover edge the probability that its endpoints occur consecutively in that order. Adjoin a source and sink, carrying the first and last probabilities at the minima and maxima respectively. A comparable consecutive pair is always a cover, so the identity just proved makes this a unit flow, with through-flow \(p_v\). It decomposes into weighted source-to-sink paths by repeatedly removing a positive path with its least edge weight. Each path meets an antichain at most once. Thus \(\sum_{v\in B}p_v\le1\) for every antichain \(B\). Applying the comparison bound to \(A\cup\{a\}\) gives the asserted width consequence.
+\newpage
+\hd{Proof of the comparison bound}
+Suppose \(D(x)\supseteq D(y)\). Then \(X_x<X_y\) whenever \(x\bef y\). As in the main note, the joint density \(f\) of \(X_x,X_y\) is log-concave and nonincreasing in each coordinate. Take the version given by the volumes of the closed fibers there. Values on each axis are limits from the interior almost everywhere, by convergence of the fiber indicators off the finitely many defining hyperplanes. The boundary values therefore give the marginal densities at zero by integration. Write \(F=f(0,0)>0\).
+
+\sub{Axis lengths}
+The planar reduction of the main note gives a convex region \(K\) closed under coordinatewise decrease in the positive quadrant, with the same angular law as \(f\). Its radial lengths are
+\[
+ R(\theta)^2=2\int_0^\infty t f(t\theta)\,dt .
+\]
+Let \(a_0=R(1,0)\), \(b_0=R(0,1)\). For either axis write \(g(t)=f(t\theta)/F\), \(L=\int_0^\infty g(t)\,dt\). Then
+\[
+ L^2/2\le\int_0^\infty t g(t)\,dt\le L^2.
+\]
+For the lower bound compare \(g\le1\) with the indicator of \([0,L]\), integrating their difference against \(t-L\). For the upper bound, log-concavity and \(g(0)=1\) give \(g(s+t)\le g(s)g(t)\) for nonnegative \(s,t\). Integrate over both variables. The vertical axis integrates to \(n p_x\) and the horizontal to \(n p_y\) before division by \(F\). Thus
+\[
+ b_0\le\sqrt{2/F}\, n p_x,\qquad a_0\ge n p_y/\sqrt F .
+\]
+
+\sub{An area bound}
+Rescale both axes by the same factor so the diagonal ends at \((1,1)\), giving axis lengths \(a,b\ge1\). Write \(A,B\) for the areas above and below the diagonal, so \(A>2B\). The triangle with vertices \((0,0),(1,1),(a,0)\) gives \(B\ge a/2\). We also have
+\[
+ A\le b-1/2-(a-1)(b-1)^2/2 .
+\]
+Indeed the part above the diagonal has horizontal coordinate at most 1. If \(a=1\) the bound follows from the rectangle. For \(a>1\), each point \((s,t)\) above the diagonal satisfies \(t\le 1+(1-s)/(a-1)\), since its segment to \((a,0)\) otherwise meets the diagonal beyond \((1,1)\). At \((0,b)\) this gives \((a-1)(b-1)\le1\). The line removes a triangle of area \((a-1)(b-1)^2/2\) from the rectangle above the diagonal.
+
+Combining the bounds yields \(a<b^2/(b^2-2b+3)\). Thus
+\[
+ \sqrt2\,p_x/p_y\ge b_0/a_0=b/a>b-2+3/b\ge2\sqrt3-2 .
+\]
+This proves the first implication. Duality and the flow identity give the other. \fin
+\end{document}

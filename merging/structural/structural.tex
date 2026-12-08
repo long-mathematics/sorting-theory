@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,fancyhdr,xcolor,hyperref}
+\usepackage[margin=0.95in,top=1.02in,bottom=0.98in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{144B56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Extending partially merged lists}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{ink}MINIMUM-COMPARISON MERGING}\rhead{\small\sffamily Research note\quad /\quad 8 December 2026}
+\rfoot{\small\sffamily\thepage\quad /\quad 5}\lfoot{\small\sffamily\color{ink}Partial result\quad /\quad Proof draft}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\lgv}{\log_2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\raggedbottom
+\begin{document}
+\heading{Extending partially merged lists}
+\lead{Question.} Let $P$ consist of two chains $a_1<\cdots<a_m$ and $b_1<\cdots<b_n$ of distinct keys, together with any consistent set of prior cross-comparisons. At least one old key is required. Let $D(P)$ be the optimal worst-case number of further comparisons needed to determine the merge. The two unrestricted extensions append one key to the corresponding chain, with no new cross-comparisons given. Does
+\begin{equation}
+ \max\{D(P+A),D(P+B)\}\ \ge\ D(P)+1 \tag{S}
+\end{equation}
+always hold?
+
+\lead{Results of this attempt.} I obtain (S) whenever $\min(m,n)\le3$, with no bound on the larger length or the comparison history. A second proof handles arbitrary old states followed by the nearly equal terminal blocks described on page 5. The general statement remains unresolved. Page 4 gives a small counterexample to a strengthening used in the attempted induction.
+
+\lead{Connection with Knuth's conjecture.} If (S) holds, then
+\[
+ D(P+A+B)\ge D(P)+2.
+\]
+Induct on the number of undecided old pairs, and consider the first query of any comparison tree. A query between old keys has a child of old depth at least $D(P)-1$, to which induction applies. If just one key is new, put both new keys above all old keys, leaving one independent bit in addition to $P$. If the two new keys are compared to each other, the larger one is the known maximum. The two remaining problems are precisely $P+A$ and $P+B$, so (S) suffices. These cases also cover the base of the induction.
+
+For two unrestricted lists write $M(m,n)=D(P)$. The diagonal bound implies the two inequalities
+\[
+ M(m,n+1)\le M(m,n)+1\le M(m+1,n)\qquad (1\le m\le n).
+\]
+Indeed, induct on $m+n$. If $m<n$, the right inequality follows from $M(m+1,n)\ge M(m,n-1)+2$ and the left inequality at $(m,n-1)$. For the left inequality compare the two heads and use $M(m-1,n+1)\le M(m,n)$ from the two inequalities at $(m-1,n)$. Empty lists cost zero. On the diagonal the alternating order forces all adjacent comparisons, and the ordinary head-by-head merge attains that bound for both $(m,m)$ and $(m,m+1)$.
+
+\vfill
+{\small\lead{Source and scope.} The diagonal and two-sided conjectures appear in \S7 of \href{https://arxiv.org/pdf/1610.03266}{Li, Sun and Zhang, \emph{On the Optimality of Tape Merge of Two Lists with Similar Size}}. The local statement (S) is a proposed sufficient condition. A counterexample to it would not by itself disprove Knuth's conjecture. No priority claim is made.}
+\newpage
+\heading{How a failure would descend}
+Write $A[p]$ for appending an $A$ after all but the last $p$ old $B$'s. It may pass any of those $p$ items consistent with the old order and its own chain. Define $B[q]$ symmetrically. Caps range from zero to the opposite length. Call an extension \emph{free} if it leaves $D$ unchanged. Depth cannot decrease, since the appended key can be put last. A free extension stays free if its cap is reduced.
+
+\lead{Endpoint test.} If the old maximum is known, appending to the opposite list with positive cap costs at least one extra comparison. Put the new key just before or just after the maximum. The two possibilities differ only on their mutual comparison, an independent bit. Thus simultaneous freedom at positive caps requires two possible maxima. Put
+\[
+ h=\max\{\text{number of $A$'s after }b_n\},\qquad
+ w=\max\{\text{number of $B$'s after }a_m\},
+\]
+where maxima range over all old merges. Simultaneous freedom requires $h,w\ge2$.
+
+To see the last assertion, suppose $h=1$. We show that $A[1]$ costs at least one extra comparison by induction on undecided old pairs. A first query on the new key leaves all of $P$ on placing it last. If an old query leaves both maxima possible, the height is still one. A child with known maximum $b_n$ has the independent bit above. The only old query that can make $a_m$ the maximum is $a_m:b_n$, since every earlier $A$ is known below $b_n$. For that query answer $a_m<b_n$. The old part is $P-b_n$, and the new key has an independent bit. Here $D(P)\le D(P-b_n)+1$ because $b_n$ can pass only $a_m$. All other old queries admit induction or the independent bit on a child of old depth at least $D(P)-1$. The case $w=1$ follows by symmetry.
+
+\lead{Descent lemma.} Let $R$ be any old state. Adjoin one new $A$ and one new $B$, with separate caps $u,v$ against the old keys, and leave the new pair unordered. If the resulting depth is at most $D(R)+1$, then some restriction $R'$ by old comparisons has \emph{both} $A[u]$ and $B[v]$ free.
+
+Follow an optimal tree. As long as it queries old keys, choose a child whose old depth drops by at most one. The remaining budget is always at most the current old depth plus one. A query involving exactly one new key would exceed this budget by the independent-pair argument on page 1. Eventually the tree must compare the two new keys, since either order above the old keys is possible. Deleting the larger one in each branch leaves the two claimed extensions of the same $R'$, both within its old depth. This proves the lemma.
+
+\vfill
+{\small Here $P-b_n$ means the induced order on the old keys except $b_n$. When $b_n$ can be last, every merge of that induced order extends by placing $b_n$ last. The analogous convention applies to $a_m$.}
+\newpage
+\heading{The two-element lemma}
+\lead{Lemma.} If there are at most two $A$'s, the extensions $A[2]$ and $B[1]$ cannot both be free. Caps exceeding a list length are clipped to that length.
+
+By the endpoint test only $m=2$, $h=2$, $w\ge2$ needs proof. Discard the fixed initial $B$'s below $a_1$. Let $N-1$ be the remaining number of $B$'s. In any old merge let $x_i$ count the $B$'s before $a_i$. The possible pairs are precisely
+\[
+ 0\le x_1\le x_2\le N-1,\qquad x_2\ge N-J,\qquad 3\le J\le N.
+\]
+Indeed $h=2$ permits both ranks to be maximal, and $J=w+1$. Write $d=D(P)$ and suppose both extensions are free. All logarithms below have base two.
+
+\lead{Lower bound.} Take the subproblem $S$ on $a_1$ and the first $N-2$ remaining $B$'s. In $P+A[2]$ follow each merge of $S$ by the fixed suffix $a_2,b_{N-1},a_3$. Both internal adjacent comparisons are compulsory, since each adjacent swap is legal. If $S$ ends in a $B$, its last key must also be compared with $a_2$, since $J\ge3$. Simulate the tree on $S$ by answering all suffix comparisons for free. Of the $N-1$ possible ranks, $N-2$ have depth at most $d-3$ and one has depth at most $d-2$. Kraft's inequality gives
+\[
+ d\ge2+\ceil{\log(2N-3)}=3+\ceil{\log(N-1)}.
+\]
+
+\lead{Upper bound.} On old inputs ending in two $B$'s, the new $A[2]$ has three independent positions among those last two items. Thus the old restricted depth is at most $d-2$. Compare $a_2$ with $b_{N-2}$. The first branch is exactly this restriction. On the other branch $a_2$ has at most two positions, after which $a_1$ has at most $N$. Hence
+\[
+ d\le\max\{d-1,\,2+\ceil{\log N}\}.
+\]
+Consequently $N=2^k+1$ and $d=k+3$ for some $k\ge1$.
+
+\lead{Three positions.} If $J=3$, find $x_1$ by an ordered binary search and then $x_2$. The latter needs at most two tests on the first $N-2$ ranks of $x_1$, one on the next, and zero on the last. A tree of total depth $k+2$ suffices. In a complete tree of that depth reserve consecutive blocks of $4,\ldots,4,2,1$ leaves for those ranks, totaling $4N-5<2^{k+2}$. Each block is aligned to a subtree. Contract the blocks and prune unused leaves for the first search. Every internal split is a threshold on $x_1$. This contradicts $d=k+3$.
+
+\vfill
+{\small The remaining cases $J\ge4$ are settled on page 4.}
+\newpage
+\heading{Finishing the induction and locating the gap}
+\lead{Four or more positions.} Restrict to $J=4$. In $P+A[2]$ the rank triples satisfy $0\le x_1\le x_2\le x_3<N$, $x_2\ge N-4$ and $x_3\ge N-3$. Counting according to $x_2$ gives
+\[
+ 3(N-3)+3(N-2)+2(N-1)+N=9N-17.
+\]
+For $N>9$ this exceeds $2^d=8(N-1)$. Only $N=5,9$ remain. At $N=9$ none of the thresholds $x_i<j$ splits the 64 triples into two sets of size 32. At $N=5$ only $x_2<3$ and $x_3<4$ give both child sizes at most 16. Their true branches have 15 and 14 triples respectively, and neither admits a split into two sets of size at most eight. These small counts can be checked by enumeration in \texttt{verify.py}. This completes the two-element lemma.
+
+\lead{Theorem.} For $m\le3$, the full $A$ extension and $B[t]$ cannot both be free for $2\le t\le m$. In particular (S) holds if either list has length at most three.
+
+Suppose otherwise and take a counterexample minimizing $m+n$. We have $h,w\ge2$. Write $d=D(P)$. Since both new keys separately can be put either immediately before or immediately after the corresponding opposite old maximum when that maximum ends the merge, both terminal deletions have depth at most $d-1$. Comparing $a_m$ with $b_n$ shows that at least one deletion has depth exactly $d-1$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If $D(P-a_m)=d-1$, regard $P+B[t]$ as the paired extension of $P-a_m$. The restored $a_m$ can pass the last $w$ old $B$'s, and the new $B$ can pass the last $t-1$ remaining old $A$'s. The descent lemma gives a state on at most two $A$'s with $A[w]$ and $B[t-1]$ free. Since $w\ge2$ and $t-1\ge1$, this contradicts page 3.
+\item If $D(P-b_n)=d-1$, regard $P+A$ as the paired extension of $P-b_n$. Against the remaining old keys the new $A$ is unrestricted and the restored $b_n$ has cap $h$. Descent gives a smaller counterexample since $h\ge2$.
+\end{itemize}
+The cases $m\le1$ follow directly from the endpoint test. This proves the theorem.
+
+\lead{Why this stops.} For the unrestricted $4\times2$ state $R$, direct minimax calculation gives
+\[
+ D(R)=D(R+A[2])=D(R+B[1])=5,\qquad D(R+B)=6.
+\]
+Thus a descent with a cap of one can reach simultaneous freedom. This example refutes extending the two-element lemma to arbitrary sizes. It satisfies (S). The missing step is to control which such states can arise from two genuinely free full extensions, or to avoid that descent.
+\newpage
+\heading{A second family with no size limit}
+\lead{Terminal blocks.} Start with any nonempty old state $Q$. Add $r\ge1$ terminal $A$'s and $s\ge1$ terminal $B$'s. They are unconstrained relative to one another across the lists. Each terminal item must follow all old items except possibly the final old item of the opposite list. Call the resulting state $P$. Then (S) holds whenever $|r-s|\le1$.
+
+For $X\in\{A,B\}$ let $W_X(Q)$ be the minimum over old decision trees of the largest leaf depth plus one if the old merge ends in $X$, plus zero otherwise. Set $W=\max(W_A,W_B)$. We will show
+\[
+ D(P)\le r+s-1+W,\qquad
+ \max\{D(P+A),D(P+B)\}\ge r+s+W.
+\]
+
+\lead{Upper bound.} Merge from the back by comparing the two current largest terminal keys until one block is exhausted. These comparisons identify the actual largest remaining key at each step because both lists still have a terminal key. Suppose $j\ge1$ terminal $A$'s remain. We have spent $r+s-j$ comparisons. Solve $Q$ using a tree realizing $W_B$. If $Q$ ends in $A$, the remaining terminal keys already follow it. If it ends in $B$, insert just its final $B$ among the $j$ terminal $A$'s with at most $j$ comparisons. In either case the total is at most $r+s-j+W_B+j-1$. Use $W_A$ in the reversed case.
+
+\lead{Lower bound.} If $r=s$, append to the $A$ block and restrict the resulting $r+s+1$ terminal keys to alternate, starting and ending in $A$, after all of $Q$. Every adjacent pair inside this suffix must be compared, because swapping just that pair also gives a legal input. On old merges ending in $B$, the boundary pair must also be compared for the same reason. These comparisons all have fixed answers on the indicated restriction, so deleting them from the simulation gives
+\[
+ D(P+A)\ge r+s+W_B(Q).
+\]
+Appending to the $B$ block yields $r+s+W_A(Q)$. If the block lengths differ by one, append to the shorter block. Both alternating orientations are then available for the same extension. This proves the lower bound.
+
+\lead{Special case.} This includes $h=w=2$ by taking $r=s=1$ and deleting the old tips to form $Q$. For equal block lengths the same two alternating orientations applied before extension give the exact formula $D(P)=r+s-1+W$.
+
+\vfill
+{\small\lead{Verification.} The companion Python program computes exact small depths from the sets of legal rank vectors. It tries all comparison thresholds and requires both children to fit the remaining budget. The proofs for unrestricted sizes use only the two short enumerations on page 4.}
+\end{document}

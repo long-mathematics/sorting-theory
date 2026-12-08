@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad FIRST PROBABILITIES}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}The first minimum in the majority order}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}The first minimum in the majority order\par}
+{\large\color{teal}A one-third bound for the probability of appearing first\par}
+\medskip
+
+\textbf{Theorem.} Suppose every pair of minimal elements of a nonempty finite poset is unbalanced in a uniform random linear extension. The minimum that wins every comparison with another minimum has probability \emph{strictly greater than \(1/3\)} of appearing first in the full extension.
+
+The statement applies in arbitrary width. It only controls the first position. It does not establish that a balanced comparison exists. The proof uses the companion notes \emph{Harmonic numbers and balanced pairs} and \emph{First probabilities and balanced pairs}.
+
+\sub{Notation}
+Label all minima \(v_0,\ldots,v_m\) so that \(v_i\) precedes \(v_j\) with probability greater than \(2/3\) for every \(i<j\). Such an ordering exists, since two successive wins give probability above \(1/3\) by the union bound and hence above \(2/3\) by hypothesis. Write \(R_i\) for the rank of \(v_i\), \(p_i=\PP(R_i=1)\), \(s_i=\EE H_{R_i-1}\), where \(H_k=\sum_{r=1}^k1/r\). Put \(S=e^{-s_0}\) and \(p=p_0\).
+
+By Theorem 1 of each of the two companion notes,
+\[
+ e^{-s_i}\le S(2/3)^i,\qquad p_{i+1}/p_i<7/8.
+ \tag{1}
+\]
+For the second inequality use \((8/7)(1-e^{-7/8})<2/3\). We assume \(p\le1/3\) and derive a contradiction. There must be at least two minima.
+
+\sub{Two key bounds}
+We will prove the following inequalities for every \(0\le i<m\):
+\[
+ \boxed{\quad p_{i+1}\le .61\,S(2/3)^i,\qquad
+ p_{i+1}+.36p_i\le .86\,S(2/3)^i .\quad} \tag{2}
+\]
+All terminating decimals denote exact rational numbers. Sum the second inequality starting at \(i=1\), including the last index \(m\) with \(p_{m+1}=0\). Its validity there follows from \(p_m\le e^{-s_m}\), proved below. Thus
+\[
+ 1.36(1-p)\le p_1+1.72 S.
+ \tag{3}
+\]
+The last part of the proof uses counts of prefixes consisting entirely of distinct minima to show \(S<.406\) and \(p_1<.200\). These imply \(1.36(2/3)<.200+1.72(.406)=.89832\), which is false.
+\newpage
+\hd{1 \quad Independent clocks for available choices}
+The usual uniform extension process chooses the next point \(j\) from the complement of its current prefix set \(I\) with probability
+\[
+ r_j(I)=e(P-I-j)/e(P-I)
+\]
+if \(j\) is minimal there, and with probability zero otherwise. Here \(e\) counts extensions. These probabilities sum to 1 until completion. If \(I\subseteq J\) are ideals and \(j\notin J\), then \(r_j(I)\le r_j(J)\) by deleting the elements of \(J-I\) successively and using Fishburn's inequality.
+
+For each point take an independent Poisson process with rate 1 and attach to every arrival an independent uniform mark in \([0,1]\). At an arrival of \(j\), add \(j\) if it is absent and its mark is at most \(r_j(I)\). At any state, acceptable arrivals compete at the stated rates. Thus waiting times between accepted points are independent rate-one exponentials, independent of the order, which is a uniform linear extension. Write \(X_i\) for the time of \(v_i\). Conditional on \(R_i=k\), it has the gamma distribution with density \(e^{-t}t^{k-1}/(k-1)!\).
+
+\textbf{Monotonicity.} If some clock arrivals are removed, the new set at every time is contained in the original set. This follows by induction at the successive arrivals from the monotonicity of each rate on sets still missing the corresponding vertex.
+
+For a minimum \(v_j\) the arrivals with marks at most \(p_j\) form an independent rate-\(p_j\) process relative to all remaining arrivals, by Poisson thinning. Let \(B_j\) be its first time. We have \(X_j\le B_j\). Run the process with that whole stream removed, and let \(X_i'\) be the resulting time of \(v_i\), for \(i\ne j\). We have \(X_i'\ge X_i\), and \(X_i'\) is independent of \(B_j\). Up to \(B_j\) the two processes coincide. Therefore
+\[
+ \PP(X_j<X_i)\ge\PP(B_j<X_i')\ge
+ \int_0^\infty p_j e^{-p_j t}\PP(X_i>t)\,dt . \tag{4}
+\]
+The first inequality uses that at \(B_j<X_i'\) the original process has not yet selected \(v_i\), and \(v_j\) is selected by that time.
+
+\sub{Logarithmic deficit}
+Write \(D_i=\log(1/p_i)-s_i\). Since \(X_i\le B_i\), we have
+\[
+ D_i=\EE\log(B_i/X_i)
+ =\int_0^\infty \frac{e^{-p_i t}-\PP(X_i>t)}{t}\,dt\ge0 .\tag{5}
+\]
+Indeed the expected logarithm of a rate-one gamma variable of integer shape \(k\) exceeds that of an exponential of rate one by \(H_{k-1}\), by integration by parts. Scaling the latter by \(1/p_i\) adds \(\log(1/p_i)\). The integral follows by integrating \(1/t\) between the coupled variables. In particular \(p_i\le e^{-s_i}\).
+\newpage
+\hd{2 \quad From individual scores to consecutive probabilities}
+In (4) use \(j=i+1\), put \(q=p_{i+1}/p_i\), and replace the survival probability of \(X_i\) by \(e^{-p_i t}\). The increase in the integral is at most \(D_i/e\), by (5) and \(p_jt e^{-p_jt}\le1/e\). Here \(e\) without an argument denotes the base of natural logarithms. Consequently
+\[
+ \frac13>\PP(X_{i+1}<X_i)\ge\frac{q}{1+q}-\frac{D_i}{e}.
+\]
+For \(d=\log(S(2/3)^i/p_i)\) equation (1) gives \(d\ge D_i\). Hence
+\[
+ \frac{p_{i+1}+c p_i}{S(2/3)^i}
+ \le(q+c)\exp\left(-e\max\left\{0,\frac{q}{1+q}-\frac13\right\}\right).
+\]
+For \(c=0,.36\) the maximum over \(0\le q\le7/8\) is attained at \(1/2\) or \(7/8\). Indeed above \(1/2\) the sign of the logarithmic derivative is the sign of \((1+q)^2-e(q+c)\), increasing on that interval. The endpoint values are \(1/2+c\) and \((7/8+c)e^{-2e/15}\). These prove (2).
+
+\sub{Counting initial words of distinct minima}
+Write \(\sigma_j\) for the elementary symmetric polynomial of degree \(j\), with \(\sigma_0=1\). Let \(b=(p_1,\ldots,p_m)\), \(b'=(p_2,\ldots,p_m)\). Each prescribed initial word of distinct minima has probability at least the product of their original first probabilities, by deletion monotonicity. Counting all such words from \(b\) of length \(j\) gives \(\PP(R_0>j)\ge j!\,\sigma_j(b)\). Counting words from \(b'\) followed by \(v_1\) gives disjoint events in which \(v_1\) precedes \(v_0\). Thus
+\[
+ s_0\ge \sum_{j\ge1}(j-1)!\,\sigma_j(b),\qquad
+ 1/3>p_1\sum_{j\ge0}j!\,\sigma_j(b').\tag{6}
+\]
+For the first inequality sum the tails divided by \(j\), using the definition of \(s_0\).
+
+Suppose a decreasing vector of nonnegative entries has mass at least \(M\), with decreasing coordinate upper bounds. Among all such vectors, each elementary symmetric polynomial is minimized by filling the caps from the beginning until mass \(M\) is exhausted. First trim excess mass. Then transferring mass from a smaller entry to a larger one while respecting the caps cannot increase any \(\sigma_j\), since only the product of the two affected entries changes when their sum is fixed. Fill one entry at a time from the last positive entries, padding by zeros if necessary.
+\newpage
+\hd{3 \quad Three rational updates}
+Assume \(p\le1/3\). Each probability \(\PP(R_0=i)\) is at most \(p\), by moving the minimum to the first position at fixed \(i\). Consequently
+\[
+ s_0\ge(1-p)+(1-2p)/2\ge5/6 .
+\]
+We may start with \(S<.435\) and \(p_1<.292\) by (1).
+
+Let \(S<U,\ p_1<V\) be current bounds. The entries of \(b\) have decreasing upper bounds
+\[
+ V,\quad .61\,U(2/3),\quad .61\,U(2/3)^2,\quad\ldots
+\]
+by (2). For \(b'\) omit the first cap \(V\). Fill these two lists to mass \(2/3\) and \(2/3-V\), respectively, obtaining vectors \(z,z'\). These are legitimate lower bounds on mass because \(1-p\ge2/3\). The lists of caps are decreasing at every step below. Formula (6) yields
+\[
+ S\le\exp\left(-\sum_{j\ge1}(j-1)!\,\sigma_j(z)\right),
+ \qquad p_1<\frac1{3\sum_{j\ge0}j!\,\sigma_j(z')}.
+\]
+The following simultaneous updates result.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Old \(U\)&Old \(V\)&Nonzero entries of \(z\)&New \(U\)&New \(V\)\\\midrule
+.435&.292&5&.427&.227\\
+.427&.227&6&.412&.207\\
+.412&.207&8&.406&.200\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Substitution of the last line into (3) gives the contradiction on the first page. Hence the leading minimum has probability greater than one third of coming first. \fin
+
+\sub{Exact checks}
+The supplied program \texttt{winner-check.py} checks the table and exponential comparisons using only rational arithmetic. It computes \(a_j=j!\sigma_j\) by appending a coordinate \(t\) with the update \(a_j\leftarrow a_j+jt\,a_{j-1}\) in decreasing order of \(j\). It lower bounds \(e^x\) for positive \(x\) by its Taylor polynomial of degree twelve, and \(e^{-7/8}\) by its alternating Taylor polynomial of degree nine. Run it with
+\begin{verbatim}
+python3 -I -S winner-check.py
+\end{verbatim}
+\end{document}

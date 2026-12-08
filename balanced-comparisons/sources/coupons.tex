@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad REPEATED DRAWS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Balanced comparisons in finite posets}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}How late can the second minimum appear?\par}
+{\large\color{teal}Counting repeated draws to bound an initial majority segment\par}
+\medskip
+
+Let \(P\) be a finite poset with at least two minimal elements. Suppose no pair is balanced in a uniformly random linear extension. The majority order puts \(x\) before \(y\) when \(\PP(x\bef y)>2/3\), where \(\bef\) denotes precedence in the extension. This is a total order, since two successive wins give probability above \(1/3\) by the union bound and hence above \(2/3\).
+
+Denote the first two \emph{minimal} elements in majority order by \(A,B\). Write \(p,b\) for their respective probabilities of coming first in the extension. Let \(S\) be the initial segment of the majority order strictly before \(B\). This ideal contains \(A\) and no other minimal point of \(P\).
+
+\sub{Theorem}
+The following bounds hold without any width assumption.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Upper bound on \(p\)&\(8/15\)&\(7/12\)&\(5/8\)&\(2/3\)&\(7/10\)&\(3/4\)\\\midrule
+Upper bound on \(|S|\)&1&2&3&4&5&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover, if \(p\le2/3\), then \(S\) has at most two maximal elements. Thus if \(p\le2/3\) and \(B\) is not second in the full majority order, at least three points must be minimal in \(\{w:w\parallel B\}\setminus S\), by the theorem in \emph{Balanced pairs at a minimal element}.
+
+The first column is proved in \emph{The second minimum and the majority order}. The other columns follow from a coupling with independent draws.
+
+\sub{Repeated draws}
+Give each original minimal element \(i\) a distinct label with probability \(p_i\) equal to its chance of appearing first. Draw labels independently with these probabilities. Couple each draw to the next point in a uniform extension. If the label belongs to an unchosen minimum, choose it. This is possible since each still unchosen minimum has conditional probability at least \(p_i\), by the deletion inequality. For labels already chosen, use the remaining probability mass to complete the conditional distribution. Continue the draws independently if the poset is exhausted.
+
+By every time before exhaustion the set of chosen original minima contains all distinct labels drawn so far. Hence the number of nonminimal points chosen so far is at most the number of repeated draws. Also \(B\) is chosen no later than its first draw. Let \(w_j\) be the probability of drawing \(B\) before the \(j\)-th repeat. If \(k\) distinct nonminimal points all beat \(B\), then
+\[
+ \frac1k\sum_{j=1}^k w_j<1/3. \tag{1}
+\]
+Indeed, if there are \(r\) repeats before the first draw of \(B\), at least \(\max(0,k-r)\) of the \(k\) points follow \(B\). The expectation of this lower bound is the sum on the left before division by \(k\), whereas each point follows \(B\) with probability below \(1/3\).
+\newpage
+\hd{1 \quad Bounding the number of preceding points}
+Let \(R_B\) be the rank of \(B\) in the random extension, and put \(U=\exp(-\EE H_{R_B-1})\), with \(H_j=\sum_{i=1}^j1/i\). The two estimates (1) and (2) in \emph{The second minimum and the majority order} give
+\[
+ 1.36(1-p)\le b+2.58U,\qquad U\le\exp(db-H_d)\quad(d=1,2,\ldots). \tag{2}
+\]
+The first probabilities of the original minima decrease in majority order, by the first-probability ratio bound. All labels other than \(A,B\) therefore have probabilities at most \(b\).
+
+\sub{The extremal list of labels}
+Suppose \(p\le a\) and \(L\le b\le V\), where \(V\le a\) and \(1-L\ge a\). To get lower bounds for all the \(w_j\), reduce the probability of \(B\) to \(L\) by independently relabelling some of its draws with a fresh label. This cannot improve the chance of an early success, since the original and modified sequences agree up to the first original \(B\). All remaining probabilities are bounded by the list \(a,V,V,\ldots\) in decreasing order.
+
+Concentrate the mass \(1-L\) by filling the list in order, trimming its last entry. This minimizes each \(w_j\). Indeed, fix any two labels other than \(B\) and condition on the sequence up to \(B\) with those labels merged. If the merged label occurs \(t>0\) times, the probability that both labels occur is \(1-q^t-(1-q)^t\), where \(q\) is the fraction of their combined mass in the larger label. This decreases as \(q\) increases. Seeing both labels reduces the number of repeats by one compared with seeing just one. Hence transferring mass from the smaller label to the larger cannot increase any \(w_j\). Successive transfers prove the assertion.
+
+\sub{Rational bounds}
+The first five rows below give \(b>L_0\) by (2) with \(d=\lfloor1/L_0\rfloor\). The last row assumes \(b\ge .110\) separately. Put \(M=L_0+.025\). The final two columns are strict lower bounds on the left of (1), obtained by the preceding construction for the indicated range of \(b\).
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\(a\)&\(L_0\)&\(k\)&\([L_0,M]\)&\([M,.200]\)\\\midrule
+\(7/12\)&.120&2&.3379&.3872\\
+\(5/8\)&.107&3&.3447&.3987\\
+\(2/3\)&.095&4&.3427&.4005\\
+\(7/10\)&.085&5&.3398&.4031\\
+\(3/4\)&.070&7&.3345&.4127\\\midrule
+\(2/3\)&.110&3&.3432&.3918\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(b\ge .200\), even \(w_1\ge b(2-b)>1/3\) by considering the first two draws. Thus (1) forbids \(k\) preceding nonminimal points in every indicated case. This gives \(|S|\le k\) because \(A\) is the only original minimum in \(S\).
+\newpage
+\hd{2 \quad Excluding three maximal elements}
+Suppose \(p\le2/3\) and \(S\) has at least three maximal elements. Since \(|S|\le4\) and every point of \(S\) lies above or equals \(A\), the only possibility is \(A\) with three incomparable points \(x_1,x_2,x_3\) immediately above it. Their full predecessor sets are \(\{A\}\), since \(S\) is an ideal. The last row of the table implies \(b<.110\), so (2) gives \(U>.133\).
+
+Label the \(x_j\) in reverse majority order, with \(x_1\) the latest. For their ranks define
+\[
+ s_j=\EE H_{R_{x_j}-R_A-1},\qquad
+ q_j=\PP(R_{x_j}=R_A+1).
+\]
+By the harmonic gap estimate in \emph{Harmonic numbers and balanced pairs}, if one point beats another and its predecessor set contains that of the other, then its harmonic score is smaller by more than \(\log(3/2)\). Apply this to \(x_1\) against \(B\), then to \(x_2\) against \(x_1\) and \(x_3\) against \(x_2\). This gives
+\[
+ e^{-s_j}>(3/2)^j U.
+\]
+At each specified distance from \(A\), moving \(x_j\) to immediately after \(A\) is an injection, so every distance has probability at most \(q_j\). Thus \(s_j\ge H_d-dq_j\) for every positive integer \(d\), by summing the first \(d\) harmonic tail terms. Taking \(d=7,4,2\) successively yields
+\[
+ q_1>.13,\qquad q_2>.21,\qquad q_3>.34.
+\]
+Their sum exceeds \(.68\). Yet it is at most \(p\), since whenever \(A\) is immediately followed by any \(x_j\), moving \(A\) to the front is injective on the union of the three events. Move it back to just before its earliest strict successor to recover the source. This contradicts \(p\le2/3\). \fin
+
+\sub{How to verify the table}
+In the extremal list, write \(z_i\) for the probabilities other than \(L\) of the label \(B\). Let \(D(I,r)\) be the probability of reaching exactly the set \(I\) of other labels and exactly \(r\) repeats, without drawing \(B\). The state fixes the number of draws as \(|I|+r\). With \(D(\varnothing,0)=1\) and negative repeat counts assigned zero, the other entries satisfy
+\[
+ D(I,r)=\left(\sum_{i\in I}z_i\right)D(I,r-1)+\sum_{i\in I}z_iD(I\setminus\{i\},r),
+ \qquad w_j=L\sum_{r<j}\sum_I D(I,r).
+\]
+The first term counts a repeat and the second a new label. The script \texttt{coupon-check.py} uses these formulas and exact fractions. It checks the exponential estimates by bounding \(e^x\) below with its Taylor sum through degree twelve for positive \(x\). No simulation is involved.
+\end{document}

@@ -1,0 +1,14 @@
+s=2 states=1 freeA=0 strong_fails=0 double=0 memo=3
+s=3 states=4 freeA=1 strong_fails=0 double=0 memo=9
+s=4 states=14 freeA=3 strong_fails=0 double=0 memo=29
+s=5 states=48 freeA=11 strong_fails=0 double=0 memo=96
+s=6 states=165 freeA=39 strong_fails=0 double=0 memo=326
+s=7 states=572 freeA=138 strong_fails=0 double=0 memo=1127
+s=8 states=2002 freeA=481 strong_fails=0 double=0 memo=3948
+s=9 states=7072 freeA=1709 strong_fails=0 double=0 memo=13977
+s=10 states=25194 freeA=6071 strong_fails=0 double=0 memo=49922
+s=11 states=90440 freeA=21810 strong_fails=0 double=0 memo=179672
+s=12 states=326876 freeA=78463 strong_fails=0 double=0 memo=650980
+s=13 states=1188640 freeA=284929 strong_fails=0 double=0 memo=2372570
+s=14 states=4345965 freeA=1036941 strong_fails=0 double=0 memo=8692711
+s=15 states=15967980 freeA=3805519 strong_fails=0 double=0 memo=31999232

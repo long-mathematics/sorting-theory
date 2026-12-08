@@ -1,0 +1,250 @@
+A finite comparison argument for unbounded n
+
+Claim. For 1 <= m <= 18 and all n >= m, the deterministic comparison
+depth satisfies M(m,n+1) <= M(m,n)+1 <= M(m+1,n).
+The computation only uses tables through 19 by 116. It is independent of
+the partially merged state conjecture.
+
+Run with GCC and the Boost multiprecision headers on a 64-bit machine.
+  g++ -std=c++17 -O3 rectangles.cpp -o rectangles
+  ./rectangles > actual.txt
+  diff -u check.txt actual.txt
+Expected results are in check.txt. The largest tail cutoff is 106.
+The verifier checks 581 finite pairs, with 16 needing root inspection.
+Up to simultaneous reversal, 102 roots are settled by conditional
+bounds and seven require additional comparisons in the lower bound.
+The other pairs are handled by comparing the lower and upper tables.
+
+The two starting upper bounds M(7,12) <= 17 and M(10,20) <= 27
+are the base cases of Theorems 8 and 9 of Q. Li, X. Sun and J. Zhang,
+On the Optimality of Tape Merge of Two Lists with Similar Size,
+arXiv:1610.03266v1, pp. 18-19, https://arxiv.org/pdf/1610.03266.
+They can also be reproduced without using either value. This build
+disables those initializations and runs the same window algorithm
+with a 6 by 10 window, starting from tape merge alone.
+  g++ -std=c++17 -O3 -DVERIFY_SEEDS rectangles.cpp -o seeds
+  ./seeds > seed-run.txt
+  diff -u seeds.txt seed-run.txt
+Neither build downloads any source data. The seed check used about
+4 GiB of memory. The proof uses unbounded mathematical comparison
+trees. Window limits apply only when constructing upper bounds.
+
+1. A lower bound with one public comparison
+
+There are two lists of lengths m,n. A state is unrestricted, or it has
+one public comparison a_i < b_j. Additionally x and y prescribe which
+list supplies the first and last item, respectively, with 0 meaning no
+prescription. A tree must be correct on ALL inputs satisfying the public
+comparison. Its worst depth is measured only over those also matching
+x,y. This distinction matters for an overlapping cut.
+
+For any first query in an unrestricted box, the two children have one
+public comparison each. Reversal gives the second child's lower bound
+from the first type, exchanging x and y. Minimize one plus the larger
+child lower bound over all queries. In unrestricted untagged boxes also
+take the maximum with bounds inherited from smaller rectangles by
+monotonicity and with ceil(log2(binomial(m+n,m))) by leaf counting.
+
+For a box with a public comparison, minimize over unresolved next
+queries a_r vs b_s, so r>i or s<j. To answer, use a cut of these kinds.
+
+  * Two disjoint parts, each a prefix or complementary suffix of each
+    list. All of the prefix comes first.
+  * The same split with exactly one shared boundary key, A or B. The
+    prefix ends and the suffix begins with that key.
+
+There are two ways to use such a cut. For a bound on the cost of
+a specified next query, the queried items must lie strictly on
+different sides, neither one shared. A public comparison wholly in
+one part (including comparisons
+with a shared endpoint) becomes a public comparison there. If the
+public comparison crosses strictly, it has to agree with the chosen
+cut. Pass x to the first part and y to the second. In an overlapping
+cut, pass the shared key's list as the hidden last tag on the first
+part and hidden first tag on the second. Each child is a smaller box.
+The answer earns one plus the sum of the two child lower bounds. Take
+the best legal cut. Impossible tags get a large negative sentinel.
+An already determined order costs zero on feasible tags.
+
+Alternatively, one can restrict to a product immediately, without
+waiting for a query. This gives the sum of the child lower bounds
+with no additional comparison. The selected cut only has to respect
+the public constraints and tags. The verifier takes the maximum of
+these immediate bounds and the preceding query-based lower bound.
+In particular a cut used this way need not separate the next queried
+items. The immediate option is available in unrestricted boxes too.
+
+Why the two child lower bounds add. An adversary can independently
+protect the remaining tagged depth in each part. For every query
+internal to one part, some answer with feasible tags keeps that part's
+remaining depth from decreasing by more than one. Cross queries have
+fixed answers. To conclude that both local orders must be completely
+identified, including among alternatives violating a hidden tag, fix
+a compatible tagged realization on the other side. Even if a local
+alternative puts the shared key away from the prescribed endpoint, it
+combines with the other tagged realization. Place every strict left key
+before every strict right key, preserving the alternative order in its
+own part. This works because on the fixed side the shared key is at its
+prescribed endpoint. All answers and public comparisons remain valid.
+A second local alternative would therefore contradict correctness.
+This proves the sum bound even for arbitrary interleavings of queries.
+
+In rectangles.cpp, a cut has left counts u,v and right counts m-a,n-b.
+The differences u-a,v-b indicate the optional shared key. Its strict
+crossings have r<=a and s>v, or r>u and s<=b. The arrays less and more
+compute maxima on those two quadrants. Reversal and the minimization
+above give the table L(m,n) and the fixed-root lower bounds.
+
+2. An upper bound from a moving window
+
+The baseline Game window exposes the next min(m,4) A's and min(n,11) B's. In each window,
+two binary words l,u bound the possible positions of each A, read
+least significant bit first. A one is A. Equivalently, the numbers of
+B's before successive A's are nondecreasing and bounded coordinatewise
+by the two words. Each comparison is a threshold on one coordinate.
+The update tightens the associated endpoint there and propagates that
+bound by monotonicity. build enumerates these children, placing them
+earlier than their parent.
+
+If the first visible letter is uncertain, minimize one plus the maximum
+of the two child costs over all visible queries. If that letter is fixed,
+emit it for free and bring in the next item of the same list if present.
+After emitting A, the next A enters after the last old A in the lower
+word and at the very end in the upper word. If there is no remaining
+visible A, put it at the beginning in the lower word. Use the exchanged
+rule after emitting B. These are the widest possible bounds consistent
+with the retained orders. Old comparisons thus remain useful across
+successive windows. The previous row and column give the required
+smaller costs. Every state may also discard all learned information
+and use tape merge or one of the two stated upper bounds. This proves
+that the full-window starting cost U(m,n) is a valid upper bound.
+For U(17,33) the verifier also computes the same construction with
+window size 5 by 9. It then computes a 5 by 11 table through 18 by 47,
+allowing the proved bound at (17,33) as a fallback. Finally it takes
+the best upper bound for each entry. In particular U(16,34)=46 and
+U(17,36)=49 are certified by the computation.
+
+3. Removing the infinite tail
+
+Fix N=m+1, J=116 and d <= M(N,n). Define
+  F(i,j) = M(N,n) - M(N-i,max(0,n-j)).
+Compute G(i,j) <= F(i,j) for 1<=i<=N and 0<=j<=J in descending order.
+Start G(N,j)=d. Else start from min(d,L(i,j)). This is valid for j<=n
+by placing the first i and j items together below all others and adding
+the independent depths. For j>=n it follows from F(i,j)=M(N,n).
+
+For k a power of two with j+k<=J, raise G(i,j) by taking its maximum
+with
+  min(G(i,j+k)-1, G(i+1,j)-1-log2(k)).
+Indeed compare the first remaining A with the kth remaining B. Either
+discard k B's or locate the A within k slots by log2(k) more queries
+and remove it. In the latter branch monotonicity allows keeping the old
+B length for an upper bound. Known large padding handles fewer than k B's.
+This yields exactly the displayed lower bound on F. Whenever G(1,0)>=1
+we obtain strict growth. The verifier finds a cutoff j0 by testing
+d=L(N,j0). Monotonicity in n then proves the assertion for every n>=j0.
+
+4. The finite remainder
+
+For m<=n<j0 compare U(m,n) with L(m+1,n). Where the latter is not
+strictly larger, check all possible roots a_r vs b_s with 2<=r<=m.
+If a root costs strictly more than U(m,n) by the lower bound in
+section 1, discard it. An extreme root r=1 or r=m+1 always costs at
+least M(m,n)+1, because its queried A can be fixed as the overall
+minimum or maximum, leaving the rest unrestricted. The triples printed
+after 'edge tests' are (n, U(m,n), minimum interior root lower bound).
+
+Some nonextreme roots still have lower bound u=U(m,n). The verifier
+prints each such root up to reversing both lists. If a large tree at that root costs
+more than u there is nothing to prove. Otherwise we will either derive
+a contradiction or construct a tree of cost at most u-1 on the smaller
+rectangle. Since the fixed-root lower bound is u, this suffices for
+strict growth.
+
+5. Conditional rectangular upper bounds
+
+Suppose a fixed first comparison in the large problem of size N,n
+can start a tree of cost at most u. Split the input into independent
+arbitrary merges on P=(x,y) and Q=(N-x,n-y), with the entire P block
+preceding Q. Use every 1<=x<N and 0<=y<=n. We know
+ M(P)+M(Q)<=u.
+When the root crosses the split it has a fixed outcome on this
+restricted family. Thus M(P)+M(Q)<=u-1 in that case.
+When the root is internal to P let c be the maximum of the lower
+bounds in section 1 on the two public-comparison children of P.
+Then c+M(Q)<=u-1 by the same independent adversary argument. Use
+the exchanged rule when the root is internal to Q.
+
+The verifier cap_check starts with the upper table U. Substituting
+the available lower bounds on the other part in these inequalities
+gives new upper bounds on P and Q, conditional only on the hypothetical
+tree. Propagate them in increasing dimension order through two legal
+merge algorithms. One is the binary block step in section 3. The other
+uses at most
+ max(1+M(x,y-2), 3+M(x-1,y-2), 3+M(x-2,y), 4+M(x-2,y-1))
+when x,y>=2. Compare a_1 and b_2. If a_1>b_2 drop two B's. Else
+compare a_2 and b_2. If a_2>b_2, compare a_1 to b_1 then drop one A
+and two B's. Otherwise compare a_2 to b_1. If a_2<b_1, drop two A's.
+In the remaining case compare a_1 to b_1 then drop two A's and one B.
+
+If an upper bound drops below the lower table, the hypothetical tree
+cannot exist. If the upper bound at (N-1,n) falls below u, this root
+also cannot witness a violation. No Knuth inequality is assumed in
+these deductions.
+
+6. Checking the remaining roots
+
+Seven first comparisons remain up to reversal. The table gives
+the large dimensions, the budget u, the child proved to have
+depth at least u, and the number of extra levels used. Since the
+root spends a comparison, each corresponding tree needs at least u+1.
+
+ large lists    u     public comparison     levels
+   18,38       51         a_7 > b_14           1
+   19,42       55         a_7 > b_14           1
+   19,42       55         a_7 < b_15           3
+   19,44       56         a_7 > b_15           2
+   19,44       56         a_7 < b_16           1
+   19,46       57         a_7 > b_15           1
+   19,46       57         a_7 > b_16           1
+
+At each extra level, lookahead checks every unresolved next query.
+A cut bound can already exclude it. Otherwise keep the answer as
+one more public comparison and lower bound the two children in turn.
+Only one child needs a sufficiently high bound to exclude a query.
+
+For several public comparisons, the same cut recurrence applies.
+Each public comparison lying in a part is retained there and every
+strict crossing must agree with the cut. A known a_i<b_j implies
+a_r<b_s for r<=i and s>=j. A known a_i>b_j implies a_r>b_s for r>=i
+and s<=j. These rules give all implied comparisons since in a chain
+relating distinct lists one can retain only its last crossing and
+use the within-list orders. A totally determined merge has depth
+zero on its feasible tags. Eval implements these recurrences with
+memoization and zero-based indices. The encoded key begins with
+64m+n and appends a 12-bit field for each public comparison. Here
+m<=19, n<=46 and at most four fields are needed, so different lengths
+have disjoint key ranges. This completes the fixed-root checks and
+proves the right inequality in the stated range.
+
+7. The left inequality
+
+For each fixed n, comparing heads gives
+ M(m,n+1) <= 1+max(M(m,n), M(m-1,n+1)).
+Induct on m. The preceding row of the left inequality implies
+M(m-1,n+1)<=M(m-1,n)+1, and the right inequality on that row bounds
+this by M(m,n). The initial row uses M(0,n)=0 and M(1,n)>=1 for n>=1.
+This also proves the left inequality for m=19 and every n>=19.
+
+Optional small-instance audit
+
+Place audit.cpp in the same directory as rectangles.cpp. Run
+  g++ -std=c++17 -O3 -D_GLIBCXX_ASSERTIONS -fsanitize=undefined -fno-sanitize-recover=all audit.cpp -o audit
+  ./audit
+The audit computes exact depths directly on partial orders, independently
+of the cut and window recurrences. It visits 321896 Bellman states for
+1<=m<=5, 1<=n<=7, tests the unrestricted upper bounds, and makes 559896
+comparisons of 3 by 3 endpoint-tag lower-bound matrices against exact
+ones, with repetitions. It covers one and two public comparisons in
+that range and three and four for m<=4,n<=5. This is a check on the algorithms.
+The larger claim relies on the proof and complete verifier above.

@@ -1,0 +1,78 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=1.02in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143951}\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}ORDER THEORY \quad / \quad FIRST ARRIVALS}
+\fancyhead[R]{\small\sffamily\color{ink}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}First arrivals in marked sets}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\bef}{\mathrel{\triangleleft}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\fracp}[2]{\tfrac{#1}{#2}}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink}First arrivals in marked sets\par}
+{\large\color{teal}A convexity inequality for harmonic ranks in arbitrary width\par}
+\medskip
+
+Let \(P\) be a finite poset and \(R_i\) the rank of a vertex \(i\) in a uniformly random linear extension. Write \(H_0=0\) and \(H_j=\sum_{k=1}^j1/k\). For any nonempty set \(A\) define
+\[
+ R_A=\min_{i\in A} R_i,\qquad h(A)=\EE H_{R_A-1}.
+\]
+No vertex needs to be minimal in \(P\), and there may be unmarked vertices. The following inequality does not require an assumption on the balance of any comparison.
+
+\sub{First-arrival bound}
+For nonempty sets \(A\subseteq M\subseteq P\), we have
+\[
+ \boxed{\displaystyle\PP(R_A=R_M)\le\exp\{h(M)-h(A)\}.}\tag{1}
+\]
+In particular, a marked vertex \(i\in M\) has probability at most \(e^{h(M)-h(\{i\})}\) of appearing first among the marks. When \(M=P\), the exponent is \(-h(\{i\})\).
+
+\sub{A convex function}
+Assign times \(T_i\) uniformly on the order polytope, so their relative order is a uniform extension. For nonnegative weights \(z=(z_i)_{i\in M}\), not all zero, put
+\[
+ Z(z)=\min_{i:\ z_i>0} T_i/z_i,\qquad
+ N(z)=\exp(-\EE\log Z(z)),\qquad N(0)=0 .
+\]
+We show on the next page that \(N\) is convex. It is also positively homogeneous. For the indicator vector \(\mathbf1_A\), the time \(Z(\mathbf1_A)\), conditional on the order, is the \(R_A\)-th order statistic among \(n=|P|\) independent uniforms. The beta integral gives \(\EE\log Z(\mathbf1_A)=h(A)-H_n\), as in \emph{Harmonic numbers and balanced pairs}.
+
+At \(z=\mathbf1_M\), the directional derivative of \(N\) in the direction \(\mathbf1_A\) is \(N(\mathbf1_M)\PP(R_A=R_M)\). Indeed \(-\log Z(z)=\max_i(\log z_i-\log T_i)\) for positive weights. The maximizing index is almost surely unique, and the derivative inside the expectation is the indicator that it lies in \(A\). Difference quotients are uniformly bounded for sufficiently small changes of the weights, so differentiation under the expectation is valid.
+
+Convexity and homogeneity imply \(N(\mathbf1_M+t\mathbf1_A)\le N(\mathbf1_M)+tN(\mathbf1_A)\) for \(t>0\). Differentiating at zero gives (1).
+
+\newpage
+\hd{Convexity and scaled comparisons}
+\sub{The radial integral argument}
+Write \(L(z)=\PP(T_i\ge z_i\text{ for all }i\in M)\). The function \(L\) is log-concave by Brunn--Minkowski, since the defining constraints on the times and thresholds are jointly convex. Along each nonzero nonnegative ray it is continuous, positive before its cutoff, and zero beyond. For \(p>0\) let
+\[
+ N_p(z)=\left(p\int_0^\infty r^{p-1} L(rz)\,dr\right)^{-1/p}
+       =(\EE Z(z)^p)^{-1/p}.
+\]
+This is Ball's radial integral construction [1]. Here is a proof of convexity for all \(p>0\). Take \(N_p(w_i)=1\) for \(i=0,1\), let \(b_0,b_1>0\) sum to one and put \(w=\sum b_i w_i\). For \(0<t<1\), define \(r_i=r_i(t)\) by
+\[
+ p\int_0^{r_i} s^{p-1} L(sw_i)\,ds=t .
+\]
+Set \(r=(\sum b_i/r_i)^{-1}\), \(\lambda_i=b_i r/r_i\). Then \(\sum\lambda_i=1\), \(r=\sum\lambda_i r_i\), and \(rw=\sum\lambda_i r_iw_i\). Differentiating, using log-concavity and applying the weighted arithmetic--geometric mean twice gives
+\[
+ p r^{p-1}r'L(rw)
+ =r^pL(rw)\sum_i\frac{\lambda_i}{r_i^p L(r_iw_i)}
+ \ge\frac{r^p}{\prod_i r_i^{p\lambda_i}}\ge1 .
+\]
+Integration over \(0<t<1\) shows \(N_p(w)\le1\). By homogeneity, this is convexity. As \(p\downarrow0\), \(N_p(z)\to N(z)\) by differentiation at zero of \(\EE Z(z)^p\). This is valid because \(Z(z)\) is bounded above and its negative logarithm is integrable, by comparison with a constant times the earliest time in the full order. Thus \(N\) is convex.
+
+\sub{How the odds change under scaling}
+For disjoint nonempty \(A,B\) put \(X=\min_{i\in A}T_i\), \(Y=\min_{i\in B}T_i\) and \(p(t)=\PP(X<tY)\) for \(t>0\). Set \(F(t)=N(t\mathbf1_A+\mathbf1_B)\) with marks \(A\cup B\). The same differentiation gives \(F'(t)=p(t)F(t)/t\), since there are almost surely no ties at any fixed scale. By convexity \(F'\) is nondecreasing and \(F-tF'\) is nonincreasing, as follows by comparing the tangent lines at two points. Consequently
+\[
+ \frac{p(t)}{t(1-p(t))}=\frac{F'(t)}{F(t)-tF'(t)}
+\]
+is nondecreasing, allowing infinite values when \(p(t)=1\). This proves the stated convexity and the odds inequality. \fin
+
+{\small [1] K. Ball, radial integral theorem. See \href{https://www.math.tau.ac.il/~klartagb/papers/perturb.pdf\#page=5}{B. Klartag, Theorem 2.2}, for the log-concave version.}
+\end{document}
