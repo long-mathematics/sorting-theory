@@ -1,0 +1,17 @@
+6309
+Linear coverage 54 roots {'large': 433, 'middle': 4747, 'small': 1129}
+Both linear verifiers passed discard-boundary and zero-vector tests.
+Width-three fork {'advance': 55, 'polynomial': 354, 'G': 10} {'negative diagonal only': 354}
+Width-three fork rejected empty proof and missing child
+Gold fork {'advance': 66, 'polynomial': 417, 'Y': 34, 'Z': 81, 'W': 68} {'strict product only': 263, 'both': 154}
+Gold fork rejected empty proof and missing child
+Gold longer starts [12, 12] {'both': 20, 'strict product only': 4}
+PASS
+Y pivot mask 1 identical survivors 4
+W pivot mask 2 identical survivors 4
+W pivot mask 3 identical survivors 5
+Z pivot mask 9 identical survivors 51
+Z pivot mask 11 identical survivors 95
+Waiting [3, 4, 5, 6] {'orders': 5228, 'marked ideals': 67462, 'cases': 3255110, 'equal comparisons': 240268, 'multiple exterior points': 1825865, 'waiting for predecessors': 777843, 'witnessed other': 690474}
+Cutoff [7] {'orders': 96428, 'cases': 731359, 'B outside D': 121461, 'equality': 57227}
+PASS through 8 points, 2902130 naturally labelled posets, 704566 of width <= 3, 9243733 greatest-element cases, 7805814 oriented two-maxima matchings (6216078 with missing labels, 1101786 exceptional).

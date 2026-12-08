@@ -6,6 +6,8 @@ The 1/3–2/3 conjecture asks for a comparison whose two outcomes each have prob
 
 [Research addenda](related/README.md) include the [equality classification through width three](equality/README.md), [gold partition draft](related/gold/README.md), [Aires proof audit](related/aires-audit.md), [proposed logarithmic rate](related/aires-extensions.md) and [near-half splits over several rounds](related/large-degree.md).
 
+The [proof audit](audit/README.md) reviews both width-three arguments, distinguishes the steps needing strict inequalities and includes independent checks on small orders.
+
 ## Why this matters for sorting
 
 Suppose the current partial order has $e$ linear extensions. If a balanced pair exists, even the less informative answer leaves at most $2e/3$ possible orders. Adding relations cannot increase width. Thus, if the proposed width-three result holds, we can keep choosing balanced pairs until only one order remains, using at most $`\lceil\log_{3/2} e\rceil`$ comparisons. This counts comparisons only. Finding a suitable pair may itself require substantial computation.

@@ -36,6 +36,13 @@ def expressions(params,box,col):
         values += [G-z,C-z/3,B-2*z-3*C,32*z-i*norm,(i+1)*norm-32*z,32*M-i*V]
     return values
 def verify(case,box,cert):
+    # A discarded box must lie strictly beyond the probability simplex.
+    if type(cert) is int and cert == 0:
+        if box[0][0]+box[1][0]<=1:
+            raise ValueError("Discarded box meets the probability simplex")
+        return 0
+    if not isinstance(cert,list):
+        raise ValueError("Invalid certificate node")
     if len(cert)==2:
         idx=max(range(3),key=lambda j:box[j][1]-box[j][0])
         lo,hi=box[idx]

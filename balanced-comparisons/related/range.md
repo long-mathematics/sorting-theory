@@ -109,7 +109,7 @@ U=1/(\gamma\mu^2),\qquad K=10^6(1+U),\qquad
 Select an inclusion-maximal subset of the bad indices with successive gaps at least $L$. For consecutive selected indices $`a<b`$, write $`u_{ab}=(b-a)/(h_b-h_a)`$. By (2) and (6),
 
 ```math
-h_b-h_a\ge K D^2,\qquad 0<u_{ab}\le U.
+h_b-h_a\ge K D^2,\qquad 0 < u_{ab}\le U.
 ```
 
 For three consecutive selected indices $`a<b<c`$, we show
@@ -130,7 +130,7 @@ Let $p_v$ denote the probabilities of counts $v$ in this last conditional law. F
 
 ```math
 \frac{p_{v-1}}{p_v}
- =\frac{1+(m'-i)/(n'-v+1)}{1+(i-1)/v}\qquad (j-H<v\le j).
+ =\frac{1+(m'-i)/(n'-v+1)}{1+(i-1)/v}\qquad (j-H < v\le j).
 ```
 
 The two fractions added to $1$ differ from $`u_{bc}`$ and $`u_{ab}`$, respectively, by at most

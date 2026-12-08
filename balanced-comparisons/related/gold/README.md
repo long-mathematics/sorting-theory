@@ -10,6 +10,8 @@ This is the width-three case of [Peczarski's Gold Partition Conjecture](https://
 
 For prior work, [Fathi (November 2026)](https://aixiv.online/abs/2611.00391) also formulates a gold certificate through two minority events as in (1) below, and reports gold for nonchains with no two disjoint three-element antichains. The [literature notes](../README.md#earlier-work-on-width-three) compare the hypotheses.
 
+The [proof audit](../../audit/README.md#gold-partition-theorem) gives a separate check of the case coverage, waiting argument and strict inequalities.
+
 ## 1. What failure would imply
 
 Assume a counterexample. There are no ties. Orient every pair in its majority direction. For any two minority events $A,B$, including repeats, we have

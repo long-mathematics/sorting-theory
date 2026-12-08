@@ -111,7 +111,7 @@ A tournament on $n'$ vertices has a transitive subtournament of size $m\ge\lfloo
 Using skew symmetry of both matrices and the operator norm on the direct sum of the $m$ copies of $\mathbb R^L$ gives
 
 ```math
-2\rho \sum_{i<j}\frac1{j-i}
+2\rho \sum_{i < j}\frac1{j-i}
  \ \le\ \mathbb E\sum_{i\ne j}H_{ij}\langle U_i,A U_j\rangle
  \ \le\ \pi Lm .
 ```

@@ -62,7 +62,7 @@ By the chain rule for mutual information, with natural logarithms and binary ent
 
 ```math
 I(B;Z\mid\omega)
-=\sum_{j=1}^m I(B_j;Z\mid\omega,B_{<j})
+=\sum_{j=1}^m I(B_j;Z\mid\omega,B_{ < j})
 \ge m\left(\log2-h_2((1-\varepsilon)/2)\right)
 \ge m\varepsilon^2/2.
 ```

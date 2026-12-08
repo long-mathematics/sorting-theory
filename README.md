@@ -28,6 +28,8 @@ The [research index](balanced-comparisons/related/README.md) distinguishes exact
 | Kahn–Saks | [A proof audit](balanced-comparisons/related/aires-audit.md) of Max Aires's large-width theorem, followed by [our proposed extension](balanced-comparisons/related/aires-extensions.md) and a [refined rate](balanced-comparisons/related/multiscale.md) of $O((\log w)^{-1/7})$ for the shortfall from a half split |
 | Incomparable partners | [Rank variance and range](balanced-comparisons/related/range.md) and [near-half comparisons on every branch](balanced-comparisons/related/large-degree.md) |
 
+The [width-three proof audit](balanced-comparisons/audit/README.md) covers both the balance and gold partition arguments. It includes verification transcripts and code for testing the counting inequalities on small orders.
+
 The proposed rate is asymptotic. It does not decide whether a one-third split is always possible at the remaining widths. The scripts check finite enumerations and certificates. The analytic estimates require separate review.
 
 ## Optimal merging
