@@ -14,7 +14,7 @@ def archive(path, files):
         for name, data in sorted(files.items()):
             info = ZipInfo(name)
             info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
-            z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+            z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=6 if path.name == "source.zip" else 9)
 
 
 def main(dest):
