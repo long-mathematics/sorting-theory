@@ -68,6 +68,16 @@ $$
 
 The same example has a gold partition. Compare 3 with 4, then 2 with 3. The 121-word branch splits into 65 and 56, while the 66-word branch stays intact. The worst sum of remaining counts is $121+65=186\le187$. Run `python3 -I -S -B w10.py` here to reproduce [the enumeration](w10.py).
 
+## Earlier work on width three
+
+As of 8 December 2026, our literature search found no earlier proof covering every finite nonchain of width three. This is a search finding, with no claim of priority. A chain has only one linear extension, so the usual conjecture explicitly excludes it.
+
+* [Linial (1984)](https://epubs.siam.org/doi/10.1137/0213049) established balance for width two. [Sah (2021), §1](https://arxiv.org/pdf/1811.01500#page=1) reviews that result and strengthens the bound away from the equality examples.
+* [Fathi (November 2026)](https://aixiv.online/abs/2611.00391) reports ordinary balance for width three when each point has at most ten incomparable partners, and gold when there are no two disjoint three-element antichains. The preprint also uses a two-event formulation of gold.
+* [Malek (2 December 2026)](https://aixiv.online/abs/2612.00670) gives two sufficient conditions involving branches with two arms and explicitly leaves the full width-three case unsettled.
+
+For example, three disjoint chains of length six have width three and eighteen points. Every point has twelve incomparable partners, and there are six disjoint three-element antichains. This illustrates why neither a size bound of fourteen nor the two restrictions in Fathi's abstract cover every width-three poset. The example itself is balanced by symmetry.
+
 ## Recent primary sources and what they change
 
 * [Gupta, July 2026, v2](https://arxiv.org/abs/2607.23926) reports an exact census at order 14, verifies gold through order 14, and finds the predicted equality structure there. That is a bound on the number of elements. The width-three draft above allows arbitrarily many elements.
