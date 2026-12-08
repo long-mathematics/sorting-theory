@@ -16,6 +16,20 @@ Every total order consistent with the comparisons so far is a linear extension. 
 
 The [main paper](balanced-comparisons/papers/width-three.pdf) treats orders in which no four elements are pairwise incomparable. The [reading guide](balanced-comparisons/README.md) maps the proof to its certificates and indexes 13 companion papers. Two starting points for the general case are the [leading minimum](balanced-comparisons/papers/winner.pdf) and a [local criterion at a comparison cut](balanced-comparisons/papers/boundary.pdf).
 
+### Related conjectures and large-width estimates
+
+The [research index](balanced-comparisons/related/README.md) distinguishes exact computations, proposed proofs and consequences of earlier results.
+
+| Problem | Scope and evidence |
+| --- | --- |
+| Equality at one third | [A proposed classification through width three](balanced-comparisons/equality/README.md) with 81 additional polynomial certificates |
+| The proposed $14/39$ bound | [A direct check of the known ten-point example](balanced-comparisons/related/README.md#a-ten-point-counterexample-to-the-proposed-width-three-bound) gives $6/17$ |
+| Gold partitions | [A proposed proof for width at most three](balanced-comparisons/related/gold/README.md) with two exact implementations, 441 polynomial certificates and 183 prefix exclusions |
+| Kahn–Saks | [A proof audit](balanced-comparisons/related/aires-audit.md) of Max Aires's large-width theorem, followed by [our proposed extension](balanced-comparisons/related/aires-extensions.md) and a [refined rate](balanced-comparisons/related/multiscale.md) of $O((\log w)^{-1/7})$ for the shortfall from a half split |
+| Incomparable partners | [Rank variance and range](balanced-comparisons/related/range.md) and [near-half comparisons on every branch](balanced-comparisons/related/large-degree.md) |
+
+The proposed rate is asymptotic. It does not decide whether a one-third split is always possible at the remaining widths. The scripts check finite enumerations and certificates. The analytic estimates require separate review.
+
 ## Optimal merging
 
 Let $M(m,n)$ be the least worst-case number of comparisons needed to merge two sorted lists of distinct keys. For $1 \le m \le n$, Knuth’s conjecture asks whether
@@ -43,11 +57,12 @@ Run these commands from the repository root with Python 3.11 or later and assert
 
 ```bash
 (cd balanced-comparisons && python3 -I -S -B verify_all.py)
+python3 -I -S -B balanced-comparisons/related/verify.py
 (cd merging/structural && python3 -B verify.py | diff -u verification.txt -)
 python3 -B sorting23/code/check.py
 ```
 
-The [balanced-comparison transcript](balanced-comparisons/verified.txt) includes separate replays of 6,309 linear and 354 quadratic certificates. The structural check recomputes the small merging examples. The sorting audit uses the saved [search evidence](sorting23/evidence/) to recompute the batch inequalities.
+The [balanced-comparison transcript](balanced-comparisons/verified.txt) includes separate replays of 6,309 linear and 354 quadratic certificates. The [additional transcript](balanced-comparisons/related/verified.txt) covers the equality and gold partition cases, the ten-point example and the finite tests of degree loss. The structural check recomputes the small merging examples. The sorting audit uses the saved [search evidence](sorting23/evidence/) to recompute the batch inequalities.
 
 For the larger computations, see the [merging requirements](merging/README.txt) and [sorting23 requirements](sorting23/README.txt). The merging checks use GCC, C++17 and Boost. The sorting searches use C++20, CaDiCaL, Kissat and DRAT-trim. Allow several GiB of memory and disk space.
 
