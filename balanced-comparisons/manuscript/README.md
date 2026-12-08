@@ -2,7 +2,7 @@
 
 Christopher D. Long · 8 December 2026 · [Paper](gold-width-three.pdf) · [Self-contained pdfLaTeX source](main.tex) · [Reference audit](reference-audit.md) · [Verification release](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0)
 
-**Hexagon status** — Prepared for submission.
+**Hexagon status** — Submitted 8 December 2026 as `hexagon:2612.00793v1`. Under moderation. No public version has been confirmed.
 
 ## Results and scope
 
@@ -36,3 +36,16 @@ To build the paper and regenerate the two source archives, run the following com
 latexmk -norc -pdf -no-shell-escape -halt-on-error main.tex
 python3 -B package.py dist
 ~~~
+
+## Submission record
+
+Hexagon received version 1 at 09:32:36 UTC on 8 December 2026. The identifier is `hexagon:2612.00793v1`. [Christopher D. Long](https://orcid.org/0009-0002-7614-381X) is the sole contributor. The subject is math.CO and the manuscript license is CC BY 4.0. The text declaration is primarily AI-generated, with OpenAI Codex listed as the tool. The human-understanding declaration is none.
+
+The [source commit](https://github.com/long-mathematics/sorting-theory/commit/509e6809ea881ef43af6197f2fa8efb3b3c75f27) is the target of the release tag. The uploaded ZIP and its single TeX file matched the local hashes. Hexagon’s static source check returned no warnings. The private pdfLaTeX preview matched the released PDF in extracted text and rendered pixels on all 22 pages at 104 dpi. Moderation is separate from peer review.
+
+| Item | SHA-256 |
+| --- | --- |
+| Submitted source ZIP | `7a02bd2d1fa648b97fdafe0318078d7f6236647b6b7ba53150903fe7f4a84d7c` |
+| Main TeX file | `c9f89da2aad3a76c0250e346d1b486c7f5244c161af5217985b7c137077aa6c1` |
+| Hexagon source tree on receipt | `4d95d8c706a9fda8fbd2ae750b088b57f4767e5664cd26de92f8c0009cdeceea` |
+| Verification ZIP | `d1a02909d8f73fdbf1850bf4a8e64381e038102ee17918441766e2c3b58703cd` |

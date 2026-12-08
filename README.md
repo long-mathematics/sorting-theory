@@ -14,7 +14,7 @@ How much can a single comparison tell us, and how many comparisons does a comple
 
 Every total order consistent with the comparisons so far is a linear extension. Whenever more than one extension remains, can we compare two elements so that each answer leaves at least a third of the extensions possible?
 
-**Hexagon status** — Prepared for submission.
+**Hexagon status** — Submitted 8 December 2026 as `hexagon:2612.00793v1`. Under moderation. No public version has been confirmed.
 
 The [consolidated paper](balanced-comparisons/manuscript/) gives both a two-comparison gold partition and a separate proof of ordinary balance for every finite nonchain of width at most three. It rules out equality at width exactly three. See the [versioned certificates and verification programs](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0) and [reference audit](balanced-comparisons/manuscript/reference-audit.md).
 
