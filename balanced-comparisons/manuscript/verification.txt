@@ -1,0 +1,35 @@
+Gold partitions and balanced comparisons in partially ordered sets of width three
+Christopher D. Long, 8 December 2026
+Verification archive, version 1.0.0
+
+https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0
+
+In this directory run
+
+    sh reproduce-width-three.sh
+
+This uses Python 3.11 or later with the standard library, a POSIX shell,
+mktemp, sha256sum and diff. The script checks WIDTH-SHA256SUMS, runs the
+proof verifiers and the worked example, and checks the output against
+width-three-verified.txt. It exits with status zero on success.
+
+For just the proofs, the following commands also work without a shell.
+
+    python3 -I -S -B equality/check.py
+    python3 -I -S -B related/gold/check.py
+    python3 -I -S -B related/gold/replay.py
+
+The first command checks the direct and equality arguments, including
+both linear and quadratic replays from verify/. The other two independently
+check the gold argument and regenerate the delayed-pivot lists. Keep
+assertions enabled. No search for weights or floating-point solver is
+required. Run python3 -I -S -B related/w10.py for the ten-point example.
+
+To include supplementary checks on small orders and coverage, run
+
+    sh reproduce-width-three.sh --audit
+
+This also needs a C++17 compiler with 128-bit integer support, named c++
+or set via CXX. The additional expected output is in audit/results.txt.
+These checks test the reductions. They cannot establish their validity for
+unbounded sizes by themselves. See the accompanying paper for the arguments.

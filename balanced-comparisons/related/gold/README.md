@@ -8,7 +8,7 @@ Let $P$ be a finite poset and let $e(P)$ count its linear extensions. All probab
 
 This is the width-three case of [Peczarski's Gold Partition Conjecture](https://doi.org/10.1007/s11083-006-9033-1). See also [Gupta, §§1.3 and 5](https://arxiv.org/pdf/2607.23926). An answer already forced at the second step leaves the count unchanged. A half split at the first step suffices by itself. The claim implies the ordinary balance bound since on the larger branch some second outcome has $t_2\ge t_1/2$. The proof below is independent of the earlier width-three certificates.
 
-For prior work, [Fathi (November 2026)](https://aixiv.online/abs/2611.00391) also formulates a gold certificate through two minority events as in (1) below, and reports gold for nonchains with no two disjoint three-element antichains. The [literature notes](../README.md#earlier-work-on-width-three) compare the hypotheses.
+For prior work, [Fathi (version 23, Sections 1, 7 and 29–31)](https://doi.org/10.5281/zenodo.24357683) also formulates a gold certificate through two minority events as in (1) below, and reports gold for nonchains with no two disjoint three-element antichains. His Lemma 30.1 gives the common suffix probabilities used below. The [consolidated paper](../../manuscript/) gives precise references. The [literature notes](../README.md#earlier-work-on-width-three) compare the hypotheses.
 
 The [proof audit](../../audit/README.md#gold-partition-theorem) gives a separate check of the case coverage, waiting argument and strict inequalities.
 

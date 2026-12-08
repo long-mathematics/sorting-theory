@@ -1,6 +1,6 @@
 # Balanced comparisons and gold partitions
 
-Research notes · 8 December 2026
+Research notes · 8 December 2026 · [Consolidated paper and Hexagon status](../manuscript/)
 
 | Question | Result and scope |
 | --- | --- |
@@ -73,8 +73,8 @@ The same example has a gold partition. Compare 3 with 4, then 2 with 3. The 121-
 As of 8 December 2026, our literature search found no earlier proof covering every finite nonchain of width three. This is a search finding, with no claim of priority. A chain has only one linear extension, so the usual conjecture explicitly excludes it.
 
 * [Linial (1984)](https://epubs.siam.org/doi/10.1137/0213049) established balance for width two. [Sah (2021), §1](https://arxiv.org/pdf/1811.01500#page=1) reviews that result and strengthens the bound away from the equality examples.
-* [Fathi (November 2026)](https://aixiv.online/abs/2611.00391) reports ordinary balance for width three when each point has at most ten incomparable partners, and gold when there are no two disjoint three-element antichains. The preprint also uses a two-event formulation of gold.
-* [Malek (2 December 2026)](https://aixiv.online/abs/2612.00670) gives two sufficient conditions involving branches with two arms and explicitly leaves the full width-three case unsettled.
+* [Fathi (version 23, 19 November 2026)](https://doi.org/10.5281/zenodo.24357683) reports ordinary balance for width three when each point has at most ten incomparable partners, and gold when there are no two disjoint three-element antichains. The preprint also introduces a two-event formulation of gold, uses common suffix probabilities after first exits, proves a uniform improvement for width three with three minima or three maxima, and restricts the first two layers of a possible counterexample. See Sections 29–31 and Corollary 31.15.
+* [Malek (2 December 2026)](https://doi.org/10.5281/zenodo.24741704) gives two sufficient conditions involving branches with two arms and explicitly leaves the full width-three case unsettled.
 
 For example, three disjoint chains of length six have width three and eighteen points. Every point has twelve incomparable partners, and there are six disjoint three-element antichains. This illustrates why neither a size bound of fourteen nor the two restrictions in Fathi's abstract cover every width-three poset. The example itself is balanced by symmetry.
 

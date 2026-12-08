@@ -4,7 +4,7 @@ How much can a single comparison tell us, and how many comparisons does a comple
 
 | Problem | Main manuscript | Scope of the proposed result |
 | --- | --- | --- |
-| 1/3–2/3 conjecture | [Balanced comparisons through width three](balanced-comparisons/papers/width-three.pdf) | A computer-assisted argument for finite nonchains of width at most three, with additional restrictions in arbitrary width. |
+| Gold partition and 1/3–2/3 conjectures | [Gold partitions and balanced comparisons](balanced-comparisons/manuscript/gold-width-three.pdf) | Computer-assisted proofs through width three and a classification of equality in that range. |
 | Optimal merging | [Knuth’s merging conjecture](merging/merging.pdf) | Both inequalities for every shorter length up to 18 and for sufficiently unequal lengths. |
 | Sorting 23 distinct elements | [Can 75 comparisons suffice?](sorting23/sorting-23.pdf) | A necessary condition on every candidate and an obstruction to a class of insertion strategies. |
 
@@ -14,7 +14,11 @@ How much can a single comparison tell us, and how many comparisons does a comple
 
 Every total order consistent with the comparisons so far is a linear extension. Whenever more than one extension remains, can we compare two elements so that each answer leaves at least a third of the extensions possible?
 
-The [main paper](balanced-comparisons/papers/width-three.pdf) treats orders in which no four elements are pairwise incomparable. The [reading guide](balanced-comparisons/README.md) maps the proof to its certificates and indexes 13 companion papers. Two starting points for the general case are the [leading minimum](balanced-comparisons/papers/winner.pdf) and a [local criterion at a comparison cut](balanced-comparisons/papers/boundary.pdf).
+**Hexagon status** — Prepared for submission.
+
+The [consolidated paper](balanced-comparisons/manuscript/) gives both a two-comparison gold partition and a separate proof of ordinary balance for every finite nonchain of width at most three. It rules out equality at width exactly three. See the [versioned certificates and verification programs](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0) and [reference audit](balanced-comparisons/manuscript/reference-audit.md).
+
+The [earlier draft](balanced-comparisons/papers/width-three.pdf) includes additional observations for arbitrary width. The [reading guide](balanced-comparisons/README.md) maps the proof to its certificates and indexes 13 companion papers. Two starting points for the general case are the [leading minimum](balanced-comparisons/papers/winner.pdf) and a [local criterion at a comparison cut](balanced-comparisons/papers/boundary.pdf).
 
 ### Related conjectures and large-width estimates
 

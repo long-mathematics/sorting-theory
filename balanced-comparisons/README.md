@@ -1,8 +1,12 @@
 # Balanced comparisons
 
-[Main manuscript](papers/width-three.pdf) · [LaTeX source](sources/width-three.tex) · [Verification guide](READ-ME.txt) · [Expected output](verified.txt)
+[Consolidated paper on gold partitions, balance and equality](manuscript/) · [PDF](manuscript/gold-width-three.pdf) · [Verification release](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0)
 
-The 1/3–2/3 conjecture asks for a comparison whose two outcomes each have probability at least one third in a uniformly random linear extension of a finite nonchain. The main draft proposes a computer-assisted proof when the width, meaning the largest number of pairwise incomparable elements, is at most three.
+**Hexagon status** — Prepared for submission.
+
+[Earlier direct proof](papers/width-three.pdf) · [LaTeX source](sources/width-three.tex) · [Verification guide](READ-ME.txt) · [Expected output](verified.txt)
+
+The 1/3–2/3 conjecture asks for a comparison whose two outcomes each have probability at least one third in a uniformly random linear extension of a finite nonchain. The earlier draft proposes a computer-assisted proof when the width, meaning the largest number of pairwise incomparable elements, is at most three.
 
 [Research addenda](related/README.md) include the [equality classification through width three](equality/README.md), [gold partition draft](related/gold/README.md), [Aires proof audit](related/aires-audit.md), [proposed logarithmic rate](related/aires-extensions.md) and [near-half splits over several rounds](related/large-degree.md).
 
@@ -14,9 +18,11 @@ Suppose the current partial order has $e$ linear extensions. If a balanced pair 
 
 For example, with three keys and just $`a<b`$ known, the possible orders are $abc$, $acb$ and $cab$. Comparing $a$ with $c$ gives a two-to-one split. This shows why a universal lower bound on the smaller side cannot exceed one third.
 
-## Reviewing the main argument
+The [gold partition argument](manuscript/main.tex) improves this to $\lfloor\log_\varphi e(P)\rfloor$ comparisons, with $\varphi=(1+\sqrt{5})/2$. Whenever the first answer leaves more than a fraction $1/\varphi$ of the possibilities, ask the second question. The two answers together then leave less than a fraction $1/\varphi^2$.
 
-The [main draft](papers/width-three.pdf) is self-contained. Sections 1–4 constrain the beginning of the majority order. Section 5 rules out the surviving configuration. Section 6 explains the computation. Section 7 gives extra restrictions in arbitrary width.
+## Reviewing the direct argument
+
+The [earlier draft](papers/width-three.pdf) is self-contained. Sections 1–4 constrain the beginning of the majority order. Section 5 rules out the surviving configuration. Section 6 explains the computation. Section 7 gives extra restrictions in arbitrary width.
 
 | Computation | Certificate | Checker | Separate replay |
 | --- | --- | --- | --- |

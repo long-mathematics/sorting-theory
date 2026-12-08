@@ -1,0 +1,1668 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.07in,top=1.06in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage{xcolor,fancyhdr,needspace}
+\definecolor{ink}{HTML}{183444}
+\definecolor{accent}{HTML}{11675F}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Gold partitions and balanced comparisons in partially ordered sets of width three},
+  pdfauthor={Christopher D. Long},pdfsubject={Combinatorics of partially ordered sets}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Gold partitions and balanced comparisons}
+\fancyhead[R]{\small\color{ink}Christopher D. Long}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=5pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\bef}{\mathrel{\prec}}
+\newcommand{\ds}{\downarrow}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\fin}{\hfill\(\square\)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Gold partitions and balanced comparisons\\[4pt]
+in partially ordered sets of width three\par}
+\vspace{10pt}
+{\large Christopher D. Long}\par
+\smallskip
+{\small\href{https://orcid.org/0009-0002-7614-381X}{ORCID 0009-0002-7614-381X}
+\quad$\cdot$\quad 8 December 2026}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof of Peczarski's gold partition conjecture
+for every finite nonchain of width at most three. Two comparisons can be
+fixed in advance so that, on every consistent path, the numbers of linear
+extensions left after one and two answers sum to at most the original
+number. The first comparison is therefore balanced between one third and
+two thirds. A separate argument classifies equality. The nonchains in
+this width range whose balance constant is exactly one third are the
+ordinal sums of singletons and three-point orders with one relation,
+with at least one such three-point summand. In particular every poset
+of width exactly three admits a strictly balanced pair. The proofs
+bound the position of a pivot in the majority order, then reduce
+the remaining possibilities to finite trees of prefix counts and
+polynomial inequalities. We supply integer certificates and exact
+verification programs.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 06A07. Secondary 05A20, 68P10.\par}
+\noindent{\small\textit{Keywords.} Linear extensions, comparison sorting, balance constant, gold partition.\par}
+
+\section{Introduction}\label{intro}
+Suppose that the possible outcomes of a sort are the linear extensions
+of a finite partially ordered set \(P\). A question about two elements
+partitions these outcomes into two classes. A large smaller class
+guarantees progress even when the answer leaves the larger class.
+
+Write \(e(P)\) for the number of linear extensions. Give each extension
+probability \(1/e(P)\), and let \(p(x,y)=\PP(x\bef y)\) be the probability
+that \(x\) comes before \(y\). The \emph{balance constant} is
+\[
+ \delta(P)=\max_{x\ne y}\min\{p(x,y),p(y,x)\},
+\]
+with the empty maximum taken as zero. The width is the largest
+cardinality of an antichain. The \(1/3\)--\(2/3\) conjecture asks whether
+\(\delta(P)\ge 1/3\) for every finite nonchain
+\cite{Kislitsyn1968,Fredman1976,Linial1984,Sah2021}.
+
+\subsection{Two questions fixed in advance}
+Choose two comparisons and let \(t_i\) count the extensions compatible
+with the first \(i\) answers. Thus \(t_0=e(P)\). A \emph{gold partition}
+requires \(t_1+t_2\le t_0\) for every consistent answer sequence
+\cite{Peczarski2006,Peczarski2017}. The second comparison is the same
+on both branches. If its answer is forced, \(t_2=t_1\).
+
+The smallest sharp example is the order \(E\) on \(b,a,x\) with just
+\(b<x\). Its extensions are \(abx,bax,bxa\). Compare \(b\) with \(a\),
+then \(a\) with \(x\). The first answer either identifies \(abx\) or
+leaves two words that the second question separates. The worst path
+has \(t_1+t_2=2+1=3\), and \(\delta(E)=1/3\).
+
+Theorem~\ref{g:main} gives a gold partition for every finite nonchain
+of width at most three, without any bound on its size.
+Corollary~\ref{g:balance} gives the ordinary balance bound. In fact the gold
+condition gives the stronger sorting bound of Peczarski
+\cite[Propositions~2--3]{Peczarski2006}, also discussed
+in~\cite[\S1.3]{Gupta2026}.
+
+\begin{corollary}\label{sort}
+Every poset of width at most three can be sorted in at most
+\(\lfloor\log_\varphi e(P)\rfloor\) comparisons, where
+\(\varphi=(1+\sqrt5)/2\).
+\end{corollary}
+\begin{proof}
+While more than one extension remains, ask the first gold question.
+If \(t_1\le t_0/\varphi\), start a new round. Otherwise ask the
+second question. Then
+\(t_2\le t_0-t_1<t_0(1-1/\varphi)=t_0/\varphi^2\).
+Each new relation preserves the width bound, so the process can
+continue. After \(k\) comparisons at a round boundary there remain
+at most \(e(P)/\varphi^k\) extensions and at least one. The bound
+follows. It concerns only the questions asked, irrespective of the
+cost of finding them.
+\end{proof}
+
+Theorem~\ref{d:main} gives a second proof of ordinary balance. The
+direct argument retains enough information at equality to prove
+Theorem~\ref{e:main}. In particular \(\delta(P)>1/3\) for each poset
+of width exactly three. This strict inequality leaves open whether
+one positive improvement works simultaneously for all those posets.
+
+\subsection{Relation to earlier work}
+Linial~\cite{Linial1984} proved the balance bound for width two.
+Aigner~\cite{Aigner1985} classified equality in that case, and
+Sah~\cite{Sah2021} obtained a uniform improvement for the other
+width-two orders. For general finite nonchains, the bound
+\((5-\sqrt5)/10\) of Brightwell, Felsner and Trotter~\cite{BFT1995}
+has been improved by a positive absolute amount in the preprint
+of Aires, Chan, Pak and Panova~\cite{ACPP2026}. See
+Peczarski~\cite{Peczarski2019} for the question of a gap above
+one third.
+
+Peczarski introduced gold partitions and treated, among other classes,
+6-thin orders~\cite{Peczarski2006,Peczarski2008}. Gupta's census
+\cite[Theorem~5]{Gupta2026} verifies gold through fourteen elements.
+Fathi~\cite[\S1, Corollary~7.38 and Theorem~25.8]{Fathi2026} gives a two-event formulation, proves gold
+when there are no two disjoint three-element antichains, and proves
+ordinary balance at width three when every point is incomparable
+with at most ten others. Three disjoint six-point chains illustrate
+the distinction between these hypotheses and a width bound alone.
+Each point has twelve incomparable partners and there are six
+disjoint three-element antichains.
+
+The closest antecedent to the method here is the later part of
+Fathi's version~23~\cite[\S\S29--31]{Fathi2026}. He conditions on
+the first exit from an ideal, proves a uniform improvement for width
+three with three minima or three maxima, and reduces a possible
+counterexample to ordinary balance, after removing forced endpoints,
+to two possible second layers. We use the same exit probabilities.
+The additional steps here include the delay estimate of
+Lemma~\ref{g:cutoff} under failure of gold, bounds obtained by waiting
+for missing predecessors, and finite searches excluding all remaining
+branches, including the additional equality cases for ordinary balance.
+
+Recent preprints also study
+two-arm branches~\cite{Malek2026} and quantitative bounds at
+width three~\cite{Eriksson2026}. Our arguments do not rely on
+these recent claims.
+
+\subsection{Proof strategy and scope}
+In each argument a hypothetical obstruction orders the points by
+majority preference. An initial segment of this order is an ideal.
+Removing it leaves at most three minimal points, so we can describe
+the next possibilities by a short list. Width alone does not bound
+how long a point can wait on the list. The essential reductions
+control this delay by conditioning on the set of an initial segment
+of a random extension.
+
+Section~\ref{g:section} uses correlation inequalities and a moment
+estimate to restrict the possible positions of several points. It then
+uses joint minority events to exclude every remaining case.
+Section~\ref{d:direct} uses insertion counts instead and works with
+weak probability inequalities. Section~\ref{e:equality} analyzes the
+extra cases allowed by equality. The two arguments share a deletion
+inequality and some counting methods, but the direct proof uses no
+gold certificate. Section~\ref{verification} describes the exact checks
+and their limitations. Neither proof settles the respective conjecture
+at arbitrary width.
+
+\section{Gold partitions through width three}\label{g:section}
+
+\begin{theorem}\label{g:main}
+Let \(P\) be a finite nonchain of width at most three. Two comparisons
+can be chosen in advance so that every consistent sequence of answers
+satisfies
+\[
+                   t_1+t_2\le t_0,
+\]
+where \(t_i\) counts the linear extensions consistent with the first
+\(i\) answers.
+\end{theorem}
+
+This is the width-three case of Peczarski's gold partition
+conjecture~\cite{Peczarski2006}. We allow a forced second answer,
+which leaves the count unchanged~\cite[pp.~106--107]{Peczarski2017}. In particular a comparison giving an
+exact half split suffices, even if it must be repeated.
+See also Gupta~\cite{Gupta2026} and the two-event formulation of
+Fathi~\cite[\S1, equation~(2) and Lemma~1.3]{Fathi2026}.
+
+\begin{corollary}\label{g:balance}
+Every finite nonchain of width at most three has a pair for which each
+relative order occurs in at least one third of its linear extensions.
+\end{corollary}
+\begin{proof}
+On the larger first branch, choose the more frequent second answer.
+Then \(t_2\ge t_1/2\), so \(3t_1/2\le t_0\).
+\end{proof}
+
+We prove Theorem~\ref{g:main} by contradiction. First, a correlation
+argument bounds the number of points that can precede a designated
+point in majority order. This leaves three possible beginnings. We
+extend them only when the information already exposed fails to yield
+a contradiction. The two finite tests used at the leaves are a count
+of possible insertion slots and a polynomial inequality in the
+probabilities of leaving a marked set. The proof uses its own
+certificates throughout.
+
+\subsection{The majority order under failure}\label{g:majority}
+
+Let \(e(Q)\) denote the number of linear extensions of the induced
+order on a set \(Q\), with \(e(\varnothing)=1\). Write \(s<t\) for
+a relation of the poset and \(s\bef t\) for precedence in a uniform
+random linear extension. Put \(D(t)=\{s:s<t\}\). An ideal contains
+the predecessors of each of its elements, and a filter is the dual
+notion.
+
+Suppose a counterexample exists. No pair ties. Orient each pair in
+its more likely direction and call the opposite event its minority
+event. For any two such events \(A,B\), including repetitions, we have
+\begin{equation}\label{g:failure}
+                  \PP(A)+\PP(A\cup B)<1 .
+\end{equation}
+Indeed, ask first the comparison with larger minority probability
+\(m\). Its smaller branch works with any second comparison since
+\(2m<1\). On its larger branch the outcome realizing the other
+minority has mass at most \(m\), measured in the original space.
+Failure therefore requires \(\PP(A^c\cap B^c)>m\), proving
+\eqref{g:failure} in either order.
+
+In a directed triangle every extension violates at least one edge.
+Take a largest minority event \(A\) of probability \(m\ge 1/3\)
+and denote the others by \(B,C\). The disjoint events
+\(A^c\cap B^c\) and \(A^c\cap C^c\) both have probability greater
+than \(m\), yet together have probability at most \(1-m\).
+This contradiction excludes directed triangles. The orientation
+is consequently transitive and defines a linear extension, the
+\emph{majority order}.
+
+For \(p=\PP(A)\), \(s=1-p\) and \(K=\max\{1/2,p/s\}\), we obtain
+\begin{equation}\label{g:conditional}
+                     \PP(B^c\mid A^c)>K .
+\end{equation}
+The common majority mass exceeds \(p\) and also exceeds \(\PP(B)\),
+hence exceeds \(\PP(B\setminus A)\). This proves both bounds, also
+when a comparison is forced.
+
+\subsection{Correlation and deletion}\label{g:correlation}
+
+The order polytope of \(Q\) consists of times in \([0,1]^Q\) increasing
+weakly along all relations. Its volume is
+\(V(Q)=e(Q)/|Q|!\) by partition into ordering simplices
+\cite[Corollary~4.2]{Stanley1986}. Under uniform measure the induced extension is
+uniform and independent of the sorted values.
+
+We use positive association on a bounded full-dimensional polytope
+closed under coordinatewise minimum and maximum. Uniform measure there
+satisfies \(\EE(fg)\ge\EE(f)\EE(g)\) for the bounded increasing
+functions used below. Indeed on a finite product grid the indicator
+of the region is log-supermodular by the two closure properties.
+Apply the finite FKG inequality~\cite{FKG1971} and take Riemann
+limits on successively finer grids. The boundaries and the
+discontinuities of our integrands have measure zero. Negating one
+function reverses the inequality for opposite monotonicities.
+
+\begin{lemma}[Common pivot]\label{g:common}
+For a point \(w\) and points \(u_i\ne w\),
+\[
+       \PP\Bigl(\bigcap_i\{w\bef u_i\}\Bigr)
+                       \ge \prod_i\PP(w\bef u_i).
+\]
+The same statement holds after imposing any consistent set of
+additional order relations.
+\end{lemma}
+\begin{proof}
+For this form of Shepp's XYZ inequality~\cite{Shepp1982}, set
+\(r=-t_w\) and \(v_i=t_i-t_w\) for \(i\ne w\), with \(v_w=0\).
+The transformed region has constraints
+\(-1\le r\le 0\), \(r\le v_i\le r+1\) and the order inequalities
+on the \(v_i\). These difference constraints are preserved by both
+coordinatewise operations. The absolute Jacobian is one. The
+events \(v_{u_i}>0\) are increasing, so repeated association proves
+the claim. Conditioning on new relations gives the uniform law of
+the enlarged order.
+\end{proof}
+
+\begin{lemma}[Filter inequality]\label{g:fish}
+For filters \(U,W\) of the same poset,
+\[
+        V(U\cup W)V(U\cap W)\ \ge\ V(U)V(W).
+\]
+The same inequality holds for ideals, and in either case it also
+holds with \(e\) in place of \(V\).
+\end{lemma}
+\begin{proof}
+Here is the volume argument for the Fishburn inequality
+\cite{Fishburn1984,Virtanen2026}. Given times on \(U\cap W\), there are no
+relations between the two differences. Their available volumes are
+increasing functions of the intersection times since all constraints
+from the intersection give upper bounds on times in the differences.
+Under uniform measure on the intersection polytope the expectations
+of these functions are \(V(U)/V(U\cap W)\) and \(V(W)/V(U\cap W)\).
+The expectation of their product is \(V(U\cup W)/V(U\cap W)\).
+Association proves the assertion, including the empty intersection
+by the convention \(V(\varnothing)=1\). Duality gives the ideal case.
+For counts use
+\(|U\cup W|!\,|U\cap W|!\ge |U|!\,|W|!\).
+\end{proof}
+
+For distinct minima \(u,v\) of an \(n\)-point order \(Q\), the filters
+\(Q-u,Q-v\) give
+\begin{equation}\label{g:delete}
+ e(Q)e(Q-\{u,v\})\ \ge\ \frac{n}{n-1}e(Q-u)e(Q-v).
+\end{equation}
+Thus deleting \(v\) multiplies the probability that \(u\) comes
+first by at least \(n/(n-1)\). The dual holds for maxima and last
+probabilities.
+
+\subsection{A bound on delay in the majority order}\label{g:delay}
+
+Fix a pivot \(w\). Let \(S\) comprise the points earlier in majority
+order and let \(T\) comprise the later points incomparable with \(w\).
+For \(g\in S\setminus D(w)\) put
+\[
+ \begin{aligned}
+ H&=\PP(w\text{ precedes all of }T),&
+ G_g&=\PP(g\bef w,\ w\text{ precedes all of }T),\\
+ p&=\PP(w\bef g),&s&=1-p.
+ \end{aligned}
+\]
+The \(m=|\min T|\) minima of \(T\) form an antichain with \(w\), so
+\(m\le2\). Conditional on \(g\bef w\), apply
+\eqref{g:conditional} to each of these minima and then
+Lemma~\ref{g:common}. If \(m>0\) this gives \(G_g>sK^m\).
+If \(m=0\) then \(G_g=s\) and \(K<1\). In all cases
+\begin{equation}\label{g:hitting}
+ G_g>sK^2,\qquad G_g>\max\{s/4,p/2,1/6\},\qquad G_g>H/3 .
+\end{equation}
+Indeed \(K^2\ge p/(2s)\), and either \(s\ge2/3\) or \(p\ge1/3\).
+For the last inequality use \(H-G_g\le p<2G_g\). If \(m\le1\)
+we also have \(G_g>\max\{s/2,p,1/3\}\).
+
+\begin{lemma}[Delay bound]\label{g:cutoff}
+Suppose \(S=B\mathbin{\dot\cup}J\mathbin{\dot\cup}R\), where \(B\)
+is an ideal, \(J\subseteq D(w)\) has size \(d\in\{0,1\}\), and
+\(R\ne\varnothing\) consists of points incomparable with \(w\) and
+above every point of \(B\). For \(x\) maximal in \(R\) write
+\(\beta=|R|\PP_R(x\text{ last})\). Then
+\begin{equation}\label{g:cutoffeq}
+ \frac{G_x}{H}\le\frac{d+1}{\beta+d+1},
+ \qquad \beta<2(d+1),\qquad |R|<4(d+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each ideal \(I\) of \(R\) containing \(x\), put \(j=|I|\).
+Under its uniform order-polytope law the time \(T_x\) satisfies
+\begin{equation}\label{g:moment}
+                 \EE_I T_x^k\ge\frac{\beta}{\beta+k}
+                 \qquad(k=1,2,\ldots).
+\end{equation}
+Delete maxima outside \(I\) successively. The dual of
+\eqref{g:delete} implies \(\PP_I(x\text{ last})\ge\beta/j\).
+The largest time has \(k\)-th moment \(j/(j+k)\). Given its label
+and value, the remaining times scaled by this value are uniform on
+the smaller polytope. If \(x\) is necessarily last, use \(j\ge\beta\).
+Otherwise induction on \(j\), separating the case where \(x\) is
+last, gives the lower bound
+\[
+ \frac{j}{j+k}\left[\frac{\beta}{j}
+     +\left(1-\frac{\beta}{j}\right)\frac{\beta}{\beta+k}\right]
+                       =\frac{\beta}{\beta+k}.
+\]
+
+Stop a random extension immediately before the first letter outside
+\(S\cup\{w\}\), or at the end. The prefix contains \(w\) precisely
+on the event counted by \(H\), since no successor can precede \(w\).
+Given its set, all legal prefix orders have the same continuations
+satisfying this stopping rule. Condition on such a set containing
+\(w\). If \(x\) is missing it contributes nothing to \(G_x\).
+Otherwise \(B\) and \(J\) are present. Condition further on the
+exact word through the last letter of \(B\), using the empty word
+when \(B=\varnothing\). No element of \(R\) has appeared. If \(w\)
+has already appeared then \(x\bef w\) fails. Otherwise the remaining
+prefix is uniform on an ideal \(I\) of \(R\) containing \(x\),
+together with \(w\) and \(d'\le d\) remaining members of \(J\).
+
+Write \(u\) for the time of \(w\) and \(t\) for the times on \(I\).
+No point of \(R\) can be below a predecessor of \(w\). Integrating
+out the remaining member of \(J\), if present, gives density
+proportional to \(u^{d'}f(u,t)\) relative to independent uniform \(u\)
+and uniform order-polytope times on \(I\). For \(d'=0\) we have
+\(f=1\). For \(d'=1\) substitute \(ur\) for the predecessor time.
+Then \(f\) is the length of the set of \(r\in[0,1]\) satisfying
+\(ur\le t_i\) for every successor \(i\) of that predecessor in \(I\).
+It decreases weakly in \(u\) and increases weakly in \(t\).
+
+For fixed \(t\), weighting the density proportional to \(u^{d'}\) by
+the decreasing function \(f\) makes the chance of \(u>t_x\) at most
+\(1-t_x^{d'+1}\). The marginal weight
+\(\int_0^1 u^{d'}f(u,t)\,du\) is increasing in \(t\). Association
+therefore bounds the weighted mean of this decreasing upper bound by
+its unweighted mean. By \eqref{g:moment} this is at most
+\((d'+1)/(\beta+d'+1)\), which increases with \(d'\).
+Averaging proves the weak inequality in \eqref{g:cutoffeq}.
+Now \(G_x/H>1/3\) by \eqref{g:hitting}, giving the strict bound
+on \(\beta\). There are at most two maxima of \(R\) since all are
+incomparable with \(w\). Their \(\beta\)'s sum to \(|R|\).
+\end{proof}
+
+\subsection{Three beginnings and their continuations}\label{g:beginnings}
+
+Remove successive unique minima. They form a forced prefix, so the
+remaining order is still a nonchain and any gold comparison scheme
+there would work in the original order. Take the last minimum \(a\)
+in majority order as pivot. In Lemma~\ref{g:cutoff} we can use
+\(B=J=\varnothing\) and \(R=S\). Thus \(1\le |S|\le3\), and each
+maximal rate \(\beta\) is less than two. A greatest element is
+impossible for \(|S|\ge2\). For \(|S|=3\) there are at most two
+maxima, and a chain of two together with an isolated point has
+rate two at the chain top. Only one bottom below two maxima remains.
+Hence the two longer possible initial segments are
+\begin{enumerate}
+ \item \(b,x,a\), with three minima,
+ \item \(b,x,y,a\), with minima \(b,a\) and \(D(x)=D(y)=\{b\}\).
+\end{enumerate}
+
+If \(|S|=1\), the order starts \(b,a\), with just these minima.
+The available letters after \(b\) are \(a\) and at most two points
+having \(b\) as sole predecessor. For an initial word \(v\) write
+\([v]\) for its probability. Swapping the two minima gives
+\([ba]=[ab]\le[a]\), and \([a]=\PP(a\bef b)<1/2\).
+If there were no other choice then \([b]=[ba]\le[a]\).
+With just one other choice \(x\), we would have
+\(1=[a]+[ba]+[bx]\le 2[a]+\PP(x\bef a)\).
+But \(a\bef b\) and \(x\bef a\) are disjoint minority events, in
+contradiction to \eqref{g:failure}. Thus the third beginning is
+\begin{enumerate}
+ \setcounter{enumi}{2}
+ \item \(b,a\), with \(D(x)=D(y)=\{b\}\) and \(x\) earlier than
+ \(y\) in majority order. Other letters may intervene before \(x\)
+ or between \(x\) and \(y\).
+\end{enumerate}
+
+A state records an exact initial segment \(L\) of the majority
+order and the \emph{frontier} \(C=\min(P\setminus L)\) listed in
+relative majority order. We identify a word with its underlying set
+when taking set operations. The \emph{marked ideal} \(M=L\cup C\)
+records the full predecessor set of each of its letters. Every
+exterior point lies above a letter of \(C\). Only the first letter
+of \(C\) is guaranteed to come next.
+
+An advance transfers the first letter \(g\) of \(C\) to \(L\).
+Retain the other frontier letters and add as many new minima as
+permitted, including the possibility of none, up to frontier size
+three. Each new letter has as predecessors an ideal of the enlarged
+\(L\) containing \(g\), since it has just become minimal. Take all
+such choices independently, label new letters in relative majority
+order and interleave the two lists in all order-preserving ways.
+This includes every actual continuation. Extra states cannot
+invalidate an exclusion.
+
+For the two longer beginnings start with
+\((L,C)=(\varnothing,bxa)\) and \((b,xya)\), respectively.
+Advance twice, keeping only states whose concatenation \(LC\)
+starts with the specified beginning at each step. This gives
+twelve states each. In the third case start with \((b,axy)\).
+A finite tree specifies which states to advance. Both verifiers
+require every child at each advance. Only the exposed majority
+segment has bounded length, and no bound on \(|P|\) is assumed.
+
+\Needspace{16\baselineskip}
+\subsection{Excluding delayed pivots by counting slots}\label{g:census}
+
+Some states in the third tree can be excluded by enumerating the
+entire earlier set \(S\) of a delayed pivot. Encode \(S\) in majority
+order by a word of predecessor masks. The first position has bit index
+zero. In the following table, a string in a set column denotes the
+set of its letters. In all rows \(D(x)=D(y)=\{b\}\).
+\begin{center}
+\small
+\begin{tabular}{@{}clcccrr@{}}
+\toprule
+Test & Start of \(S\) & Pivot and predecessors & \(B\) & \(J\)
+ & \(\max |S|\) & Survivors\\
+\midrule
+Y & \(bax\)   & \(D(y)=b\)   & \(\varnothing\) & \(b\) & 8 & 4\\
+W & \(baxyt\) & \(D(w)=a\)   & \(\varnothing\) & \(a\) & 8 & 4\\
+W & \(baxyt\) & \(D(w)=ba\)  & \(b\)           & \(a\) & 9 & 5\\
+Z & \(baxyw\) & \(D(z)=by\)  & \(bax\)         & \(y\) & 11 & 51\\
+Z & \(baxyw\) & \(D(z)=bay\) & \(bax\)         & \(y\) & 11 & 95\\
+\bottomrule
+\end{tabular}
+\end{center}
+In W, \(D(t)=bax\). In Z, \(D(w)=D(t)=bax\) and \(w\) comes
+before \(t\) in majority order. For W with \(D(w)=ba\), the
+three minima \(x,y,w\) after \(ba\) exhaust all choices, so every
+remaining point lies above \(b\). For Z the three minima after
+\(baxy\) are \(w,t,z\). Every subsequent point earlier than \(z\)
+is \(w\) or \(t\) or above one of them, hence above \(bax\).
+Consequently \(R=S\setminus(B\cup J)\) in every row satisfies
+Lemma~\ref{g:cutoff}, giving \(|R|\le7\). In Z, \(B\) may include
+points incomparable with \(z\). The lemma conditions on consuming
+\(B\) and does not require \(B\subseteq D(z)\).
+
+Start with masks \((0,0,1)\) for Y and \((0,0,1,1,7)\) otherwise.
+Append each nonempty ideal of the preceding word containing \(B\)
+as the next mask. It must be nonempty since only \(a,b\) are minimal.
+Among earlier points incomparable with the pivot and outside this
+mask, every two must be comparable. Otherwise they form a
+four-element antichain with the new letter and the pivot. Impose
+this necessary test, allowing extra words, in particular by omitting
+further position restrictions on \(t\) in Z.
+
+\paragraph{A common distribution of slots.}
+Write \(v\) for the pivot and \(D=D(v)\).
+For each ideal \(I\) of \(S\) containing \(D\), consider the stopped
+set \(I\cup\{v\}\) of Lemma~\ref{g:cutoff}. For every maximal
+\(g\) of \(S\) outside \(D\) define
+\[
+ N_I=\sum_{D\subseteq J'\subseteq I} e(J')e(I\setminus J'),
+ \qquad
+ N_{Ig}=\sum_{\substack{D\subseteq J'\subseteq I\\g\in J'}}
+                     e(J')e(I\setminus J'),
+\]
+summing over ideals \(J'\) of \(S\). These count orders by the
+letters preceding \(v\). Given a stopped set of positive probability
+the chance of \(g\bef v\) is \(N_{Ig}/N_I\).
+By \eqref{g:hitting} a single distribution of stopped sets given
+the event of mass \(H\) must give every coordinate mean greater
+than \(1/3\). Equivalently, a necessary test is that the convex
+hull of
+\[
+                     (3N_{Ig}-N_I)_g
+\]
+meet the strictly positive orthant. Indeed positive rescaling of
+individual vectors preserves this test by reweighting and normalizing.
+Including stopped sets that never occur only relaxes the test.
+A vector missing every qualifying maximum is strictly negative in
+each coordinate and can be discarded.
+
+There are one or two coordinates. In dimension one a positive
+entry suffices. In dimension two a single vector may work.
+Otherwise a segment between \((x,y)\) and \((z,t)\), with
+\(x,t>0\) and \(y,z\le0\), meets the open positive quadrant
+exactly when \(xt>yz\), by solving the two linear inequalities
+in the mixing weight. A segment suffices since a ray from zero
+through a feasible point reaches a vertex or an edge on the outer
+boundary of the convex hull. For a lower-dimensional hull use the
+segment or singleton itself.
+
+Apply this test at every size through the bound, extending words
+even after they fail. The Y tails after the starting word are
+empty, \((2)\), \((2,10)\) or \((3)\). The W tails are empty,
+\((9)\), \((11)\) or \((13)\), with \((9,41)\) also possible
+when \(D(w)=ba\). The two Z lists are generated at verification
+time. The independent replay counts orders by deleting the last
+letter, with and without the added relation \(g<v\). It tests
+infeasibility by a separating normal
+\((\lambda,1-\lambda)\), \(0\le\lambda\le1\), taking the
+intersection of the closed intervals where each scalar product
+is nonpositive. This is equivalent by separation of the compact
+convex hull from the open positive quadrant. Both computations
+give the same five survivor sets.
+
+\paragraph{Matching a state.}
+An exclusion is valid only if no surviving word can represent the
+earlier points. Keep the known initial segment before the pivot
+fixed and try all increasing placements of earlier frontier
+letters, requiring their exact recorded predecessor sets.
+Each unmarked position must be above a placed frontier letter.
+If the pivot is in \(L\) or first in \(C\), the earlier set is
+exact. These are necessary conditions on every actual occurrence.
+The replay uses these placements for all rows. The first verifier
+uses the short lists for Y and W directly and tries all placements
+for Z. For example the second letter of the two-letter W tail
+requires the first as a predecessor, so it cannot be marked
+without the first.
+
+\subsection{Polynomial inequalities for the remaining leaves}\label{g:poly}
+
+\paragraph{Exit probabilities.}
+We use the common suffix probabilities of
+Fathi~\cite[Lemma~30.1]{Fathi2026}, writing each exit mass per
+ordering of the prefix.
+For each ideal \(I\) of \(M\), let \(F_I=e(P\setminus I)/e(P)\)
+be the probability of one specified legal order of \(I\) as the
+initial word. Write \(I+j=I\cup\{j\}\), \(A_I=\min(M\setminus I)\)
+and put
+\[
+                   E_I=F_I-\sum_{j\in A_I}F_{I+j}.
+\]
+Thus \(E_I\ge0\) is the probability per fixed word of leaving \(M\)
+immediately after it, counting termination as an exit.
+In particular \(E_M=F_M>0\). If \(I\cap C=\varnothing\), no
+exterior letter is available. Also if some ideal \(J\supseteq I\)
+of \(M\) has three available marked choices, any exterior letter
+available after \(I\) would remain available after \(J\), violating
+width. Set \(E_I=0\) in these two cases. Call all other ideals
+active. The recursion expresses each \(F_I\) as an integer linear
+form in active \(E\)'s, with
+\(F_\varnothing=\sum_I e(I)E_I=1\).
+
+Lemma~\ref{g:fish} on complementary filters gives
+\begin{equation}\label{g:quadratic}
+           F_{I\cap J}F_{I\cup J}-F_IF_J\ge0 .
+\end{equation}
+For \(j\in A_I\) we also have
+\begin{equation}\label{g:aggregate}
+                 F_IE_{I+j}-F_{I+j}E_I\ge0 .
+\end{equation}
+Indeed the probability of each currently available exterior point
+coming first cannot decrease upon deleting \(j\), by
+\eqref{g:delete}. Sum over these points and allow for new exterior
+choices or termination.
+
+\paragraph{Witnesses and waiting.}
+For incomparable marked letters \(s,t\), with \(s\) earlier in
+majority order, the edge \((s,t)\) denotes the minority event
+\(t\bef s\). A word witnesses it when \(t\) occurs before \(s\),
+including the case that \(t\) is present and \(s\) absent.
+For a list \(\mathcal K\) of events, let \(v_I(\mathcal K)\) count
+the orders of \(I\) witnessing none. Compute this count recursively
+by removing a maximal last letter, disallowing removal of \(t\)
+when a corresponding \(s\) is absent. The empty word has count one.
+The probability already witnessing at least one listed event at
+exit is
+\[
+         Q(\mathcal K)=\sum_I\bigl(e(I)-v_I(\mathcal K)\bigr)E_I.
+\]
+For each ordered pair \(A,B\) of minority events including repetitions,
+\eqref{g:failure} gives a strict linear inequality
+\begin{equation}\label{g:row}
+              R_{AB}=F_\varnothing-Q(A)-Q(A,B)>0 .
+\end{equation}
+
+Select one event \(Z=(t\bef s)\) and let \(Z'\) denote the other.
+Retain active \(I\) with both letters absent and
+\(D(t)\subseteq I\cup D(s)\). On these sets put
+\[
+         m_I=\mathbf{1}_{\{Z=A\}}e(I)+v_I(Z')
+\]
+and set \(m_I=0\) elsewhere. If any weight is positive put
+\(J_0=D(s)\cup\bigcap_{m_I>0}I\). This ideal omits \(s,t\) and
+contains \(D(t)\). We claim
+\begin{equation}\label{g:waiting}
+           R_{AB}F_{J_0}-F_{J_0+t}\sum_I m_IE_I\ge0 .
+\end{equation}
+
+To see this, reveal the first exterior letter following a retained
+exit word and then wait until all predecessors of \(s\) have
+appeared. The exterior letter exists since \(s,t\) are missing.
+Stop immediately after that letter if the predecessors were already
+present. At this stopping time \(s\) has not appeared. If \(t\)
+has appeared then \(t\bef s\) holds. Otherwise the consumed set
+contains \(J_0\) and omits both \(s,t\). Conditional on this history
+the suffix is uniform since stopping is determined by the prefix.
+The point \(t\) was available after \(J_0\). Deleting the additional
+consumed letters in a legal order can only increase its first
+probability by \eqref{g:delete}. Thus \(F_{J_0+t}/F_{J_0}\) bounds
+the probability of success from below for every retained word.
+
+When \(Z=A\), success supplies one missing count for \(A\).
+If \(Z'\) was unwitnessed it also supplies a missing count for
+the union. When \(A=B\) both counts are needed. Summing the
+missing contributions gives \eqref{g:waiting} by
+\eqref{g:failure}. Each choice of \(Z\) yields a separate
+inequality. Adding two estimates for the same missing union mass
+would be unjustified.
+
+\paragraph{Additional strict inequalities for the third beginning.}
+For a pivot \(w\) in \(L\) or first in \(C\), the earlier set \(S\)
+is completely known. For \(g\in S\setminus D(w)\) we have
+\[
+            G_g=\sum_{\substack{I\subseteq S,\ g\in I\\
+                               D(w)\subseteq I}}e(I)F_{I+w}
+\]
+over ideals \(I\), by specifying precisely the set before \(w\).
+On this event no exterior letter can precede \(w\). Every minimum
+of \(P\setminus S\) is marked since each exterior letter lies above
+a member of \(C\) outside \(S\). Hence \(m=|A_S|-1\).
+
+Use \(6G_g>1\), \(4G_g>s\), \(2G_g>p\) from \eqref{g:hitting}.
+For \(v=1/2,2/3,3/4,1\) use also
+\[
+          G_g>\frac{p^2}{1-p}\ge(2v+v^2)p-v^2 ,
+\]
+by expanding \((p-v(1-p))^2\). When \(m\le1\) add
+\(3G_g>1\), \(2G_g>s\), \(G_g>p\). In these linear rows replace
+\(p,s\) on the right by their respective witnessed lower bounds
+for \(w\bef g\) and \(g\bef w\), and replace one by \(F_\varnothing\).
+Clear each tangent denominator by the square of the reduced
+denominator of \(v\). The resulting differences are strictly positive.
+
+\subsection{Reading and checking the gold certificates}\label{g:verify}
+
+At each polynomial leaf, a certificate lists pairs of a zero-based
+row index and a nonnegative integer multiplier. The rows consist of
+the quadratic inequalities above, followed by the products of each
+strict linear row with each active \(E_I\). Collect like monomials
+in the weighted sum. The verifier requires all coefficients to be
+nonpositive and at least one of the following conditions to hold.
+\begin{enumerate}
+ \item The coefficient of \(E_M^2\) is negative.
+ \item A product of a strict linear row with \(E_M\) receives a
+ positive multiplier.
+\end{enumerate}
+Since \(E_M>0\), the first condition makes the sum negative despite
+its nonnegative summands. The second makes it positive despite
+its nonpositive coefficients. Either condition excludes the state.
+
+\paragraph{Index conventions.}
+The following details allow the row numbers to be reconstructed.
+In the first longer beginning the initial insertion order of the
+labels is \(b,x,a\), and in the other two it is \(b,a,x,y\).
+Append new letters in order from the unused part of
+\(w,t,z,j,k,l,m,n,p,q,r,s\).
+At an advance try increasing numbers of new letters. For their
+predecessor ideals enumerate binary membership strings on the old
+\(L\) lexicographically, append \(g\), and discard nonideals.
+Take ordered tuples of these choices lexicographically, then all
+merges, preferring a retained letter to a new letter at each step.
+
+\begin{enumerate}
+ \item List ideals at first visit in a depth-first traversal from
+ the empty set adding available letters in label insertion order.
+ Restrict this list to the active ideals for the variable order.
+ List incomparable pairs by increasing position pairs in \(LC\)
+ in lexicographic order.
+ \item Traverse ordered pairs of these edges in list order, outer
+ index first. Append \eqref{g:row} to the linear list. Append
+ \eqref{g:waiting}, when defined, to the quadratic list for
+ \(Z=A\) and then \(Z=B\), omitting the repetition if \(A=B\).
+ In the third beginning append the additional linear rows in the
+ displayed order for successive pivots, and within each pivot
+ for \(g\) in alphabetical order.
+ \item Append \eqref{g:quadratic} for each unordered inclusion-incomparable
+ pair of ideals in lexicographic index order. Then for each \(I\)
+ append the same inequality for \(I+j,I+k\) for all unordered
+ pairs of available letters in insertion order, even if redundant.
+ When \(I\) is active append \eqref{g:aggregate} for each available
+ \(j\). Finally append the products in linear-row order with active
+ ideal as the inner index.
+\end{enumerate}
+
+\paragraph{A one-row example.}
+The first longer-start certificate has \(L=bx\), \(C=a\) and
+\(M=\{b,x,a\}\) an antichain. The active sets are \(M,ba,xa,a\).
+For \(A=\{x\bef b\}\) and \(B=\{a\bef x\}\), counting words
+gives \(R_{AB}=-2E_M-2E_{xa}\), contradicting
+\eqref{g:row}. In the file there are 22 quadratic rows before
+the products. The linear row has index 2 and \(E_M\) index 0,
+so the single entry \((30,1000)\) certifies the contradiction
+by multiplying this row by \(1000E_M\).
+
+\paragraph{Finite computation and conclusion.}
+The files in \texttt{related/gold/} contain
+\texttt{gold\_weights.json} for the longer beginnings and
+\texttt{fork\_weights.json} for the third. The latter is a
+one-root tree. An \texttt{advance} entry lists all children in
+the prescribed order, a letter Y, W or Z denotes a census exclusion,
+and a list of index--multiplier pairs denotes a polynomial leaf.
+The two implementations \texttt{check.py} (with \texttt{census.py})
+and \texttt{replay.py} use the same certificates. The former uses
+recurrences on ideals and collected coefficients, the latter explicit
+marked words and an ordered coefficient matrix, combining symmetric
+entries at the final test. All verification arithmetic is integral
+and needs no numerical optimizer.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Beginning & Advances in tree & Polynomial leaves & Y & W & Z\\
+\midrule
+Two longer starts & \multicolumn{1}{c}{---} & 24 & 0 & 0 & 0\\
+Two-minimum fork & 66 & 417 & 34 & 68 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both implementations pass all cases. Of the 441 polynomial leaves,
+267 use the strict product alone and 174 also have a negative
+\(E_M^2\) coefficient. The 183 census exclusions exhaust the other
+leaves. Every counterexample must enter one of the three beginnings
+and follow some child at each advance. Since the finite trees
+exclude every leaf, this proves Theorem~\ref{g:main}.
+\hfill\(\square\)
+
+\section{A direct argument for balance}\label{d:direct}
+
+\begin{theorem}\label{d:main}
+Every finite nonchain of width at most three has a pair whose two orders
+each occur in at least one third of its linear extensions.
+\end{theorem}
+
+We give a second proof of Corollary~\ref{g:balance}, using different
+certificates from the gold argument.
+It also identifies the cases in which one third is sharp.
+Throughout this section, suppose that \(P\) has width at most three and
+\(\delta(P)\le 1/3\). We work with this weak inequality throughout the
+reductions, reserving a strict inequality for the last step.
+
+There are close antecedents in Fathi's work. When no pair is balanced,
+his results~\cite[Theorems~29.4 and~30.2, \S31.4]{Fathi2026} already
+force the reduced poset to have two minima. They come first in
+majority order, with two additional choices after the earlier one. He
+also obtains strict balance in width three with three minima or three
+maxima~\cite[Corollary~30.5]{Fathi2026}. We treat the first pivot
+uniformly at the weak threshold and then exclude the two additional
+choices by a search that advances one majority point at a time.
+
+\subsection{The majority order and a pivot}\label{d:pivot}
+
+Say that \(s\) \emph{beats} \(t\) if \(\PP(s\bef t)\ge 2/3\).
+Exactly one orientation of each pair wins. In a directed triangle,
+the expected number of winning orientations respected by a random
+extension would be at least two. Each extension respects at most two,
+so each edge probability would equal \(2/3\) and the vertices would form
+an antichain. Every ordering of an antichain occurs in some linear
+extension (impose the ordering, which creates no cycle). There is thus
+positive probability of respecting just one edge, a contradiction.
+The winners give a total order extending \(P\), the \emph{majority order}.
+
+A unique minimum lies below every other point. Deleting it preserves all
+remaining comparison probabilities. For a nonchain we can therefore
+reduce to at least two minima. We will show that the last minimum in
+majority order has just one point before it. A second argument will
+restrict the choices after that point.
+
+For a pivot \(w\), write \(S\) for the set beating \(w\), \(h=|S|\),
+and \(T\) for the points incomparable with \(w\) that it beats.
+Thus \(S\) is an ideal containing the strict predecessor set \(D(w)\).
+We use pivots with \(h>0\) for which every maximal point of \(S\) is
+incomparable with \(w\). In particular \(S\) has at most two maximal
+points. The minimal points of \(P-S\) are \(w\) and the minimal points
+of \(T\), of which there are at most two.
+
+The only correlation bound needed here is the deletion consequence
+\eqref{g:delete} of Fishburn's inequality~\cite{Fishburn1984}.
+Deleting another minimum cannot lower the first probability of a
+given minimum. We use the dual statement for last probabilities.
+After a legal prefix the suffix is uniform. Given the
+prefix set, its internal order is uniform and independent of the suffix,
+by concatenation.
+
+Let \(r>0\) be the probability that \(S\) is the initial set, and \(z\)
+the probability of this event followed immediately by \(w\). Call the
+minimal points of \(T\) \(u,v\), with first probabilities \(d,e\) in
+\(P-S\). A missing label has probability zero and all events requiring
+it are empty. Then
+\begin{equation}\label{d:prefix}
+ z=r(1-d-e),\qquad
+ \PP(u\bef w)\ge rd(1+e),\qquad
+ \PP(v\bef w)\ge re(1+d).
+\end{equation}
+Indeed after \(S\), count a first \(u\) or the first two letters \(v,u\),
+using deletion for the latter. Interchange the labels for the other bound.
+
+In a uniform extension of \(S\), let \(R_D\) be the rank of the last
+member of \(D(w)\), or zero when \(D(w)\) is empty. Put \(H=h-\EE R_D\).
+In extensions starting with \(S,w\), move \(w\) into any earlier slot
+after \(D(w)\). These moves are legal since \(S\) contains no successor
+of \(w\). The images have total probability \(Hz\), since moving \(w\)
+back recovers the original extension and its former insertion slot
+is visible in the image.
+
+\begin{lemma}\label{d:greatest}
+If \(S\) has a greatest element, then \(H<2\).
+\end{lemma}
+\begin{proof}
+Suppose \(g=\max S\) and \(H\ge2\). The insertion count gives
+\(2z\le Hz\le\PP(w\bef g)\le1/3\). Put \(s=\PP(g\bef w)\ge2/3\).
+On \(g\bef w\), either \(S,w\) starts the extension or a minimal
+point of \(T\) precedes \(w\). With at most one such point this gives
+\(s\le z+1/3\le1/2\). Otherwise, by width applied to \(g,u,v,w\),
+we may name the points so that \(g<u\).
+
+Put \(t=re>0\). When \(g\) appears before \(w\), all of \(S\) has
+appeared and \(u\) has just become available. Its next probability
+is at least \(d\) by deletion from \(P-S\). This counts histories
+disjoint from the prefix \(S,v,u\), of mass at least \(td\).
+If \(g\bef w\) and \(S\) is not the initial set, only \(v\) can
+have been the first outsider before \(g\). These histories have mass
+\(s-r\) and are disjoint from the histories counted for \(v\) in
+\eqref{d:prefix}. Hence
+\[
+ d(s+t)\le1/3,\qquad s-r+t(1+d)\le1/3.
+\]
+We obtain \(d(2+3t)\le1\) and \(r\ge1/3+t(1+d)\).
+Multiplying the latter by \(1-d\) and using
+\(r(1-d)=t+z\le t+1/6\) gives \((1-2d)/6\le td^2\).
+But \(0<d<1/2\) and \((1-2d)/6\ge td/2>td^2\).
+\end{proof}
+
+\subsection{Two maximal points and the first exit}\label{d:two}
+
+Take \(w\) to be the last minimum in majority order. Thus \(h\ge1\),
+every point of \(S\) is incomparable with \(w\), and \(H=h\).
+Suppose \(h\ge2\). By Lemma~\ref{d:greatest}, \(S\) has two maximal
+points \(X,Y\), named so that \(\PP(X\bef Y)\le1/3\).
+Let \(\alpha=\PP_S(X\bef Y)\), where the subscript denotes the
+uniform law on \(S\) alone. This equals the probability that \(Y\)
+is last there.
+
+Fathi's proof of Theorem~29.1~\cite{Fathi2026} also uses the matching
+below, insertion slots in a stopped prefix and a final interval for
+the rank of a maximal point.
+Each minimum of \(T\) is above at least one of \(X,Y\), since otherwise
+these three points and \(w\) form an antichain. If both \(u,v\)
+exist, each of \(X,Y\) lies below at least one of them by the same
+argument. These conditions give a matching on the two sides. Choose
+the labels so that \(X<u\) and \(Y<v\) whenever the corresponding
+label exists. With a single point, put its label on either eligible side.
+
+If the first point outside \(S\) appears before \(S\) is complete, it
+is \(w,u\), or \(v\). Write \(B,U,V\) for these events and also for
+their probabilities. Thus \(r+B+U+V=1\). On \(U\), \(X\) has appeared
+and \(Y\) has not, since the two together complete \(S\).
+The roles reverse on \(V\). Set
+\[
+ \begin{array}{ll}
+ C=\PP(B,\ X\bef w), & G=\PP(B,\ Y\bef w),\\
+ L=\PP(U,\ w\bef Y), & M=\PP(V,\ w\bef X).
+ \end{array}
+\]
+With \(f=1/3\), we have \(U\ge L,\ V\ge M\) and
+\begin{equation}\label{d:minor}
+ B-C+M=\PP(w\bef X)\le f,\qquad B-G+L=\PP(w\bef Y)\le f.
+\end{equation}
+On the part of \(V\) outside \(M\), the arrival of \(X\) finishes
+\(S\) before \(w\). Then \(u\), if present, has just become available
+with next probability at least \(d\). These histories, those from
+\(U\), and those counted in \eqref{d:prefix} are disjoint. Counting on
+both sides gives
+\begin{equation}\label{d:exit}
+ U+rd(1+e)+d(V-M)\le f,\qquad
+ V+re(1+d)+e(U-L)\le f.
+\end{equation}
+
+\paragraph{Trailing points.}
+Write \(k=|\ds X|\), \(j=|\ds Y|\) for the sizes of the two principal
+ideals, and \(n=h-k,\ n'=h-j\), so \(n+n'\le h\).
+In a uniform extension of \(S\), the probability that at least \(i\)
+points follow \(X\) is at most \(\alpha^i\). Indeed, delete final
+points successively. While \(X\) remains, its last probability is
+at least \(1-\alpha\) by dual deletion. Thus, writing \(R_X\) for
+the mean rank of \(X\) in \(S\), we have
+\begin{equation}\label{d:tail}
+ h-R_X\le \min\{n/2,\alpha/(1-\alpha)\}.
+\end{equation}
+The geometric bound follows by summing tail probabilities. For the
+other bound, given the order of the other points the possible ranks
+of \(X\) form a final interval starting at rank at least \(k\).
+
+\paragraph{Early exits.}
+Let \(p_i\) be the mass of prefixes of length \(h-i\) drawn from \(S\)
+and containing \(X\), so \(p_0=r\). For \(1\le i\le n\), let
+\(a_i,u_i\) be the masses of such prefixes followed immediately by
+\(w,u\), respectively. Since \(Y\) is absent, \(v\) is unavailable.
+The only other possibility is a point in \(S\). Conditional on a
+larger prefix set counted by \(p_{i-1}\), the last point of that prefix
+must differ from \(X\) for this transition to occur. By dual deletion
+from \(S\), this has probability at most \(\alpha\). Also, deleting
+the remaining points of \(S\) can only raise the first probability of
+\(u\) if it is available. Therefore
+\[
+ p_i\le a_i+u_i+\alpha p_{i-1},\quad
+ u_i\le d p_i,\quad \sum_{i=1}^n a_i=C,\quad \sum_{i=1}^n u_i=U.
+\]
+Summing and, separately, iterating \((1-d)p_i\le a_i+\alpha p_{i-1}\)
+give
+\begin{equation}\label{d:geom}
+ (1-\alpha)U\le d(U+C+\alpha r),\qquad
+ U\le\frac{d(\alpha r+C)}{1-d}
+       \sum_{\ell=0}^{n-1}\left(\frac{\alpha}{1-d}\right)^\ell .
+\end{equation}
+In the iteration each \(a_i\) uses at most \(n\) terms of the sum.
+Here \(d<1\) since \(w\) has positive first probability in \(P-S\).
+All corresponding bounds for the other side use
+\((G,V,e,1-\alpha,n')\) in place of \((C,U,d,\alpha,n)\).
+
+\paragraph{Insertion of the minimal pivot.}
+Stop just before the first point outside \(S\cup\{w\}\), or at
+termination. If \(w\) occurs in this prefix, write \(I\) for the
+other points of the prefix. Given \(I\) and the suffix, all orders
+of \(I\) with any of the \(|I|+1\) insertion slots for \(w\) are
+equally likely. The suffix, if nonempty, starts outside \(S\cup\{w\}\).
+Its legality is independent of the order and slot.
+
+The part \(I=S\) has mass \((1+h)z\), of which \(hz\) lies in \(B\).
+Its contribution to \(C\) is \((h-R_X)z\), counting slots after \(X\)
+but before the end. Proper sets \(I\) have total mass \(B-hz\) and
+contain at most one of \(X,Y\). Write \(P_X,P_Y\) for their respective
+masses containing these points. Then
+\begin{equation}\label{d:insert}
+ P_X+P_Y\le B-hz,\qquad \alpha(r+hz)+U+P_X\le f .
+\end{equation}
+Indeed \(X\bef Y\) holds on disjoint events of masses \(\alpha r\)
+(the prefix set is \(S\) with \(Y\) last), \(\alpha hz\) (the
+earlier insertions into such orders), \(U\), and \(P_X\).
+
+For a proper \(I\) containing \(X\), put \(m=|I|\). The same final
+interval argument gives mean rank at least \((m+k)/2\) in \(I\).
+The fraction of slots placing \(X\) before \(w\), averaged over orders,
+is at most
+\[
+ \frac{m+2-k}{2(m+1)}\le\frac{n+1}{2h}=:c_n ,
+\]
+since the fraction increases weakly up to \(m=h-1\). Hence
+\begin{equation}\label{d:proper}
+ C\le c_n P_X+\min\{n/2,\alpha/(1-\alpha)\}z .
+\end{equation}
+Use the analogous bound for \(G\). Since \(c_n,c_{n'}\le1/2\)
+and \(n+n'\le h\), summing gives \(2(C+G)\le B\). Adding
+\eqref{d:minor} now gives \(B\le4/9\).
+
+\subsection{Linear certificates for the first pivot}\label{d:linear}
+
+To exclude \(h\ge2\), use the nine nonnegative variables
+\(r,B,z,U,V,L,M,C,G\) in this order. Homogenize using
+\(1=r+B+U+V\), including in \(f=1/3\). For fixed \(d,e,\alpha\)
+the following constraints are linear.
+
+\paragraph{Common constraints.}
+For \(h\ge11\), put \(h_*=11\), and otherwise put \(h_*=h\).
+Use \(B\ge h_*z,\ U\ge L,\ V\ge M\), the identity for \(z\) in
+\eqref{d:prefix}, both inequalities in \eqref{d:exit} and
+\eqref{d:minor}, \(2(C+G)\le B\), the first bound of \eqref{d:geom}
+on both sides, and \(\alpha(r+h_*z)+U\le f\) from
+\eqref{d:insert}. These alone suffice for all \(h\ge11\), regardless
+of \(k,j\).
+
+\paragraph{Sizes five through ten.}
+For \(1\le k<h\) use \(h-k\) as a lower bound for \(j\).
+Add \eqref{d:proper} with \(P_X\le B-hz\) and the finite sum
+in \eqref{d:geom}, on both sides. Increasing \(n'\) to \(k\)
+weakens the bounds. Since either maximal point can be inserted
+last and has at most \(h\) slots, \(1/h\le\alpha\le1-1/h\).
+
+\paragraph{Sizes two through four.}
+Use the same constraints with actual \(1\le k,j<h,\ k+j\ge h\).
+In addition impose \eqref{d:insert}, substituting the respective lower
+bounds \((C-nz/2)/c_n,\ (G-n'z/2)/c_{n'}\) for \(P_X,P_Y\).
+When \(k+j=h\), the two principal ideals are disjoint with no cross
+relations, so uniform shuffling gives \(\alpha=j/h\).
+When \((h,k,j)=(3,2,2)\), symmetry gives \(\alpha=1/2\).
+
+For \((3,2,1)\), \(S\) is a two-point chain ending at \(X\) together
+with an isolated \(Y\). The three orders give \(h-R_X=1/3\) and
+\(h-R_Y=1\). Thus \(G\ge z\), \(C\ge z/3\), and
+\(3C\le B-2z\) by \(c_n=1/3\). Also \(M\ge zV\). Indeed, moving
+\(w\) to the front in the prefix \(S,w\) shows that its original
+first probability is at least \(z\). After an early \(v\), \(w\)
+remains available and has next probability at least \(z\) by deletion.
+Divide \(32z\) into the closed intervals \([i,i+1]\),
+\(0\le i\le4\), adding both endpoint bounds and \(32M\ge iV\).
+They cover the required range since \(32z\le32B/3\le128/27<5\).
+
+\paragraph{From intervals to rows.}
+Start \(d,e,\alpha\) in \([0,1]\), with the indicated restrictions
+on \(\alpha\) for \(h\le10\). At an internal node bisect a longest
+interval, resolving ties in the order \(d,e,\alpha\), and check both
+closed halves. For a box
+\([d_0,D_0]\times[e_0,E_0]\times[t,T]\), use endpoints that relax
+each bound. For example, the identity in \eqref{d:prefix} and the
+first inequalities of \eqref{d:exit} and \eqref{d:geom} give
+\begin{align*}
+ (1-D_0-E_0)r&\le z\le(1-d_0-e_0)r,\\
+ U+d_0(1+e_0)r+d_0(V-M)&\le f,\\
+ (1-T)U&\le D_0(U+C+Tr).
+\end{align*}
+Here \(V-M\ge0\) is essential. In \eqref{d:insert} take the lower
+endpoint \(t\). For the terms depending on \(\alpha\) in
+\eqref{d:proper} and the finite sum, take \(T\) and replace \(d\)
+by \(D_0\). The resulting polynomial bounds are
+\begin{align*}
+ (1-T)\bigl(C-c_n(B-hz)\bigr)&\le Tz,\\
+ (1-D_0)^n U&\le D_0(Tr+C)
+ \sum_{\ell=0}^{n-1}T^\ell(1-D_0)^{n-1-\ell}.
+\end{align*}
+They remain valid at an upper endpoint of one by direct substitution.
+For the opposite side use \([1-T,1-t]\) for \(1-\alpha\) and the
+interval for \(e\).
+
+\paragraph{Certificate order.}
+In \texttt{verify/weights.json} the large-size root comes first,
+then sizes five through ten, then sizes two through four. Within each
+group vary \(h,k,j,i\) in increasing lexicographic order, using only
+the applicable indices. A binary list represents the lower and upper
+halves in that order. At other nodes the entries are row multipliers.
+Use the common constraints in the order above, taking the lower bound
+for \(z\) first. For \(h\le10\), on each side in turn, \(X\) before
+\(Y\), append
+the two bounds in \eqref{d:proper} in the order displayed and then
+the finite sum bound. Where applicable append the second and then
+the first bound of \eqref{d:insert} after substitution. For the
+exceptional shape append the three extra bounds on \(G,C,3C\),
+the lower and upper bounds on \(32z\), then \(32M\ge iV\).
+
+Orient every row to be nonnegative. At each terminal box the certificate
+supplies nonnegative integer weights on the rows. Adding the weighted
+rows gives a strictly negative coefficient on every one of the nine
+unknowns, impossible by normalization. The exact rational check in
+\texttt{verify/check.py} and its replay in \texttt{verify/replay.py}
+cover 54 initial boxes and \(6{,}309\) terminal boxes, comprising
+433 for \(h\ge11\), \(4{,}747\) for \(5\le h\le10\), and
+\(1{,}129\) for \(2\le h\le4\). In particular no box needs to be
+discarded on numerical grounds. This concludes the exclusion of
+\(h\ge2\).
+
+It follows that \(h=1\). There are precisely two minima \(b,a\), with
+\(a=w\), and the majority order starts \(b,a\). We next exclude
+the possibility that two additional points become available after \(b\).
+
+\subsection{The two-minimum fork}\label{d:fork}
+
+For the analogous configuration under strict majorities,
+Fathi~\cite[Theorem~31.7 and Corollaries~31.8 and~31.15]{Fathi2026}
+restricts the next minimal layers. We work directly from the first
+four marked points.
+
+\begin{lemma}\label{d:forklemma}
+Under the weak balance hypothesis \(\delta(P)\le1/3\), if the only
+minima are \(b,a\) and the majority order starts \(b,a\), there cannot
+be two distinct points \(x,y\) with \(D(x)=D(y)=\{b\}\).
+\end{lemma}
+\begin{proof}
+Suppose there are such points, naming them so \(x\) beats \(y\).
+Start with \(L=(b)\) and \(C=\min(P-L)\), listed in relative
+majority order. Width gives \(C=(a,x,y)\). The third point of the
+full majority order need not be specified.
+
+At every node, \(L\) is an initial segment of the majority order,
+\(C\) is the ordered list of minimal points of \(P-L\), and the
+full predecessor sets on the marked ideal \(D=L\cup C\) are known.
+We identify lists with their sets when taking unions or deleting
+points. Reading the two lists consecutively gives the restriction of
+the majority order to \(D\), even though unmarked points can
+intervene after \(L\) in the full majority order. The tree uses the
+following three operations.
+
+\paragraph{Advance one point.}
+The first majority point outside \(L\) is the first point \(g\) of \(C\).
+Append \(g\) to \(L\). The retained points \(C-\{g\}\) stay minimal.
+Enumerate each possible number of newly minimal points from zero up
+to the remaining capacity in a list of size three. Label the new points
+in relative majority order. For each, enumerate every ideal of the
+enlarged \(L\) containing \(g\) as its predecessor set. This is
+necessary because the point was unavailable before removing \(g\)
+and is available now. Interleave new and retained lists in every way
+preserving their two orders. Thus every legal continuation occurs.
+Advances are used only when \(C\) has two or three points, so the
+new list is nonempty.
+
+\paragraph{Use a greatest element.}
+Suppose \(|C|=3\), with first point \(g\), and \(D(g)=L\).
+Suppose for each \(s\in C-\{g\}\) there is \(r\in L\) with
+\(D(s)\subseteq D(r)\). Take \(s\) to be the earlier of these two
+points and let \(S\) be the full majority segment preceding it.
+Each point of \(S-L\) is incomparable with both remaining points
+of \(C-\{g\}\), since both are later and all their predecessors
+belong to \(L\). Width forces \(S-L\) to be a chain. Its least point
+is \(g\), above all of \(L\), so \(S\) has a greatest element.
+In every extension of \(S\), both \(r\) and \(g\) occur after
+all of \(D(s)\). Thus \(H\ge2\) for the pivot \(s\), contradicting
+Lemma~\ref{d:greatest}.
+
+\paragraph{Apply a quadratic certificate.}
+We use the first-exit decomposition of specified-prefix
+probabilities~\cite[Lemma~30.1]{Fathi2026}. For each ideal \(I\)
+of \(D\) use \(I+j=I\cup\{j\}\) and put
+\[
+ F_I=\frac{e(P-I)}{e(P)},\qquad
+ E_I=F_I-\sum_{j\in\min(D-I)}F_{I+j}.
+\]
+Here \(F_I\) is the probability of any fixed legal ordering of \(I\)
+as prefix. The variable \(E_I\) is its mass followed by a point
+outside \(D\), counting termination as outside when \(I=D=P\).
+In particular the probability of exiting just after the set \(I\)
+in any internal order is \(e(I)E_I\).
+Each exterior point lies above some member of \(C\), so \(E_I=0\)
+if \(I\cap C=\varnothing\). Also set \(E_I=0\) if some ideal
+\(J\supseteq I\) of \(D\) has three available marked choices.
+Any exterior point available after \(I\) would remain available
+after \(J\), contradicting width. Neither rule removes \(E_D\).
+Call the ideals surviving both tests active.
+By backward substitution each \(F_I\) is linear in the remaining
+variables \(E_I\). Write \(N=F_\varnothing=1\).
+
+For distinct available marked choices \(j,k\) at \(I\), and for any
+available marked choice \(j\) in the second bound, deletion gives
+\begin{equation}\label{d:fish}
+ F_I F_{I+j+k}\ge F_{I+j}F_{I+k},
+ \qquad F_I E_{I+j}\ge E_I F_{I+j}.
+\end{equation}
+For the second inequality sum over the currently available exterior
+choices, all of which stay available after \(j\). Further choices
+only increase the exit probability.
+
+For every incomparable marked pair \(s,t\) with \(s\) beating \(t\),
+count minority histories in which \(t\) appears before the first
+exterior point. This gives
+\[
+ A_{st}=\sum_{\substack{I:\ s\notin I\\ t\in\min(D-I)}} e(I)F_{I+t},
+ \qquad R_{st}=N-3A_{st}\ge0 .
+\]
+Let \(\mathcal J\) collect the remaining possible exit ideals \(I\)
+missing both \(s,t\) with \(D(t)\subseteq I\cup D(s)\).
+Take \(\mathcal K=\mathcal J\) when nonempty and also each singleton
+subfamily of \(\mathcal J\). Then
+\begin{equation}\label{d:wait}
+ H'=D(s)\cup\bigcap_{I\in\mathcal K} I,\qquad
+ R_{st}F_{H'}\ \ge\ 3F_{H'+t}\sum_{I\in\mathcal K} e(I)E_I .
+\end{equation}
+Indeed, after the exterior step wait until all predecessors of \(s\)
+have appeared, stopping immediately if already present. If \(t\)
+has appeared then it preceded \(s\). Otherwise \(s\) is still absent,
+\(t\) is available and the deleted set contains \(H'\). Since
+\(D(t)\subseteq H'\), the next probability of \(t\) is at least
+\(F_{H'+t}/F_{H'}\) by deletion. This applies to every stopped history
+by uniformity of its suffix. The histories from these exits are disjoint
+from those contributing to \(A_{st}\), proving \eqref{d:wait}.
+
+\paragraph{Verification.}
+At each quadratic leaf the rows are \eqref{d:fish}, \eqref{d:wait}
+and the nonnegative products \(R_{st}R_{ij}\) and \(R_{st}E_I\).
+The supplied nonnegative integer combination has all coefficients
+nonpositive after collecting like monomials, with a strictly negative
+coefficient of \(E_D^2\). This is impossible since \(E_I\ge0\)
+and \(E_D=F_D=e(P-D)/e(P)>0\).
+The tree in \texttt{verify/adaptive\_weights.json} specifies every
+operation. The exact checks generate every required child, check the
+greatest-element hypotheses, and evaluate the quadratic combinations.
+There are 55 advances, 10 applications of Lemma~\ref{d:greatest}
+and 354 quadratic leaves. This exhausts the fork.
+\end{proof}
+
+\paragraph{Reading the tree.}
+The letter \texttt{G} denotes a greatest-element case, an
+\texttt{advance} list gives all children, and a polynomial leaf
+lists zero-based row indices paired with weights. Use the same
+advance order and depth-first ideal order as in the gold tree,
+starting with the insertion order \(b,a,x,y\).
+For incomparable pairs in lexicographic order of positions in
+\(LC\), record \(R_{st}\) and append \eqref{d:wait} first for
+the full eligible family when nonempty, then for each singleton
+in ideal order if the family has size at least two. Next, for
+each ideal, append the first bound in \eqref{d:fish} for each
+unordered pair of available choices in insertion order, then,
+if the ideal is active, the second bound for each choice in that
+order. Finally list the \(R_{st}\)'s followed by the active \(E_I\)'s
+and append products for index pairs \(i\le j\) in lexicographic
+order with the first factor an \(R_{st}\).
+
+\begin{proof}[Proof of Theorem~\ref{d:main}]
+Suppose \(\delta(P)<1/3\). After deleting unique minima as above,
+the majority order begins with the two minima \(b,a\). Write
+\([v]\) for the probability of starting with a word \(v\).
+Then \([b]=\PP(b\bef a)>2/3\), whereas
+\([ba]=[ab]\le[a]<1/3\), by exchanging the first two points.
+By Lemma~\ref{d:forklemma}, after \(b\) there is at most one
+alternative \(x\) to \(a\). If it exists then
+\([bx]\le\PP(x\bef a)<1/3\), since \(a\) beats \(x\).
+In either case \([b]<2/3\), a contradiction.
+\end{proof}
+
+\section{Equality and the three-point block}\label{e:equality}
+
+Let \(E\) be the three-point order consisting of \(b<x\) and an isolated
+point \(a\). In an ordinal sum, every point of an earlier summand is below
+every point of each later summand. We extend the width-two classification
+of Aigner~\cite{Aigner1985}, also discussed by Sah~\cite{Sah2021}.
+
+\begin{theorem}\label{e:main}
+For a finite poset \(P\) of width at most three, \(\delta(P)\le1/3\)
+if and only if \(P\) is an ordinal sum of singletons and copies of \(E\).
+In particular every finite poset of width exactly three has
+\(\delta(P)>1/3\).
+\end{theorem}
+
+\begin{proof}
+Assume \(\delta(P)\le1/3\) and induct on the number of points, allowing
+the empty sum. A unique minimum splits off as a singleton, with no change
+to probabilities on the rest. Otherwise, for nonempty \(P\), the
+weak inequalities used throughout Sections~\ref{d:two}
+and~\ref{d:linear} show that there are two minima and the majority order
+starts with them, say \(b,a\).
+
+\paragraph{Three equally likely beginnings.}
+By Lemma~\ref{d:forklemma}, after \(b\) there is at most one choice
+besides \(a\). Since \([b]\ge2/3\) and \([ba]=[ab]\le[a]\le1/3\),
+there is exactly one, say \(x\). We have \(D(x)=\{b\}\).
+As \(a\) beats \(x\),
+\[
+ 2/3\le[b]=[ba]+[bx]\le[a]+\PP(x\bef a)\le 1/3+1/3.
+\]
+Thus \([ab]=[ba]=[bx]=1/3\) and \([a]=[ab]\).
+Every legal prefix has positive probability. Consequently \(b\)
+is the unique minimum after deleting \(a\) and is below every point
+other than \(a,b\).
+
+The majority order begins \(b,a,x\). Indeed, each remaining point
+\(y\) lies above \(x\) or \(a\), the minima after deleting \(b\).
+If \(a<y\), then \(y\bef x\) can occur only on the starts \(ab,ba\),
+and the legal prefix \(bax\) has positive probability. Thus
+\(\PP(y\bef x)<2/3\), so \(x\) beats \(y\). If \(x<y\) this
+conclusion is automatic.
+
+\paragraph{Splitting off a block.}
+Put \(R=P-\{b,a,x\}\), \(M=e(R)\). Equal prefix probabilities give
+\[
+ e(P-\{b,a\})=e(P-\{b,x\})\ge M .
+\]
+On the left, choosing \(x\) next accounts for \(M\) extensions.
+The excess is positive precisely when some point has predecessor
+set \(\{b,a\}\). On the right the analogous choice is \(a\), and
+the excess is positive precisely when some point has predecessor
+set \(\{b,x\}\). Indeed each minimum of \(R\) has predecessor set
+one of
+\[
+ \{b,a\},\qquad \{b,x\},\qquad \{b,a,x\},
+\]
+since it lies above \(b\) and at least one of \(a,x\).
+If both counts equal \(M\), all minima of \(R\) lie above the
+three-point block and \(P=E\oplus R\).
+
+\paragraph{Excluding positive excess.}
+Otherwise both of the first two predecessor types occur.
+List the minima of \(R\) in relative majority order, recording their
+types. Width permits two or three entries. There are two words of
+length two and \(3^3-2\cdot2^3+1=12\) of length three containing both
+required types. For each of these 14 roots start the tree procedure
+of Section~\ref{d:fork} with \(L=(b,a,x)\) and \(C=\min R\).
+Here \(L\) is a majority initial segment and every exterior point is
+above a member of \(C\). Thus the support rules, the enumeration of
+advances and the inequalities \eqref{d:fish} and \eqref{d:wait}
+apply unchanged. No equality of prefix probabilities is needed in
+the trees themselves.
+
+The certificates in \texttt{equality/weights.json} give 81 quadratic
+leaves, 11 advances and two applications of Lemma~\ref{d:greatest}.
+Use the tree ordering of Section~\ref{d:fork}, inserting labels
+\(b,a,x\) followed by \(u,v\) or \(u,v,q\), with the shorter
+lists first and words lexicographic in the displayed type order.
+The driver \texttt{equality/check.py} enumerates the roots both by
+filtering words and by permuting the required pair with an optional
+third entry. The two checks use the same data. One collects coefficients
+directly. The other evaluates each quadratic at unit vectors and
+their pairwise sums, recovering the mixed coefficients by subtraction.
+All roots are excluded, so \(P=E\oplus R\).
+
+Linear extensions of an ordinal sum concatenate independently, hence
+the probabilities within \(R\) are unchanged and induction applies.
+Conversely, \(E\) has three extensions, splitting each incomparable
+pair one against two. Comparisons between blocks are forced.
+Thus a sum containing \(E\) has balance \(1/3\), and a sum of
+singletons has balance zero. Every such sum has width at most two.
+\end{proof}
+
+The strict inequality for width three is pointwise. The argument gives
+no uniform positive gap above one third. In each nonchain attaining
+equality, the two comparisons from the example in Section~\ref{intro}
+can be made inside any one copy of \(E\). Every local extension has
+the same number of completions outside that block, so the same two
+comparisons give a gold partition of the entire order.
+
+\Needspace{16\baselineskip}
+\subsection{An example of width exactly three}\label{example}
+Olson and Sagan~\cite[\S6]{OlsonSagan2018} discuss the value
+\(14/39\) for small posets of width greater than two. A smaller
+value is attained by the ten-point example \(W_{10}\) recorded in
+the \texttt{wustep/maths} project~\cite{W10}. Take the transitive
+closure of the following covers, with the first entry below the second.
+\[
+\begin{array}{llllll}
+(0,2)&(0,3)&(1,4)&(2,4)&(1,5)&(3,5)\\
+(4,6)&(6,7)&(3,8)&(6,8)&(5,9)&(7,9)
+\end{array}
+\]
+The chains \((0,2,4,6,7,9)\), \((3,5)\) and \((1,8)\) cover the
+order, and \(\{1,2,3\}\) is an antichain. Of the
+\(10!/(6!\,2!\,2!)=1{,}260\) shuffles preserving these chains,
+187 obey all the covers. The smaller counts for incomparable pairs,
+grouped by first label and ordered by increasing second label, are
+\[
+\begin{array}{c|rrrrrrrr}
+\text{first label}&0&1&2&3&4&5&7&8\\ \hline
+\text{smaller counts}&53&64,45&65,9&66,33&33,65&66,9,45&64&53
+\end{array}
+\]
+Thus \(\delta(W_{10})=66/187=6/17\). A gold partition uses the
+questions \(3\bef4\) and \(2\bef3\). The counts with answers
+ordered no, yes along both axes are
+\[
+ \begin{pmatrix}0&66\\65&56\end{pmatrix}.
+\]
+The row totals plus their largest entries are 132 and 186.
+This calculation bounds any universal width-three improvement over
+one third by \(6/17-1/3=1/51\).
+
+\section{Verification and reproducibility}\label{verification}
+The mathematical reductions specify necessary inequalities for an
+obstruction. Numerical search can suggest how to combine them, but a
+certificate proves the required contradiction by exact arithmetic.
+In particular, feasibility tolerances play no role. The following
+table identifies the certificates relative to the verification archive.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Part of proof & Certificate & Weighted leaves\\
+\midrule
+Gold, longer starts & \texttt{related/gold/gold\_weights.json} & 24\\
+Gold, fork & \texttt{related/gold/fork\_weights.json} & 417\\
+Direct, linear & \texttt{verify/weights.json} & 6,309\\
+Direct, fork & \texttt{verify/adaptive\_weights.json} & 354\\
+Equality & \texttt{equality/weights.json} & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts exclude the 183 gold census leaves and the twelve
+greatest-element leaves in the direct and equality trees. The case
+trees in the files direct the order of verification. The programs
+generate the required branches from the mathematical rules and
+demand a certificate or a valid exclusion for every branch.
+
+\paragraph{Reproduction.}
+Download \texttt{width-three-v1.0.0.zip} from the
+\href{https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0}{versioned verification archive}
+\cite{Archive}. Extract it and run the following command in the
+extracted directory on a system with a POSIX shell, \texttt{sha256sum},
+\texttt{diff} and Python 3.11 or later.
+\begin{verbatim}
+sh reproduce-width-three.sh
+\end{verbatim}
+The script checks the file digests, runs both implementations for
+each group above, reproduces Section~\ref{example}, and compares
+the output with \texttt{width-three-verified.txt}. Python uses only
+its standard library. An alternative to the shell driver is to run
+each of the following commands in order.
+\begin{verbatim}
+python3 -I -S -B equality/check.py
+python3 -I -S -B related/gold/check.py
+python3 -I -S -B related/gold/replay.py
+python3 -I -S -B related/w10.py
+\end{verbatim}
+The first command includes the direct proof. The second and third
+each regenerate the delayed-pivot censuses. Keep assertions enabled.
+
+\paragraph{Additional checks.}
+Running \texttt{sh reproduce-width-three.sh --audit} also requires
+a C++17 compiler supporting 128-bit integers. The tests reconstruct
+the initial parameter boxes, enumerate children by a separate method,
+compare the five sets of surviving words and check that deleting a
+required branch is detected. They also test the counting arguments on
+small orders. Among \(2{,}902{,}130\) naturally labelled orders of
+sizes two through eight, \(704{,}566\) have width at most three.
+We tested event counts in \(9{,}243{,}733\) greatest-element cases
+and \(7{,}805{,}814\) oriented two-maximum cases. The waiting bound
+was checked in \(3{,}255{,}110\) instances on three through six
+points. In \(731{,}359\) seven-point checks of the first inequality
+of \eqref{g:cutoffeq}, equality occurred \(57{,}227\) times.
+This illustrates the need for the weak inequality before applying
+the strict lower bound. Natural labellings can include isomorphic
+copies. None of these finite samples is used to extrapolate to
+arbitrary size.
+
+\paragraph{Scope of verification.}
+The two implementations consume the same weights and implement the
+same mathematical reductions. Agreement tests the encodings and
+arithmetic. The proofs that the inequalities apply to arbitrary
+posets, that the cases are exhaustive, and that the programs implement
+those arguments remain subject to mathematical review. There is no
+proof-assistant formalization.
+
+\section*{Contribution and use of artificial intelligence}
+Christopher D. Long selected the problems, directed the investigation
+and requested the audits and publication. OpenAI Codex developed
+the mathematical arguments, wrote the verification programs, prepared
+and checked the certificates, searched the literature and drafted
+the manuscript. The text is primarily AI-generated. The internal
+reviews were performed by AI systems. The contributor reports that
+no part of the mathematical contribution has been checked and understood
+by a human at submission. The exact computations and the AI reviews
+do not constitute human peer review.
+
+\clearpage
+\begingroup
+\normalsize
+\newcommand{\refdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\refarxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\begin{thebibliography}{99}
+
+\raggedright
+\setlength{\itemsep}{6pt plus 1pt minus 1pt}
+
+\bibitem{Aigner1985}
+M.~Aigner.
+A note on merging.
+\emph{Order} \textbf{2} (1985), 257--264.
+\refdoi{10.1007/BF00333131}.
+
+\bibitem{ACPP2026}
+M.~Aires, S.~H.~Chan, I.~Pak, and G.~Panova.
+Breaking the infinite barrier in the \(1/3\)--\(2/3\) conjecture.
+Preprint, 2026. \refarxiv{2609.30888v2}.
+
+\bibitem{BFT1995}
+G.~R.~Brightwell, S.~Felsner, and W.~T.~Trotter.
+Balancing pairs and the cross product conjecture.
+\emph{Order} \textbf{12} (1995), 327--349.
+\refdoi{10.1007/BF01110378}.
+
+\bibitem{Eriksson2026}
+L.~Eriksson.
+Breaking the \(3/10\) barrier for Kislitsyn's \(1/3\)--\(2/3\) conjecture
+in width \(3\) via infinite-chain MTP\(2\) geometric decay and
+swap-coupling conservation.
+Working paper, 8 December 2026.
+\href{https://airr.science/papers/ARR-2026-4FQQYZNT938TNSXG/versions/v1/}%
+{AIRR.SCIENCE, ARR-2026-4FQQYZNT938TNSXG, v1}.
+
+\bibitem{Fathi2026}
+K.~Fathi.
+Gold certificates and balanced pairs: selection, conditional inequalities,
+and the one-third--two-thirds conjecture.
+Preprint, 18 November 2026. Zenodo, version 23, 19 November 2026.
+\refdoi{10.5281/zenodo.24357683}.
+Citations refer to \href{https://zenodo.org/records/24357683/files/Shared_Charges_and_Balanced_Pairs.pdf}%
+{\nolinkurl{Shared_Charges_and_Balanced_Pairs.pdf}}.
+
+\bibitem{Fishburn1984}
+P.~C.~Fishburn.
+A correlational inequality for linear extensions of a poset.
+\emph{Order} \textbf{1} (1984), 127--137.
+\refdoi{10.1007/BF00565648}.
+
+\bibitem{FKG1971}
+C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre.
+Correlation inequalities on some partially ordered sets.
+\emph{Communications in Mathematical Physics} \textbf{22} (1971), 89--103.
+\refdoi{10.1007/BF01651330}.
+
+\bibitem{Fredman1976}
+M.~L.~Fredman.
+How good is the information theory bound in sorting?
+\emph{Theoretical Computer Science} \textbf{1} (1976), 355--361.
+\refdoi{10.1016/0304-3975(76)90078-5}.
+
+\bibitem{Gupta2026}
+A.~Gupta.
+Balance constants, majority cycles, and the Gold Partition Conjecture
+through fourteen elements.
+Preprint, 2026. \refarxiv{2607.23926v2}.
+
+\bibitem{Kislitsyn1968}
+S.~S.~Kislitsyn.
+A finite partially ordered set and its corresponding set of permutations.
+\emph{Matematicheskie Zametki} \textbf{4} (1968), 511--518 (Russian).
+English translation, \emph{Mathematical Notes} \textbf{4} (1968), 798--801.
+\refdoi{10.1007/BF01111312}.
+
+\bibitem{Linial1984}
+N.~Linial.
+The information-theoretic bound is good for merging.
+\emph{SIAM Journal on Computing} \textbf{13} (1984), 795--801.
+\refdoi{10.1137/0213049}.
+
+\bibitem{Archive}
+C.~D.~Long.
+Gold partitions and balanced comparisons in partially ordered sets of width three.
+Verification programs and certificates, version 1.0.0, 8 December 2026.
+\href{https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0}%
+{GitHub release \texttt{width-three-v1.0.0}}.
+
+\bibitem{Malek2026}
+A.~K.~Malek.
+Balanced pairs in two-arm poset branches: finite cutoffs and weighted rank pooling.
+Preprint, Zenodo, version 2, 2 December 2026.
+\refdoi{10.5281/zenodo.24741704}.
+
+\bibitem{OlsonSagan2018}
+E.~J.~Olson and B.~E.~Sagan.
+On the \(1/3\)--\(2/3\) conjecture.
+\emph{Order} \textbf{35} (2018), 581--596.
+\refdoi{10.1007/s11083-017-9450-3}.
+
+\bibitem{Peczarski2006}
+M.~Peczarski.
+The Gold Partition Conjecture.
+\emph{Order} \textbf{23} (2006), 89--95.
+\refdoi{10.1007/s11083-006-9033-1}.
+
+\bibitem{Peczarski2008}
+M.~Peczarski.
+The Gold Partition Conjecture for \(6\)-thin posets.
+\emph{Order} \textbf{25} (2008), 91--103.
+\refdoi{10.1007/s11083-008-9081-9}.
+
+\bibitem{Peczarski2017}
+M.~Peczarski.
+Comments on the Golden Partition Conjecture.
+\emph{Contributions to Discrete Mathematics} \textbf{12}, no.~1 (2017), 106--109.
+\refdoi{10.55016/ojs/cdm.v12i1.62349}.
+
+\bibitem{Peczarski2019}
+M.~Peczarski.
+The worst balanced partially ordered sets---ladders with broken rungs.
+\emph{Experimental Mathematics} \textbf{28} (2019), 181--184.
+\refdoi{10.1080/10586458.2017.1368050}.
+
+\bibitem{Sah2021}
+A.~Sah.
+Improving the \(1/3\)--\(2/3\) conjecture for width two posets.
+\emph{Combinatorica} \textbf{41} (2021), 99--126.
+\refdoi{10.1007/s00493-020-4091-3}.
+
+\bibitem{Shepp1982}
+L.~A.~Shepp.
+The XYZ conjecture and the FKG inequality.
+\emph{The Annals of Probability} \textbf{10} (1982), 824--827.
+\refdoi{10.1214/aop/1176993791}.
+
+\bibitem{Stanley1986}
+R.~P.~Stanley.
+Two poset polytopes.
+\emph{Discrete \& Computational Geometry} \textbf{1} (1986), 9--23.
+\refdoi{10.1007/BF02187680}.
+
+\bibitem{Virtanen2026}
+J.~T.~Virtanen.
+An inclusion coupling of prefix laws and the Chan--Pak rank inequality
+for all finite posets.
+Preprint, 2026. \refarxiv{2610.25227v1}.
+
+\bibitem{W10}
+S.~Wu.
+The \(W_{10}\) example and its verification program.
+\href{https://github.com/wustep/maths/blob/60edbe758b4bb48086255bce0ec3db96e50df93e/problems/one-third-two-thirds/compute/verify_W10.py}%
+{\texttt{verify\_W10.py}} in
+\href{https://github.com/wustep/maths/blob/60edbe758b4bb48086255bce0ec3db96e50df93e/problems/one-third-two-thirds/PROBLEM.md}%
+{\texttt{wustep/maths}}, commit \texttt{60edbe758b4b}, 17 August 2026.
+The project credits the search to SuperGrok CLI.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

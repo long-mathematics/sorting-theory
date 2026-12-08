@@ -1,0 +1,38 @@
+# Gold partitions and balanced comparisons in partially ordered sets of width three
+
+Christopher D. Long · 8 December 2026 · [Paper](gold-width-three.pdf) · [Self-contained pdfLaTeX source](main.tex) · [Reference audit](reference-audit.md) · [Verification release](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0)
+
+**Hexagon status** — Prepared for submission.
+
+## Results and scope
+
+For each finite nonchain of width at most three the paper gives a computer-assisted proof that two comparisons can be fixed before either answer is known. On every possible path, the numbers of linear extensions remaining after the first and second answers sum to at most the initial number. This gives ordinary 1/3–2/3 balance and Peczarski’s sorting bound of at most $\lfloor\log_\varphi e(P)\rfloor$ comparisons, where $\varphi$ is the golden ratio.
+
+A separate proof of ordinary balance treats the weak threshold. Within this width range, equality occurs precisely for ordinal sums of singletons and three-point orders with one relation, including at least one three-point summand. Every poset of width exactly three therefore has balance strictly above one third. The proof gives no uniform positive gap and leaves the arbitrary-width conjectures open.
+
+| Paper | Method | Files |
+| --- | --- | --- |
+| Section 2 | Delay bound, five censuses, 441 polynomial certificates, 183 census exclusions | [Gold](../related/gold/) |
+| Section 3 | Insertion and first-exit counts, 6,309 linear and 354 quadratic certificates | [Direct proof](../verify/) |
+| Section 4 | Equality classification with 81 further quadratic certificates, ten-point example | [Equality](../equality/) · [Example](../related/w10.py) |
+| Section 5 | Scope and reproduction of the computations | [Driver](../reproduce-width-three.sh) · [Expected output](../width-three-verified.txt) · [Additional audit](../audit/) |
+
+The contributor directed the research and reports no human verification and understanding of the mathematical contribution at submission. OpenAI Codex generated the proofs, code and most of the text and performed internal AI reviews. External mathematical review is welcome. No formal proof assistant was used.
+
+## Reproduction
+
+Download the verification ZIP from the release. In the extracted folder run the following commands. The same commands work from the repository’s balanced-comparisons directory.
+
+~~~sh
+sh reproduce-width-three.sh
+sh reproduce-width-three.sh --audit
+~~~
+
+The first command needs Python 3.11 or later with the standard library and standard Unix command-line tools. The second adds a C++17 compiler with 128-bit integer support. [Detailed instructions](verification.txt) cover the individual Python checks. The release contains SHA-256 digests of the payloads, and the verification archive includes its own file manifest.
+
+To build the paper and regenerate the two source archives, run the following commands from this directory at the release tag. The paper contains its bibliography. The Hexagon ZIP contains only the TeX source. The verification ZIP contains the programs, the five certificate files, instructions, checksums and expected transcripts.
+
+~~~sh
+latexmk -norc -pdf -no-shell-escape -halt-on-error main.tex
+python3 -B package.py dist
+~~~
