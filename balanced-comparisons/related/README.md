@@ -9,7 +9,7 @@ Research notes · 8 December 2026
 | Are two comparisons enough for a gold partition? | [Proposed computer-assisted proof for width at most three](gold/README.md), including two exact verifiers. |
 | What does large width buy? | [Audit of Max Aires's proof](aires-audit.md) and [gold partitions and repeated near-half splits](large-degree.md). The latter only requires one point with sufficiently many incomparable partners. |
 
-These are research drafts. The unrestricted $1/3$–$2/3$ conjecture, the general equality classification, Peczarski's proposed gap above $1/3$ and the unrestricted gold partition conjecture are not resolved here.
+These are research drafts. The unrestricted 1/3–2/3 conjecture, the general equality classification, Peczarski's proposed gap above $1/3$ and the unrestricted gold partition conjecture are not resolved here.
 
 ## Reproduction
 
@@ -25,9 +25,9 @@ The [runner](verify.py) uses only the standard library. The [expected transcript
 
 For a uniform linear extension let $\sigma$ be the largest standard deviation of a rank and $\pi$ the greatest number of incomparable partners of one point. With $w$ the width, $\delta$ the balance constant and $U=\max(w,\sigma)$, the strongest proposed estimate is
 
-$$
+```math
 0\le \frac12-\delta(P)\le C(\log U)^{-1/7}
-$$
+```
 
 for sufficiently large $U$. The proof is analytic. The status is a proposed improvement requiring independent review. The exact checks of the width-three result do not verify this estimate.
 
@@ -47,7 +47,7 @@ On labels zero through nine take the transitive closure of these covering relati
 (4,6) (6,7) (3,8) (6,8) (5,9) (7,9)
 ~~~
 
-The three chains $(0,2,4,6,7,9)$, $(3,5)$ and $(1,8)$ cover the poset. The antichain $\{1,2,3\}$ proves width exactly three. Every extension appears once among the $10!/(6!\,2!\,2!)=1260$ order-preserving shuffles of the three chains. Filtering by the covers leaves 187 words. Here are all incomparable pairs, with the numbers of words in each orientation.
+The three chains $(0,2,4,6,7,9)$, $(3,5)$ and $(1,8)$ cover the poset. The antichain $`\{1,2,3\}`$ proves width exactly three. Every extension appears once among the $`10!/(6!\,2!\,2!)=1260`$ order-preserving shuffles of the three chains. Filtering by the covers leaves 187 words. Here are all incomparable pairs, with the numbers of words in each orientation.
 
 | Pair | Forward | Reverse | Pair | Forward | Reverse |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -61,10 +61,10 @@ The three chains $(0,2,4,6,7,9)$, $(3,5)$ and $(1,8)$ cover the poset. The antic
 
 Thus the largest smaller count is $66$, and
 
-$$
+```math
 \delta(W_{10})=\frac{66}{187}=\frac6{17}<\frac{14}{39}
 \quad\text{since}\quad 6\cdot39=234<238=14\cdot17.
-$$
+```
 
 The same example has a gold partition. Compare 3 with 4, then 2 with 3. The 121-word branch splits into 65 and 56, while the 66-word branch stays intact. The worst sum of remaining counts is $121+65=186\le187$. Run `python3 -I -S -B w10.py` here to reproduce [the enumeration](w10.py).
 

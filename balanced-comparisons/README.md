@@ -8,9 +8,9 @@ The 1/3–2/3 conjecture asks for a comparison whose two outcomes each have prob
 
 ## Why this matters for sorting
 
-Suppose the current partial order has $e$ linear extensions. If a balanced pair exists, even the less informative answer leaves at most $2e/3$ possible orders. Adding relations cannot increase width. Thus, if the proposed width-three result holds, we can keep choosing balanced pairs until only one order remains, using at most $\lceil\log_{3/2} e\rceil$ comparisons. This counts comparisons only. Finding a suitable pair may itself require substantial computation.
+Suppose the current partial order has $e$ linear extensions. If a balanced pair exists, even the less informative answer leaves at most $2e/3$ possible orders. Adding relations cannot increase width. Thus, if the proposed width-three result holds, we can keep choosing balanced pairs until only one order remains, using at most $`\lceil\log_{3/2} e\rceil`$ comparisons. This counts comparisons only. Finding a suitable pair may itself require substantial computation.
 
-For example, with three keys and just $a<b$ known, the possible orders are $abc$, $acb$ and $cab$. Comparing $a$ with $c$ gives a two-to-one split. This shows why a universal lower bound on the smaller side cannot exceed one third.
+For example, with three keys and just $`a<b`$ known, the possible orders are $abc$, $acb$ and $cab$. Comparing $a$ with $c$ gives a two-to-one split. This shows why a universal lower bound on the smaller side cannot exceed one third.
 
 ## Reviewing the main argument
 

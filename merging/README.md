@@ -4,9 +4,9 @@ Start with [Knuth’s merging conjecture](merging.pdf). Pages 1–5 give the gro
 
 Let $M(m,n)$ be the minimum worst-case number of comparisons needed to merge two sorted lists of distinct keys. For $1 \le m \le n$, Knuth conjectured that
 
-$$
+```math
 M(m,n+1) \le M(m,n)+1 \le M(m+1,n).
-$$
+```
 
 The right inequality says that adding a key to the shorter list costs at least one extra comparison in the worst case. It implies the left inequality by induction on $m$, using a comparison of the first key of each list. See [the induction in Section 7](proof.txt).
 
@@ -14,18 +14,18 @@ The right inequality says that adding a key to the shorter list costs at least o
 
 The [main argument](merging.pdf) bounds the increase for all $N \ge 2$ and $n \ge 1$ without using the finite computation.
 
-$$
+```math
 M(N,n)-M(N-1,n) > \log_2(1+n/N)-11\log^* N.
-$$
+```
 
 Set $N=m+1$. The two papers give different sufficient conditions for both inequalities.
 
 | Argument | Sufficient condition |
 | --- | --- |
 | [Unequal lengths](preliminary/merging.pdf) | $n \ge 2N^{13/6}$ |
-| [Growth bound](merging.pdf) | $n \ge N\,2^{11\log^* N}$ |
+| [Growth bound](merging.pdf) | $`n \ge N\,2^{11\log^* N}`$ |
 
-Here $\log^* N$ counts base-two logarithms until the value is at most one. Either condition suffices, so one may take the smaller threshold. The first can give the better numerical bound, while the second grows more slowly asymptotically.
+Here $`\log^* N`$ counts base-two logarithms until the value is at most one. Either condition suffices, so one may take the smaller threshold. The first can give the better numerical bound, while the second grows more slowly asymptotically.
 
 ## A bounded computation for unbounded lengths
 
@@ -37,15 +37,15 @@ Of the 581 pairs, 16 required inspecting individual first comparisons. After acc
 
 Suppose the conjecture fails and choose a failure with the smallest $m+n$. The induction above rules out a first failure on the left. Since adding a key cannot reduce the optimal depth, the two depths on the right must coincide. With $N=m+1$, the [argument on page 5](merging.pdf) gives
 
-$$
+```math
 M(N,n)=M(m,n)=M(N,n-1)=d, \qquad M(m,n-1)=d-1, \qquad M(m,n-2)=d-2.
-$$
+```
 
 Combining the finite result, the two sufficient conditions above and [Li, Sun and Zhang’s tape merge theorem](https://arxiv.org/abs/1610.03266) gives the necessary restrictions
 
-$$
+```math
 m \ge 19, \qquad \frac{38N}{25} < n < \min\left(2N^{13/6},\,N\,2^{11\log^* N}\right).
-$$
+```
 
 For example, if a first failure has $m=19$, these bounds leave $31 \le n \le 1318$. They do not establish that any pair in this interval fails.
 

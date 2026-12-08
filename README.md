@@ -34,11 +34,11 @@ The proposed rate is asymptotic. It does not decide whether a one-third split is
 
 Let $M(m,n)$ be the least worst-case number of comparisons needed to merge two sorted lists of distinct keys. For $1 \le m \le n$, Knuth’s conjecture asks whether
 
-$$
+```math
 M(m,n+1) \le M(m,n)+1 \le M(m+1,n).
-$$
+```
 
-The [finite calculation and tail argument](merging/proof.txt) cover both inequalities for $m \le 18$ with no upper bound on $n$. The left inequality also follows for $m=19$. A separate [growth argument](merging/merging.pdf) covers $n \ge m^{1+\varepsilon}$ for each fixed $\varepsilon>0$ and all sufficiently large $m$.
+The [finite calculation and tail argument](merging/proof.txt) cover both inequalities for $m \le 18$ with no upper bound on $n$. The left inequality also follows for $m=19$. A separate [growth argument](merging/merging.pdf) covers $n \ge m^{1+\varepsilon}$ for each fixed $`\varepsilon>0`$ and all sufficiently large $m$.
 
 The [merging guide](merging/README.md) compares the two explicit bounds and distinguishes two ways to add a key to a partially merged state.
 
