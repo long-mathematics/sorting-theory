@@ -62,11 +62,15 @@ For a *first* failure one can impose more. Minimize $`m+n`$ over failures. The [
 
 To refine the public histories, let $`D(P)`$ be the remaining depth after one or more outcomes. To prove $`D(P)\ge g`$, it suffices to show that for **every** available next comparison at least one of its two outcomes has remaining depth at least $`g-1`$. The [child verifier](children.cpp) applies this rule recursively, using the [original cut bounds](../proof.txt) at the leaves. If either outcome of a proposed first comparison has remaining depth at least $`d`$, that comparison cannot start a tree of total depth $`d`$. All of these exclusions are unconditional.
 
-The [certificate](children.txt) records the longer length, the one-based A and B indices, the hypothetical total depth, the number of additional levels searched, and the witnessing branch. Branch 0 means A is greater and branch 1 means A is smaller. A final value of $`-1`$ records that neither branch gave an exclusion at the indicated depth. The [replay](verify_children.py) regenerates the entire unconditional list of root–depth pairs before checking the recorded branches. The memo table uses the complete comparison history key. The dimension and each comparison occupy at most 11 and 12 bits respectively. Nine comparisons fit in two unsigned 64-bit words. Hash collisions are resolved by comparing both words. All verifier assertions are enabled.
+The [certificate](children.txt) records the longer length, the one-based A and B indices, the hypothetical total depth, the number of additional levels searched, and the witnessing branch. Branch 0 means A is greater and branch 1 means A is smaller. A final value of $`-1`$ records that neither branch gave an exclusion at the indicated depth. The [replay](verify_children.py) regenerates the entire unconditional list of root–depth pairs before checking the recorded branches. The memo table uses the complete comparison history key. The dimension and each comparison occupy at most 11 and 12 bits respectively. Fifteen comparisons fit in three unsigned 64-bit words. Redundant outcomes are removed and the surviving comparisons are sorted before lookup. Hash collisions are resolved by comparing all three words. All verifier assertions are enabled.
 
 Separately, a 4-by-12 moving window gives $`M(17,52)\le57`$, improving the earlier upper bound of 58. Substituting it in the conditional upper-bound test eliminates every root at length 54. The [window verifier](windows.cpp) repeats the entire root and depth scan at that length.
 
+The [longer searches](deep.txt) give the tested level and a separate Boolean result for each branch of the remaining first comparison. A zero means that this particular lower-bound recurrence did not exclude the branch at that level. Both outcomes were tested through level 10. At level 11 the smaller-A branch completed, and the greater-A branch was stopped at the research time limit.
+
 **Row-19 result.** The inequality $`M(19,n)+1\le M(20,n)`$ holds for every $`n\ge19`$ except for one unresolved length, $`n=44`$. There the only remaining equality has hypothetical depth 58 and starts by comparing $`A_7`$ with $`B_{15}`$, up to simultaneous reversal. This identifies a necessary condition for equality. It gives no tree of depth 58.
+
+The [second-comparison verifier](seconds.cpp) enumerates every still-undetermined second comparison in the two possible branches of this root. A total depth of 58 leaves at most 56 comparisons after the second query. If either answer at that query has a certified remaining depth of at least 57, the query is excluded. Five second comparisons remain when the seventh A is greater, and six when it is smaller. The [resulting list](seconds.txt) gives the first answer (0 for greater, 1 for less) and the two one-based indices of each surviving second comparison.
 
 | Longer length | Upper bound on $`M(19,n)`$ | Roots after the second rectangle calculation | Roots after the child and window tests |
 | ---: | ---: | ---: | ---: |
@@ -96,8 +100,13 @@ c++ -O3 -std=c++17 plateau.cpp -o /tmp/merge-plateau
 /tmp/merge-plateau > /tmp/merge-plateau.txt
 diff -u plateau.txt /tmp/merge-plateau.txt
 python3 -I -S -B verify_children.py
+c++ -O3 -std=c++17 seconds.cpp -o /tmp/merge-seconds
+/tmp/merge-seconds | diff -u seconds.txt -
 c++ -O3 -std=c++17 windows.cpp -o /tmp/merge-windows
 /tmp/merge-windows | diff -u windows.txt -
+# Optional, longer searches on the remaining first comparison
+c++ -O3 -std=c++17 children.cpp -o /tmp/merge-children
+cut -d " " -f1-6 deep.txt | /tmp/merge-children branch | diff -u deep.txt -
 ~~~
 
 The independent [count test](check_counts.py) enumerates the allowable words of 2,667 small rank intervals and checks both insertion bounds and the alphabetic depth bound. The row-19 inputs and search model follow [Li, Sun and Zhang, Section 7](https://arxiv.org/abs/1610.03266). We found no primary source settling the unrestricted merging conjecture.

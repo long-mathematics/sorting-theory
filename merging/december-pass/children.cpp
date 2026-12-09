@@ -38,13 +38,16 @@ int main(int argc, char** argv) {
         write_candidates(lower);
         return 0;
     }
-    if (argc!=2 || string(argv[1])!="replay") return 2;
+    if (argc!=2) return 2;
+    bool single_branch = string(argv[1])=="branch";
+    if (!single_branch && string(argv[1])!="replay") return 2;
 
     Eval evaluator{lower,{}};
     int n,i,j,d,levels,claimed;
     while (cin>>n>>i>>j>>d>>levels>>claimed) {
         assert(n>=19 && n<=54 && i>=2 && i<20 && j>=1 && j<=n);
-        assert(levels>=1 && levels<=8 && claimed>=-1 && claimed<=1);
+        assert(levels>=1 && levels<=14 && claimed>=-1 && claimed<=1);
+        assert(!single_branch || claimed>=0);
         int excluded_by = -1;
         for (bool less : {false,true}) {
             if (claimed>=0 && claimed!=int(less)) continue;
@@ -55,8 +58,10 @@ int main(int argc, char** argv) {
                 break;
             }
         }
-        cout << n << ' ' << i << ' ' << j << ' ' << d << ' '
-             << levels << ' ' << excluded_by << endl;
+        cout << n << ' ' << i << ' ' << j << ' ' << d << ' ' << levels << ' ';
+        if (single_branch) cout << claimed << ' ' << int(excluded_by==claimed);
+        else cout << excluded_by;
+        cout << endl;
         if (evaluator.cache.size()>2000000) evaluator.cache.clear();
     }
     return cin.eof() ? 0 : 2;

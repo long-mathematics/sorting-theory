@@ -229,21 +229,21 @@ struct Q{int i,j;bool lt;};
 bool implies(Q x,Q y){
  return x.lt==y.lt&&(x.lt?(x.i>=y.i&&x.j<=y.j):(x.i<=y.i&&x.j>=y.j));
 }
-// A dimension digit followed by at most nine base-4096 comparison digits.
+// A dimension digit followed by at most fifteen base-4096 comparison digits.
 // A nonempty constrained rectangle has a nonzero dimension digit. With m<=20
 // and n<64 this digit has 11 bits. Every ordered (direction,i,j) occupies 12.
-// The two-word key holds all 119 bits without relying on hash uniqueness.
+// The three-word key holds all 191 bits without relying on hash uniqueness.
 struct PatternKey{
- uint64_t hi,lo;
- bool operator==(const PatternKey& other) const {return hi==other.hi && lo==other.lo;}
+ uint64_t top,hi,lo;
+ bool operator==(const PatternKey& other) const {return top==other.top && hi==other.hi && lo==other.lo;}
 };
 struct PatternHash{
  size_t operator()(const PatternKey& key) const {
-   return hash<uint64_t>{}(key.lo ^ (key.hi*0x9e3779b97f4a7c15ULL));
+   return hash<uint64_t>{}(key.lo ^ (key.hi*0x9e3779b97f4a7c15ULL) ^ (key.top*0xbf58476d1ce4e5b9ULL));
  }
 };
 struct Pat{
- Q v[9]{};int c=0;
+ Q v[15]{};int c=0;
  bool known(int i,int j)const {
    for(int a=0;a<c;a++)if(implies(v[a],{i,j,v[a].lt}))return true;
    return false;
@@ -251,18 +251,21 @@ struct Pat{
  Pat append(Q q)const{
    Pat p;
    for(int a=0;a<c;a++)if(!implies(q,v[a]))p.v[p.c++]=v[a];
-   assert(p.c<9);p.v[p.c++]=q;
-   // The cache key records the order of the public constraints.
-   // Different orderings may occupy separate entries.
+   assert(p.c<15);p.v[p.c++]=q;
+   // The resulting game depends only on the remaining constraints.
+   sort(p.v,p.v+p.c,[](const Q& a,const Q& b){
+     return tie(a.lt,a.i,a.j)<tie(b.lt,b.i,b.j);
+   });
    return p;
  }
  PatternKey key(int m,int n)const{
-   assert(m>0 && m<=20 && n>0 && n<64 && c<=9);
-   PatternKey x{0,uint64_t(m*64+n)};
+   assert(m>0 && m<=20 && n>0 && n<64 && c<=15);
+   PatternKey x{0,0,uint64_t(m*64+n)};
    for(int a=0;a<c;a++){
      const Q q = v[a];
      assert(q.i>=0 && q.i<m && q.j>=0 && q.j<n);
      uint64_t digit = uint64_t(q.lt)*2048+q.i*64+q.j;
+     x.top = (x.top<<12) | (x.hi>>52);
      x.hi = (x.hi<<12) | (x.lo>>52);
      x.lo = (x.lo<<12) | digit;
    }
@@ -282,7 +285,7 @@ struct Eval {
        for(int u=0;u<=2;u++)for(int v=0;v<=2;v++)out[u][v]=z.lesser[m*n-1-i*n-j][v][u];
        return out;
     }
-    assert(p.c<=9);
+    assert(p.c<=15);
     auto key=p.key(m,n);
     auto it=cache.find(key);
     if(it!=cache.end())return it->second;
