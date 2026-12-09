@@ -28,7 +28,7 @@ def weight(m, n, edge, bounds):
     return 1 << (left + right)
 
 
-def separator_bound(m, n, bounds):
+def minimum_end(m, n, bounds):
     ends = {(0, 0): 0}
     for i in range(m + 2):
         for j in range(n + 2):
@@ -39,7 +39,7 @@ def separator_bound(m, n, bounds):
                 if edge is not None:
                     end = append_weight(end, weight(m, n, edge, bounds))
                 ends[dest] = min(ends.get(dest, end), end)
-    return (ends[m + 1, n + 1] - 1).bit_length()
+    return ends[m + 1, n + 1]
 
 
 def merge_words(m, n):
@@ -87,7 +87,7 @@ def check_all_cuts(m, n, bounds):
 
     visit((0, 0), [], [])
     assert cuts == comb(m + n + 2, m + 1) - 2
-    assert (best - 1).bit_length() == separator_bound(m, n, bounds)
+    assert best == minimum_end(m, n, bounds)
     return cuts, cuts * len(words)
 
 
@@ -99,7 +99,7 @@ def main():
     cuts = tests = 0
     for m in range(1, 20):
         for n in range(1, 45):
-            bound = separator_bound(m, n, bounds)
+            bound = (minimum_end(m, n, bounds) - 1).bit_length()
             bounds[m, n] = min(m + n - 1, bound)
             assert 1 << bounds[m, n] >= comb(m + n, m)
             if m <= 4 and n <= 4:

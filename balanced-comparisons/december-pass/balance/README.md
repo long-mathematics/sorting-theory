@@ -104,3 +104,5 @@ python3 -I -S -B margins.py
 The distinction between this result and the full balance conjectures remains substantive. For width four and above, the width-three case trees lack the necessary frontier branches. The triangle bound and the bounded-degree reduction apply there, but the proof of existence and the classification at exact equality still require an argument for those frontiers.
 
 A separate [antichain argument](antichain.md) certifies unrestricted-width instances of ordinary balance and gold by two comparisons in a specified antichain, whenever each member has at most one incomparable partner outside it.
+
+At maximum incomparability degree two, the [exact balance spectrum](degree-two.md) gives a sharp gap from one third to three eighths.

@@ -43,6 +43,8 @@ Let $`P`$ consist of a chain and an isolated point, with $`N`$ equiprobable inse
 
 Allowing the second question to depend on the first answer gives a different sharp asymptotic value, $`3/4`$. Along the larger first branch and its larger child, the surviving counts sum to at least $`t_0/2+t_0/4`$. Conversely the [two-round near-half result](../../related/large-degree.md#consecutive-comparisons-on-every-branch) gives two conditional splits with larger side at most $`1/2+\varepsilon`$ throughout the tree when $`\pi(P)`$ is sufficiently large. The worst sum is then at most $`((1/2+\varepsilon)+(1/2+\varepsilon)^2)t_0`$.
 
+There are also arbitrarily large connected orders of degree two for which the optimal ratio is exactly one, even with adaptive choice of the second comparison. [The Fibonacci path calculation](../balance/degree-two.md)
+
 ## A finite reduction for failures of gold
 
 The [pivot-delay lemma in the width-three paper, Lemma 2.5](https://hexagonmath.org/pdf/2612.00793v1) also admits the following extension. It permits any number of predecessors outside a common lower ideal and any width.
