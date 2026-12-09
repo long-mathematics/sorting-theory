@@ -1,0 +1,18 @@
+chains (6,), depth 65, extensions 35905578804006912000, REFUTED
+chains (9,), depth 56, extensions 71241227785728000, REFUTED
+chains (21,), depth 9, extensions 506, REFUTED
+chains (3, 5), depth 65, extensions 35905578804006912000, REFUTED
+chains (4, 5), depth 63, extensions 8976394701001728000, REFUTED
+chains (10, 10), depth 31, extensions 1963217256, REFUTED
+chains (5, 5, 10), depth 39, extensions 494730748512, REFUTED
+blocks  count  residual  undecided
+2 10 1 0
+3 43 1 0
+4 93 1 0
+5 139 2 0
+6 160 1 2
+All proper profiles: {'count': 1146, 'residual': 39, 'undecided': 69}
+Six-block survivor: (1, 2, 5, 5, 5, 5)
+Admissible first queries: [(1, 5, 1, 3), (2, 5, 1, 2), (5, 5, 1, 1), (5, 5, 2, 2), (5, 5, 3, 3)]
+Six-block survivor: (2, 2, 2, 2, 5, 10)
+Admissible first queries: [(2, 2, 1, 1), (2, 5, 1, 2), (2, 10, 1, 3), (2, 10, 1, 4), (5, 10, 1, 2), (5, 10, 2, 4), (5, 10, 3, 5)]

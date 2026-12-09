@@ -104,4 +104,5 @@ for(U l=1;l<(1u<<(s-1));l++)for(U u=(1u<<(s-1));u<(1u<<s);u++){
  }cout<<s<<" "<<cases<<" "<<pinches<<" "<<direct<<" "<<weighted<<" "<<bad<<endl;
  if(bad)return 1;
 }
+return 0;
 }

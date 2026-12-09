@@ -1,0 +1,8 @@
+Delay 0 383694 37770
+Delay 1 347665 19457
+Delay 2 269032 10516
+Delay 3 164429 6308
+Delay 4 66471 3985
+Delay 5 12775 2142
+Quantile pivots 30914
+Uniform insertion: all ordered cuts on 2 through 77 slots passed.

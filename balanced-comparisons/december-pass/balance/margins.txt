@@ -1,0 +1,4 @@
+Linear leaves 6309, minimum normalized margin 1/7200072
+ordinary quadratic leaves 354 greatest leaves 10 max marked size 10 min diagonal margin 7977928508287911/45441695342591645
+equality quadratic leaves 81 greatest leaves 2 max marked size 9 min diagonal margin 2/7
+Max marked size 10 min diagonal margin 7977928508287911/45441695342591645

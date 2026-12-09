@@ -47,14 +47,14 @@ Combining the finite result, the two sufficient conditions above and [Li, Sun an
 m \ge 19, \qquad \frac{38N}{25} < n < \min\left(2N^{13/6},\,N\,2^{11\log^* N}\right).
 ```
 
-For example, if a first failure has $m=19$, these bounds leave $31 \le n \le 1318$. They do not establish that any pair in this interval fails.
+For $m=19$ the December calculation leaves **one possible longer length, 44**. Up to reversing both lists, only the first comparison of the seventh A with the fifteenth B in the larger rectangle remains. The right inequality holds at every other length in this row. The left inequality at shorter length 20 holds for every admissible length, including 44. [Proof, root counts and exact verifiers](december-pass/)
 
 ## Two different extension questions
 
 * **Append a new maximum to one list.** [Extending partially merged lists](structural/structural.pdf) asks whether at least one of the two possible appends increases the optimal depth. The note treats shorter lengths through three and certain terminal blocks. In the page 5 argument, the exceptional comparisons between terminal keys and the last old key of the opposite list are left unspecified. The counterexample on page 4 concerns a stronger condition. The [earlier enumeration](preliminary/results/check.txt) goes through 15 old keys.
 * **Insert a key at an unspecified rank.** The [insertion argument](insertion/argument.txt) gives a different sufficient condition. The [local check](insertion/check.txt) covers 8,205,595 connected states through total length 16. Of 26,273,743 candidate pivots, 11,936 needed an extra comparison at the boundary between the two factors.
 
-Both general extension questions remain open in these notes. Neither is an assumption of the two-list computation above.
+The [December extension theorem](december-pass/) proves growth for insertion at an unspecified rank at all longer lengths when the shorter length is at most three. For larger shorter lengths it gives a sufficient condition on the ratio of lengths, and for a fixed append a condition on the maximum possible trailing run. Both general extension questions remain open. Neither is an assumption of the two-list computation above.
 
 ## Reproduction
 

@@ -9,7 +9,7 @@ Research notes · 8 December 2026 · [Consolidated paper and Hexagon status](../
 | Are two comparisons enough for a gold partition? | [Proposed computer-assisted proof for width at most three](gold/README.md), including two exact verifiers. |
 | What does large width buy? | [Audit of Max Aires's proof](aires-audit.md) and [gold partitions and repeated near-half splits](large-degree.md). The latter only requires one point with sufficiently many incomparable partners. |
 
-These are research drafts. The unrestricted 1/3–2/3 conjecture, the general equality classification, Peczarski's proposed gap above $1/3$ and the unrestricted gold partition conjecture are not resolved here.
+The [9 December results](../../RESEARCH-2026-12-09.md) include a uniform positive gap at width three and the sharp asymptotic gold constant at large incomparability degree. These are research drafts. The unrestricted 1/3–2/3 conjecture, the general equality classification, Peczarski's proposed gap above $1/3$ and the unrestricted gold partition conjecture are not resolved here.
 
 ## Reproduction
 

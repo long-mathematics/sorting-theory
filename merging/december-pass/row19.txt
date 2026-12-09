@@ -1,0 +1,3 @@
+Analytic input cutoff 191
+Certified rectangle cutoff 99
+Remaining n and number of possible roots up to reversal {39: 3, 40: 60, 42: 27, 44: 17, 46: 11, 48: 8, 50: 3, 54: 9}

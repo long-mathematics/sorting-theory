@@ -1,0 +1,6 @@
+orders 5228
+antichains 1886
+boundary cases 564
+word pairs with both swaps available 134
+triple strategies 6450
+twin cases 1322

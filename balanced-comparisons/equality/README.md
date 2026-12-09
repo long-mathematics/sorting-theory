@@ -6,7 +6,7 @@ For a finite poset $P$, let $p(s,t)$ be the probability that $s$ precedes $t$ in
 
 **Proposed theorem.** For $P$ of width at most three, $\delta(P)\le 1/3$ if and only if $P$ is an ordinal sum of singletons and copies of $E$. Consequently every finite poset of width exactly three has $`\delta(P)>1/3`$.
 
-Aigner proved the equality classification in width two. The argument below uses the counting reductions and certificates of our [width-three draft](../papers/width-three.pdf), Sections 1–6. It gives a strict inequality for each width-three poset. The [ten-point example](../related/README.md) refutes the proposed width-three bound $14/39$. A uniform gap above one third remains open here. [Aigner (1985)](https://doi.org/10.1007/BF00333131) · [Sah, §1](https://arxiv.org/pdf/1811.01500)
+Aigner proved the equality classification in width two. The argument below uses the counting reductions and certificates of our [width-three draft](../papers/width-three.pdf), Sections 1–6. It gives a strict inequality for each width-three poset. The [ten-point example](../related/README.md) refutes the proposed width-three bound $14/39$. The [9 December proof](../december-pass/balance/) obtains a uniform positive gap at width exactly three. The optimal size of the gap remains open. [Aigner (1985)](https://doi.org/10.1007/BF00333131) · [Sah, §1](https://arxiv.org/pdf/1811.01500)
 
 ## 1. Allowing equality in the majority comparisons
 
