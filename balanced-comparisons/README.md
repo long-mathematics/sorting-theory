@@ -2,7 +2,9 @@
 
 [Consolidated paper on gold partitions, balance and equality](manuscript/) · [PDF](manuscript/gold-width-three.pdf) · [Verification release](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0)
 
-**Hexagon status** — Submitted 8 December 2026 as `hexagon:2612.00793v1`. Under moderation. No public version has been confirmed.
+**Hexagon published version 1 on 8 December 2026.** [Public record and paper](https://hexagonmath.org/2612.00793v1)
+
+The December follow-up gives a [uniform positive gap above one third at width three](december-pass/balance/) and a [sharp two-comparison bound of six sevenths at large incomparability degree](december-pass/gold/).
 
 [Earlier direct proof](papers/width-three.pdf) · [LaTeX source](sources/width-three.tex) · [Verification guide](READ-ME.txt) · [Expected output](verified.txt)
 

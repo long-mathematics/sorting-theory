@@ -1,0 +1,4 @@
+Remaining comparisons 8, counts {'cores': 4, 'costly cores': 3, 'placements': 39}, survivors 0
+Remaining comparisons 9, counts {'cores': 106, 'costly cores': 83, 'placements': 2276}, survivors 2
+singleton gaps, predecessor words, extensions ((6, 6), ((0, 0, 1, 3, 11, 27, 59, 123, 251, 507),), 17)
+singleton gaps, predecessor words, extensions ((6, 6), ((0, 0, 1, 5, 13, 29, 61, 125, 253, 255),), 17)

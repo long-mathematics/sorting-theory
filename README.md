@@ -8,13 +8,13 @@ How much can a single comparison tell us, and how many comparisons does a comple
 | Optimal merging | [Knuth’s merging conjecture](merging/merging.pdf) | Both inequalities for every shorter length up to 18 and for sufficiently unequal lengths. |
 | Sorting 23 distinct elements | [Can 75 comparisons suffice?](sorting23/sorting-23.pdf) | A necessary condition on every candidate and an obstruction to a class of insertion strategies. |
 
-**Research status · 8 December 2026.** These AI-assisted drafts are open for independent review. All three unrestricted questions remain unresolved here. The checks below test specific calculations. The arguments connecting those calculations to comparison trees and partial orders also need mathematical review.
+**Research status · 9 December 2026.** The new research gives a uniform gap above one third for width exactly three, a sharp two-comparison bound at large incomparability degree, new merging bounds and an exact restricted sorting number for 23 keys. The unrestricted conjectures remain open. The notes include proofs, programs, reproduction commands and the scope of each check. [December research and open problems](RESEARCH-2026-12-09.md)
 
 ## Balanced comparisons
 
 Every total order consistent with the comparisons so far is a linear extension. Whenever more than one extension remains, can we compare two elements so that each answer leaves at least a third of the extensions possible?
 
-**Hexagon status** — Submitted 8 December 2026 as `hexagon:2612.00793v1`. Under moderation. No public version has been confirmed.
+**Hexagon published version 1 on 8 December 2026.** [Public record and paper](https://hexagonmath.org/2612.00793v1)
 
 The [consolidated paper](balanced-comparisons/manuscript/) gives both a two-comparison gold partition and a separate proof of ordinary balance for every finite nonchain of width at most three. It rules out equality at width exactly three. See the [versioned certificates and verification programs](https://github.com/long-mathematics/sorting-theory/releases/tag/width-three-v1.0.0) and [reference audit](balanced-comparisons/manuscript/reference-audit.md).
 
@@ -46,7 +46,7 @@ M(m,n+1) \le M(m,n)+1 \le M(m+1,n).
 
 The [finite calculation and tail argument](merging/proof.txt) cover both inequalities for $m \le 18$ with no upper bound on $n$. The left inequality also follows for $m=19$. A separate [growth argument](merging/merging.pdf) covers $n \ge m^{1+\varepsilon}$ for each fixed $`\varepsilon>0`$ and all sufficiently large $m$.
 
-The [merging guide](merging/README.md) compares the two explicit bounds and distinguishes two ways to add a key to a partially merged state.
+The [December merging results](merging/december-pass/) treat insertion after an arbitrary comparison history and further restrict a possible first failure of Knuth’s inequalities. The [merging guide](merging/README.md) compares the two explicit bounds and distinguishes two ways to add a key to a partially merged state.
 
 ## Sorting 23 elements
 
@@ -56,6 +56,8 @@ Counting leaves gives a lower bound of 75 comparisons. Ford–Johnson uses at mo
 * Compare ten disjoint pairs, then sort their winners using only comparisons between winners. Twelve keys now await insertion. No strategy can guarantee 75 comparisons if it first chooses a nonempty proper subset of those keys and fully inserts it before comparing any of the others.
 
 The second argument excludes [all 2,046 subset choices](sorting23/code/check.py). It leaves open strategies that interleave work across all twelve pending elements.
+
+The [December sorting results](sorting23/december-pass/) give an exact optimum of 76 when two to five prescribed blocks must be sorted before the first cross-block comparison. They also give a necessary condition on when the last untouched key enters a comparison in an unrestricted 75-comparison tree.
 
 ## Reproduce the checks
 
@@ -83,4 +85,5 @@ bash sorting23/reproduce.sh
 The algorithm-specific projects maintain their own manuscripts, audit notes, and experiments.
 
 * [Quicksort](https://github.com/long-mathematics/quicksort-conjectures) covers limiting distributions, comparison costs, and pivot selection.
+* [Heapsort](https://github.com/long-mathematics/heapsort-conjectures) covers comparison and move counts in heap construction and heapsort.
 * [Shellsort](https://github.com/long-mathematics/shellsort-conjectures) covers gap sequences and the analysis of individual passes.
