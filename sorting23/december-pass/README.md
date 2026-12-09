@@ -54,7 +54,7 @@ The two six-block profiles allow respectively five and seven types of first merg
  \binom{i-1+t}{t}\binom{a+b-i-t}{b-t}.
 ```
 
-Multiplying each answer probability by the total number of extensions gives the exact leaf count. The verifier prints the surviving types as $`(a,b,i,j)`$. On each profile a direct residual search reached a 180-second limit, and the [two-outcome solver](../code/primary.cpp) reached one million counted calls. Neither bounded search decided the profile.
+Multiplying each answer probability by the total number of extensions gives the exact leaf count. The verifier prints the surviving types as $`(a,b,i,j)`$. On each profile a direct residual search reached a 180-second limit, and the [two-outcome solver](../code/primary.cpp) reached one million counted calls. Both profiles remain undecided. [Commands and search transcripts](six-block-search.txt)
 
 ## Reproduction
 

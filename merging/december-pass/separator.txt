@@ -1,0 +1,5 @@
+Complete cuts on rectangles through 4 by 4: 842
+Cut and merge-word pairs: 30278
+Upper bound from tape and cuts: 2 5 5
+Upper bound from tape and cuts: 7 12 18
+Upper bound from tape and cuts: 19 44 59

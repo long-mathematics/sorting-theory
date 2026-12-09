@@ -60,22 +60,28 @@ For a tighter bound we recompute the previously justified [rectangle lower bound
 
 For a *first* failure one can impose more. Minimize $`m+n`$ over failures. The [plateau identities](../merging.tex) give $`M(20,n-1)=d`$, $`M(19,n-1)=d-1`$ and $`M(19,n-2)=d-2`$ if the first failure has $`m=19`$. Each is tested against its rectangle bounds. For $`k=1,2`$, removing a $`(1,k)`$ block at either end gives a direct product of exact depth $`k+(d-k)`$. A first query comparing keys in different blocks would waste one comparison on this restriction. Any surviving interior query must therefore belong to the larger factor and have conditional worst depth at most $`d-k`$ in it. The verifier checks both outcomes of all four shifted queries. This test uses the minimality assumption. The preceding unconditional exclusions do not require it.
 
-**Row-19 result.** The right inequality holds for $`m=19`$ and every $`n\ge19`$ except for six unresolved lengths. The first rectangle pass leaves eight candidate lengths. The second calculation also proves strict growth at 40 and 42. Its remaining first-comparison counts identify which roots could support equality, up to simultaneous reversal.
+To refine the public histories, let $`D(P)`$ be the remaining depth after one or more outcomes. To prove $`D(P)\ge g`$, it suffices to show that for **every** available next comparison at least one of its two outcomes has remaining depth at least $`g-1`$. The [child verifier](children.cpp) applies this rule recursively, using the [original cut bounds](../proof.txt) at the leaves. If either outcome of a proposed first comparison has remaining depth at least $`d`$, that comparison cannot start a tree of total depth $`d`$. All of these exclusions are unconditional.
 
-| Longer length | Upper bound on $`M(19,n)`$ | Roots left without assuming a first failure | Roots also satisfying the plateau tests |
+The [certificate](children.txt) records the longer length, the one-based A and B indices, the hypothetical total depth, the number of additional levels searched, and the witnessing branch. Branch 0 means A is greater and branch 1 means A is smaller. A final value of $`-1`$ records that neither branch gave an exclusion at the indicated depth. The [replay](verify_children.py) regenerates the entire unconditional list of root–depth pairs before checking the recorded branches. The memo table uses the complete comparison history key. The dimension and each comparison occupy at most 11 and 12 bits respectively. Nine comparisons fit in two unsigned 64-bit words. Hash collisions are resolved by comparing both words. All verifier assertions are enabled.
+
+Separately, a 4-by-12 moving window gives $`M(17,52)\le57`$, improving the earlier upper bound of 58. Substituting it in the conditional upper-bound test eliminates every root at length 54. The [window verifier](windows.cpp) repeats the entire root and depth scan at that length.
+
+**Row-19 result.** The inequality $`M(19,n)+1\le M(20,n)`$ holds for every $`n\ge19`$ except for one unresolved length, $`n=44`$. There the only remaining equality has hypothetical depth 58 and starts by comparing $`A_7`$ with $`B_{15}`$, up to simultaneous reversal. This identifies a necessary condition for equality. It gives no tree of depth 58.
+
+| Longer length | Upper bound on $`M(19,n)`$ | Roots after the second rectangle calculation | Roots after the child and window tests |
 | ---: | ---: | ---: | ---: |
-| 39 | 55 | 3 | 3 |
-| 44 | 58 | 17 | 17 |
-| 46 | 59 | 11 | 11 |
-| 48 | 60 | 8 | 8 |
-| 50 | 61 | 1 | 1 |
-| 54 | 63 | 4 | 4 |
+| 39 | 55 | 3 | 0 |
+| 44 | 58 | 17 | 1 |
+| 46 | 59 | 11 | 0 |
+| 48 | 60 | 8 | 0 |
+| 50 | 61 | 1 | 0 |
+| 54 | 63 | 4 | 0 |
 
-The plateau tests left the same 44 roots. At each of these six lengths the right inequality remains undecided. The [row transcript](row19.txt) and [second-pass counts](plateau.txt) give the intermediate results. The [earlier induction](../proof.txt) already proves the left inequality at $`m=19`$ for every length. At $`m=20`$, compare the two heads. The resulting bound is $`1+\max(M(19,n+1),M(20,n))`$. Using the established left inequality at $`(19,n)`$ and the right inequality there gives the left inequality at $`(20,n)`$ for every $`n\ge20`$ outside these same six lengths.
+The first pass left eight lengths. The second calculation also resolved 40 and 42. Its 44 remaining roots were unchanged by the additional first-failure tests. The [complete rectangle table](rectangles-20x118.txt), [row transcript](row19.txt), [second-pass counts](plateau.txt) and [window transcript](windows.txt) give the intermediate results. The [earlier induction](../proof.txt) already proves the left inequality at $`m=19`$ for every length. At $`m=20`$, comparing the two heads gives $`M(20,n+1)\le1+\max(M(19,n+1),M(20,n))`$. The established left inequality at $`(19,n)`$ and the right inequality there imply the left inequality at $`(20,n)`$ for every $`n\ge20`$ other than 44. At 44 the rectangle table gives $`M(19,45)\le58\le M(20,44)`$ directly. The head comparison therefore proves the left inequality for **every** $`n\ge20`$ at $`m=20`$.
 
 ## Reproduction
 
-Run from this directory with a C++17 compiler, Boost headers and Python 3.11 or later. The three-key calculation uses 32-bit unsigned path masks with total size at most 30. It finished with undefined-behavior checking enabled. The included older insertion driver has no explicit final return when compiled under its alternate name. The new driver never calls that function.
+Run from this directory with a C++17 compiler, Boost headers and Python 3.11 or later. The three-key calculation uses 32-bit unsigned path masks with total size at most 30. It finished with undefined-behavior checking enabled.
 
 ~~~sh
 c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all three.cpp -o /tmp/merge-three
@@ -84,10 +90,14 @@ diff -u three.txt /tmp/merge-three.txt
 python3 -I -S -B check_counts.py
 c++ -O3 -std=c++17 row19.cpp -o /tmp/merge-row19
 /tmp/merge-row19 118 > /tmp/merge-row19.txt
+diff -u rectangles-20x118.txt /tmp/merge-row19.txt
 python3 -I -S -B verify_tail.py /tmp/merge-row19.txt | diff -u row19.txt -
 c++ -O3 -std=c++17 plateau.cpp -o /tmp/merge-plateau
 /tmp/merge-plateau > /tmp/merge-plateau.txt
 diff -u plateau.txt /tmp/merge-plateau.txt
+python3 -I -S -B verify_children.py
+c++ -O3 -std=c++17 windows.cpp -o /tmp/merge-windows
+/tmp/merge-windows | diff -u windows.txt -
 ~~~
 
 The independent [count test](check_counts.py) enumerates the allowable words of 2,667 small rank intervals and checks both insertion bounds and the alphabetic depth bound. The row-19 inputs and search model follow [Li, Sun and Zhang, Section 7](https://arxiv.org/abs/1610.03266). We found no primary source settling the unrestricted merging conjecture.

@@ -47,7 +47,7 @@ Combining the finite result, the two sufficient conditions above and [Li, Sun an
 m \ge 19, \qquad \frac{38N}{25} < n < \min\left(2N^{13/6},\,N\,2^{11\log^* N}\right).
 ```
 
-For $m=19$ the December calculation reduces the possible longer lengths to **39, 44, 46, 48, 50 and 54**. It proves the right inequality at every other length in this row and the left inequality at shorter length 20 for every other admissible length. The six cases remain undecided. [Proof, root counts and exact verifiers](december-pass/)
+For $m=19$ the December calculation leaves **one possible longer length, 44**. Up to reversing both lists, only the first comparison of the seventh A with the fifteenth B in the larger rectangle remains. The right inequality holds at every other length in this row. The left inequality at shorter length 20 holds for every admissible length, including 44. [Proof, root counts and exact verifiers](december-pass/)
 
 ## Two different extension questions
 
