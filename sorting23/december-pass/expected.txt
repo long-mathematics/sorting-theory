@@ -13,4 +13,6 @@ blocks  count  residual  undecided
 6 160 1 2
 All proper profiles: {'count': 1146, 'residual': 39, 'undecided': 69}
 Six-block survivor: (1, 2, 5, 5, 5, 5)
+Admissible first queries: [(1, 5, 1, 3), (2, 5, 1, 2), (5, 5, 1, 1), (5, 5, 2, 2), (5, 5, 3, 3)]
 Six-block survivor: (2, 2, 2, 2, 5, 10)
+Admissible first queries: [(2, 2, 1, 1), (2, 5, 1, 2), (2, 10, 1, 3), (2, 10, 1, 4), (5, 10, 1, 2), (5, 10, 2, 4), (5, 10, 3, 5)]

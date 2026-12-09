@@ -41,6 +41,8 @@ Here $`r\le4/7+a/2`$, and $`r^{1-1/w^2}\le1`$. Thus both questions can use the s
 
 Let $`P`$ consist of a chain and an isolated point, with $`N`$ equiprobable insertion slots. Every informative comparison is a threshold on the slot. A fixed second threshold leaves one branch of the first threshold unsplit. If its mass is $`u`$, the two worst-path costs are bounded below by $`2u`$ and $`3(1-u)/2`$. Their maximum is at least $`6/7`$, the value at $`u=3/7`$. A forced question also satisfies this lower bound. If $`N=7k`$, use cuts after slots $`3k`$ and $`5k`$. They attain $`6/7`$ exactly and $`\pi(P)=7k-1`$ tends to infinity.
 
+Allowing the second question to depend on the first answer gives a different sharp asymptotic value, $`3/4`$. Along the larger first branch and its larger child, the surviving counts sum to at least $`t_0/2+t_0/4`$. Conversely the [two-round near-half result](../../related/large-degree.md#consecutive-comparisons-on-every-branch) gives two conditional splits with larger side at most $`1/2+\varepsilon`$ throughout the tree when $`\pi(P)`$ is sufficiently large. The worst sum is then at most $`((1/2+\varepsilon)+(1/2+\varepsilon)^2)t_0`$.
+
 ## A finite reduction for failures of gold
 
 The [pivot-delay lemma in the width-three paper, Lemma 2.5](https://hexagonmath.org/pdf/2612.00793v1) also admits the following extension. It permits any number of predecessors outside a common lower ideal and any width.

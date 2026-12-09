@@ -47,6 +47,15 @@ The verifier tests all incomparable comparisons up to interchange of isolated si
 
 At six blocks the only surviving profiles are $`(1,2,5,5,5,5)`$ and $`(2,2,2,2,5,10)`$. The all-singleton profile allows every sorting strategy and also survives. These 69 cases are undecided by the tests.
 
+The two six-block profiles allow respectively five and seven types of first merge comparison under the one-step leaf bound, after exchanging identical chains and reversing all chains together. The remaining budgets are 46 and 42. For ranks $`i,j`$ in chains of lengths $`a,b`$, group the interleavings by the number $`t`$ of keys from the second chain before the $`i`$th key of the first. The fraction in which that key precedes the $`j`$th key of the second chain is
+
+```math
+ \frac{1}{\binom{a+b}{a}}\sum_{t=0}^{j-1}
+ \binom{i-1+t}{t}\binom{a+b-i-t}{b-t}.
+```
+
+Multiplying each answer probability by the total number of extensions gives the exact leaf count. The verifier prints the surviving types as $`(a,b,i,j)`$. On each profile a direct residual search reached a 180-second limit, and the [two-outcome solver](../code/primary.cpp) reached one million counted calls. Neither bounded search decided the profile.
+
 ## Reproduction
 
 Run the following from this directory. It compiles the [existing exact verifier](../code/verify.cpp), reruns all seven searches and then enumerates the profiles. Python 3.11 or later and a C++20 compiler with 128-bit unsigned integers suffice. [Driver](check.py) · [Expected output](expected.txt)

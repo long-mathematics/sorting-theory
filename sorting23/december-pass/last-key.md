@@ -26,6 +26,22 @@ Suppose every path leaves at least one key untouched through depth $`d`$. We can
 
 Some reachable $`P`$ must satisfy $`D(P)>r-5`$. Otherwise this simulation would sort 22 arbitrary keys using at most $`d+(r-5)=70`$ comparisons, contrary to $`S(22)=71`$. The fresh-key bound shows that this exceptional order has $`c\le15`$. It follows that $`e(P)\ge8`$. Taking $`d=68`$ would instead require $`23e(P)\le128`$. Thus comparison 68 is a deadline on some path even without a computational search.
 
+### A deadline for any number of keys
+
+The same proof gives a bound for a tree of height $`H`$ sorting $`N+1`$ keys, where $`N\ge1`$. Let $`h=H-S(N)`$, the budget above the optimal cost of sorting $`N`$ keys. If every input has an untouched key after comparison $`d`$, simulation gives a reachable $`N`$-key state $`P`$ with $`D(P)\ge S(N)-d`$. Otherwise the simulated prefix and its optimal continuations would beat $`S(N)`$. The insertion lower bound and $`D(P+\{x\})\le H-d`$ imply $`c\le 2^h-1`$. Combining $`e(P)\ge\max(1,N-c+1)`$ with the leaf bound for the $`N+1`$ insertion slots gives
+
+```math
+ 2^{H-d}\ \ge\ (N+1)\max\{1,N+2-2^h\}.
+```
+
+Consequently some input has every key touched by comparison
+
+```math
+ H+1-\left\lceil\log_2\left((N+1)\max\{1,N+2-2^h\}\right)\right\rceil .
+```
+
+Here a path ending early has necessarily touched every key. For $`N=22`$ and $`H=75`$ the right side is $`76-\lceil\log_2(184)\rceil=68`$.
+
 ## The last two budgets
 
 For $`d=67`$ test each order with $`c\le15`$, $`D(P)>3`$, and $`e(P)\le11`$ for the ability to sort $`P+\{x\}`$ in eight comparisons. For $`d=66`$ the corresponding thresholds are $`D(P)>4`$, $`e(P)\le22`$ and nine comparisons. The first test has zero survivors. The second has exactly the following dual pair. In each case $`P`$ is a six-key chain, followed in ordinal sum by a ten-key component and another six-key chain. Number the component in a linear extension from 0 through 9. Entry $`j`$ in its word encodes the strict predecessors of key $`j`$ as a bitmask, with bit $`i`$ representing key $`i`$.

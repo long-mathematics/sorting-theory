@@ -4,7 +4,8 @@ Run with Python 3.11+, g++ supporting C++20 and 128-bit unsigned integers.
 The verifier compiles into a temporary directory and reads no stored results.
 """
 from collections import Counter
-from math import factorial, prod
+from itertools import combinations
+from math import comb, factorial, prod
 from pathlib import Path
 import re
 import subprocess
@@ -33,6 +34,26 @@ def volume(profile):
 
 def residual_budget(profile):
     return BUDGET - sum(SORT[k] for k in profile)
+
+
+def first_merge_queries(profile):
+    """Ranks are one-based. Identify equivalent queries under reversal and relabelling."""
+    total = volume(profile)
+    cap = 1 << (residual_budget(profile) - 1)
+    admissible = set()
+    for a, b in sorted(set(combinations(profile, 2))):
+        ways = comb(a + b, a)
+        for i in range(1, a + 1):
+            for j in range(1, b + 1):
+                before = sum(comb(i - 1 + t, t) * comb(a + b - i - t, b - t)
+                             for t in range(j))
+                if total * max(before, ways - before) > cap * ways:
+                    continue
+                ranks = [(i, j), (a + 1 - i, b + 1 - j)]
+                if a == b:
+                    ranks += [(y, x) for x, y in ranks]
+                admissible.add((a, b, *min(ranks)))
+    return sorted(admissible)
 
 
 def check_roots():
@@ -80,6 +101,7 @@ def count():
     for p in survivors:
         if len(p) == 6:
             print("Six-block survivor:", p)
+            print("Admissible first queries:", first_merge_queries(p))
 
 
 if __name__ == "__main__":
