@@ -8,7 +8,9 @@ How much can a single comparison tell us, and how many comparisons does a comple
 | Optimal merging | [Knuth’s merging conjecture](merging/merging.pdf) | Both inequalities for every shorter length up to 18 and for sufficiently unequal lengths. |
 | Sorting 23 distinct elements | [Can 75 comparisons suffice?](sorting23/sorting-23.pdf) | A necessary condition on every candidate and an obstruction to a class of insertion strategies. |
 
-**Research status · 9 December 2026.** The new research gives a uniform gap above one third for width exactly three, a sharp two-comparison bound at large incomparability degree, new merging bounds and an exact restricted sorting number for 23 keys. The unrestricted conjectures remain open. The notes include proofs, programs, reproduction commands and the scope of each check. [December research and open problems](RESEARCH-2026-12-09.md)
+**11 December 2026.** A [rank-interval test for gold partitions](balanced-comparisons/insertion-cuts/) extends the chain-insertion criterion from Left to Solve. The note includes a proof, a partial Lean formalization and exact checks on examples from both branches of the reduction.
+
+**9 December 2026.** The research gives a uniform gap above one third for width exactly three, a sharp two-comparison bound at large incomparability degree, new merging bounds and an exact restricted sorting number for 23 keys. The unrestricted conjectures remain open. The notes include proofs, programs, reproduction commands and the scope of each check. [December research and open problems](RESEARCH-2026-12-09.md)
 
 ## Balanced comparisons
 
