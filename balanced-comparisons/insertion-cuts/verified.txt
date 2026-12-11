@@ -1,0 +1,39 @@
+n orders pivots chain cut ratio
+1 1 1 0 0 0
+2 2 4 0 0 0
+3 7 21 3 3 3
+4 40 160 4 4 10
+5 357 1785 5 5 60
+6 4824 28944 272 278 564
+orders checked against direct swaps 407
+n 87 pivot 85
+distinct colors 87 full closures 289
+minimal degrees [1, 5]
+B 9 old 43 threshold 81
+ideals 820 extensions 11795068082176337200000000000
+max swap (4, 9) 342356448497663781/589753404108816860
+compare pivot with (44, 43) worst sum / N 1462852968631133961/1474383510272042150
+n 23 pivot 21
+distinct colors 23 full closures 65
+minimal degrees [1, 5]
+B 9 old 11 threshold 81
+ideals 180 extensions 18613200
+max swap (4, 9) 53965/93066
+minimum 3BM/N 19200/15511
+compare pivot with (12, 11) worst sum / N 44855/46533
+n 91 pivot 89
+distinct colors 91 full closures 309
+minimal degrees [1, 9]
+B 9 old 45 threshold 81
+ideals 884 extensions 660640914920496583600000000000
+max swap (2, 5) 9335134639292387029/16516022873012414590
+compare pivot with (47, 46) worst sum / N 1648679451718419752/1651602287301241459
+n 27 pivot 25
+distinct colors 27 full closures 85
+minimal degrees [1, 9]
+B 9 old 13 threshold 81
+ideals 244 extensions 1193062000
+max swap (2, 5) 1685849/2982655
+minimum 3BM/N 654480/596531
+compare pivot with (15, 14) worst sum / N 592702/596531
+'InsertionCuts.gold_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
