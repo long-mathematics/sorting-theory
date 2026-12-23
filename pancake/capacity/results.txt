@@ -1,0 +1,18 @@
+size 5   eligible 2   positive 0
+size 6   eligible 10   positive 0
+size 7   eligible 68   positive 15
+size 8   eligible 500   positive 43
+size 9   eligible 4174   positive 738
+size 10   eligible 38774   positive 5556
+2 blocks   255652 histories
+3 blocks   613755 histories
+4 blocks   631125 histories
+5 blocks   759375 histories
+verified 2259907 histories with 86864778 cuts
+verified 9 short paths and factor coverage
+verified AMA prices 1 2 1 with signs +-+-
+pair and triple table matches
+1 1 551 551 0 2 2
+1 -1 551 437 0 2 2
+-1 1 437 551 0 2 2
+-1 -1 437 437 0 2 2

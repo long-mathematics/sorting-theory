@@ -7,7 +7,7 @@ How much can a comparison tell us? How many moves does sorting take when the onl
 | Gold partition and 1/3–2/3 conjectures | [Gold partitions and balanced comparisons](balanced-comparisons/manuscript/gold-width-three.pdf) | Computer-assisted proofs through width three and a classification of equality in that range. |
 | Optimal merging | [Knuth’s merging conjecture](merging/merging.pdf) | Both inequalities for every shorter length up to 18 and for sufficiently unequal lengths. |
 | Sorting 23 distinct elements | [Can 75 comparisons suffice?](sorting23/sorting-23.pdf) | A necessary condition on every candidate and an obstruction to a class of insertion strategies. |
-| Pancake sorting | [Prefix reversals and block histories](pancake/) | Sharp bounds for a local proof method through block size 12 and two examples where the order of moves strengthens the bound. The unrestricted constant remains open. |
+| Pancake sorting | [Prefix reversals and block histories](pancake/) | A sharp $13/12$ ceiling for a method that tracks joint histories on overlapping intervals of arbitrary length. The unrestricted constant remains open. |
 
 **11 December 2026.** A [rank-interval test for gold partitions](balanced-comparisons/insertion-cuts/) extends the chain-insertion criterion from Left to Solve. The note includes a proof, a partial Lean formalization and exact checks on examples from both branches of the reduction.
 
@@ -64,7 +64,7 @@ The [December sorting results](sorting23/december-pass/) give an exact optimum o
 
 ## Pancake sorting
 
-A prefix reversal can change several blocks at once. How much can we prove about the total cost by studying each block separately? The [research note](pancake/) checks 4,903,960 blocks and shows where tracking the final orientations loses information. It includes [an audit and reproduction instructions](pancake/AUDIT.md).
+A prefix reversal can change several blocks at once. How much can we prove about the total cost by studying each block separately? The [research note](pancake/) checks 4,903,960 blocks and shows where tracking the final orientations loses information. The [capacity theorem](pancake/capacity/) uses 2,259,907 verified histories to show why keeping longer windows alone cannot overcome one specific loss of information. See the [audit and reproduction instructions](pancake/AUDIT.md).
 
 ## Reproduce the checks
 

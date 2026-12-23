@@ -12,6 +12,8 @@ The lower bound is due to [Daniil Shapko](https://hexagonmath.org/2612.01895v1).
 
 ## Results
 
+* **Overlapping histories of arbitrary length.** The [capacity theorem](capacity/) proves a sharp $13/12$ ceiling for a method that retains a joint history on each run of blocks at baseline charge and starts afresh at each block above baseline. It covers all eligible sizes. An independent program replayed the 2,259,907 finite witnesses.
+
 * **A sharp limit for a block method.** When only the two final boundary signs are shared between adjacent blocks, the optimal coefficient for the relaxation defined below is $15/14$ through size 11 and $13/12$ through size 12. In the latter range Shapko's block $C$ is the unique extremal block. A quantitative estimate also covers arbitrary mixtures of the 4,903,960 eligible blocks.
 * **History constraints give strictly stronger bounds.** In the 30-letter example $D\oplus A\oplus E$, the two pairs admit compatible final signed middle words at unit charge per block. They cannot realize a common trajectory. The total charge is at least four. This improves the lower bound for repeated copies of this particular example by a linear amount over the sign calculation.
 
@@ -140,4 +142,4 @@ For $q$ interior copies of $D,A,E$ with fixed guards the bound becomes $L\ge N+2
 
 ## What remains
 
-A better lower bound needs more than one sixth of an endpoint per letter on average. One concrete target is a family of overlapping windows whose incompatible histories enforce this density after accounting for shared blocks only once. The examples above establish incompatibility but fall short of that density. The upper-bound problem also remains open.
+A better lower bound needs more than one sixth of an endpoint per letter on average. The [overlap calculation](capacity/) accounts for shared charges exactly within its model. The next question is whether a block paying one extra endpoint can still prevent its two neighbors from completing compatible histories. The upper-bound problem also remains open.
