@@ -1,0 +1,16 @@
+positive baselines verified for 75461 distinct rows
+7 15 15 0
+8 43 35 0
+9 738 683 0
+10 5556 4744 773
+11 69107 59561 9016
+ordinary alphabet 74827
+single histories 345
+joint histories 1518
+assembled histories replayed 640
+AAD --+-
+DAA +-+-
+DAA +--+ viable states, terminals, edges, reachable 575 571 2 8 4
+AA goals matching both adjacent pair terminal words 4
+verified price five for D (A+A) D
+size 27: 340783 joint states, no target

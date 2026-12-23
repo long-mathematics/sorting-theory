@@ -76,7 +76,7 @@ bool target(const Word& w,int b) {
     return true;
 }
 
-set<Node> viable(const Word& block) {
+set<Node> viable(const Word& block,int left=0,int right=0) {
     int b=int(block.size())+1;
     vector<Window> one{{1,b}};
     vector<Node> todo{{initial(block),Word(1,0)}},ends;
@@ -84,7 +84,8 @@ set<Node> viable(const Word& block) {
     back[todo.front()];
     for(size_t i=0;i<todo.size();i++) {
         Node u=todo[i];
-        if(target(u.first,b)) ends.push_back(u);
+        if(target(u.first,b) && (!left || u.first[1]*left>0)
+                && (!right || u.first[b]*right>0)) ends.push_back(u);
         successors(u,one,[&](Node v) {
             if(v.second[0]-one[0].potential(v.first)>1) return;
             if(!back.count(v)) todo.push_back(v);
@@ -98,13 +99,15 @@ set<Node> viable(const Word& block) {
     return live;
 }
 
-void check(const Word& mid) {
+void check(const Word& mid,bool daa=false) {
     Word whole;
     vector<Window> windows;
     vector<set<Node>> keep;
     Word d{1,11,3,6,9,4,7,10,5,8,2},e{1,11,5,8,3,6,9,4,7,10,2};
-    for(auto& block:vector<Word>{d,mid,e}) {
-        keep.push_back(viable(block));
+    const int signs[]={1,-1,-1,1};
+    for(auto& block:vector<Word>{d,mid,daa ? mid : e}) {
+        int k=int(keep.size());
+        keep.push_back(daa ? viable(block,signs[k],signs[k+1]) : viable(block));
         int a=int(whole.size());
         for(int x:block) whole.push_back(a+x);
         windows.push_back({a+1,int(whole.size())+1});
@@ -123,10 +126,14 @@ void check(const Word& mid) {
         });
     }
     printf("size %zu: %zu joint states, no target\n",whole.size(),seen.size());
-    if(seen.size()!=(mid.size()==8 ? 370156u : 331784u)) abort();
+    if(seen.size()!=(daa ? 340783u : (mid.size()==8 ? 370156u : 331784u))) abort();
 }
 
-int main() {
+int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--daa") {
+        check({1,4,7,2,5,8,3,6},true);
+        return 0;
+    }
     check({1,4,7,2,5,8,3,6});
     check({1,6,11,4,9,2,7,12,5,10,3,8});
 }
