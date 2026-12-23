@@ -1,0 +1,22 @@
+size 5: 2 blocks, 0 exceptions
+size 6: 10 blocks, 0 exceptions
+size 7: 68 blocks, 0 exceptions
+size 8: 500 blocks, 0 exceptions
+size 9: 4174 blocks, 0 exceptions
+size 10: 38774 blocks, 0 exceptions
+diagonal check needed 1 4 7 2 10 5 8 3 11 6 9
+diagonal check needed 1 4 8 2 6 10 3 7 11 5 9
+size 11: 397584 blocks, 2 exceptions
+diagonal check needed 1 6 11 4 9 2 7 12 5 10 3 8
+diagonal check needed 1 9 3 6 12 4 7 10 2 8 11 5
+size 12: 4462848 blocks, 2 exceptions
+(1, 4, 7, 2, 10, 5, 8, 3, 11, 6, 9) 10534 [('++', 1), ('--', 1)]
+(1, 4, 8, 2, 6, 10, 3, 7, 11, 5, 9) 11484 [('++', 1), ('--', 1)]
+(1, 6, 11, 4, 9, 2, 7, 12, 5, 10, 3, 8) 11758 [('--', 1)]
+(1, 9, 3, 6, 12, 4, 7, 10, 2, 8, 11, 5) 10356 [('++', 1)]
+(1, 5, 7, 3, 6, 4, 2) 3812 [('++', 1), ('+-', 1), ('-+', 1), ('--', 1)]
+special checks passed
+DAE (575, 575, 8, 2, 8, 4)
+DME (549, 549, 2, 0, 2, 2)
+size 30: 370156 joint states, no target
+size 34: 331784 joint states, no target
