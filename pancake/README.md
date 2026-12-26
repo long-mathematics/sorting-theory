@@ -12,6 +12,8 @@ The lower bound is due to [Daniil Shapko](https://hexagonmath.org/2612.01895v1).
 
 ## Results
 
+* **25 December 2026.** [Two ways to process a shared pancake](modes/) closes the remaining 632 cases of the two-surplus test. Its sharp coefficient is $13/12$ on all 75,459 positive-baseline blocks through size eleven together with $M,C$. Without a cap, we prove the same ceiling on three specified alphabets at every length and on the full 75,461-block alphabet through defect 13.
+
 * **Keeping the history at price two.** The [two-surplus theorem](surplus/) raises a 38-letter window’s certified charge from four to five. The resulting method has sharp coefficient $13/12$ on 74,829 specified blocks. On a subset of 65,038, we construct complete joint histories of arbitrary length at unit price per block.
 
 * **Overlapping histories of arbitrary length.** The [capacity theorem](capacity/) proves a sharp $13/12$ ceiling for a method that retains a joint history on each run of blocks at baseline charge and starts afresh at each block above baseline. It covers all eligible sizes. An independent program replayed the 2,259,907 finite witnesses.
@@ -144,4 +146,4 @@ For $q$ interior copies of $D,A,E$ with fixed guards the bound becomes $L\ge N+2
 
 ## What remains
 
-A better lower bound needs more than one sixth of an endpoint per letter on average. The [overlap calculation](capacity/) accounts for shared charges exactly within its model. The [two-surplus calculation](surplus/) shows that a block paying one extra endpoint can prevent its two neighbors from completing compatible histories. A better coefficient in this framework would require a window outside the certified alphabet or a stronger demand. The upper-bound problem also remains open.
+A better lower bound needs more than one sixth of an endpoint per letter on average. The [overlap calculation](capacity/) accounts for shared charges exactly within its model. The [two-surplus calculation](surplus/) shows that a block paying one extra endpoint can prevent its two neighbors from completing compatible histories. On the [expanded alphabet](modes/), an improvement by the uncapped test requires a window of defect at least 14 with at least three surplus endpoints. Theorem 4 further restricts the deletable positions in a shortest such window. The upper-bound problem also remains open.

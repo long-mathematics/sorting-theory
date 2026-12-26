@@ -2,6 +2,10 @@
 
 23 December 2026. This is a self-audit with independent implementations. There has been no external review or proof-assistant verification of these new results.
 
+## Follow-up of 25 December 2026
+
+The [two-mode proof and audit](modes/) distinguish the capped and uncapped recurrences. Two independent enumeration orders agree on 191,257 exceptional lists through defect 11 and 226,585 at defects 12 and 13. The [reader](modes/replay.cpp) checks the shorter histories directly. Adjacent insertions require one positive seam in the remainder. Inserting the first block there leaves both new boundaries positive. Whole-list reflection and the terminal token reversal are also tested after expansion. See the [recorded output](modes/results.txt) and [reproduction commands](modes/#6-audit-and-reproduction).
+
 ## Claims and proof dependencies
 
 1. Theorem 1 of [the note](README.md) is about the explicitly defined relaxation with free end signs, deletion at cost two and disjoint interior blocks of length at most 12. The true sorting distance only has a lower bound from this calculation. Cheap local histories need not lift. Neither a general upper bound on actual distances nor a ceiling for arbitrary potential methods follows.

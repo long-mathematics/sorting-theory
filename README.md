@@ -64,6 +64,8 @@ The [December sorting results](sorting23/december-pass/) give an exact optimum o
 
 ## Pancake sorting
 
+**25 December 2026.** [Two ways to process a shared pancake](pancake/modes/) proves a sharp $13/12$ limit for the two-surplus test on 75,461 blocks. The uncapped theorem covers three specified alphabets at every length. On the full alphabet, a window beating $13/12$ would need defect at least 14.
+
 A prefix reversal can change several blocks at once. How much can we prove about the total cost by studying each block separately? The [research note](pancake/) checks 4,903,960 blocks and shows where tracking the final orientations loses information. The [capacity theorem](pancake/capacity/) uses 2,259,907 verified histories to identify a sharp limit of the method. The [two-surplus theorem](pancake/surplus/) keeps the trajectory of a block that pays an extra endpoint and shows exactly how this can strengthen a lower bound. See the [audit and reproduction instructions](pancake/AUDIT.md).
 
 ## Reproduce the checks

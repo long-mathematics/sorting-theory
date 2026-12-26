@@ -68,6 +68,7 @@ bool free_goal(const Word& block) {
 
 #include <iostream>
 #include <string>
+#ifndef PANCAKE_BASELINE_LIBRARY
 int main() {
     string row;
     int count=0;
@@ -83,3 +84,4 @@ int main() {
     check(count==75461);
     printf("positive baselines verified for %d distinct rows\n",count);
 }
+#endif

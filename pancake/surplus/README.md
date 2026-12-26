@@ -2,6 +2,8 @@
 
 **23 December 2026 · Computer-assisted research note**
 
+**Update, 25 December.** The [two-mode extension](../modes/) includes all 632 omitted blocks in Theorem 5's ceiling. It also proves uncapped results and gives a new restriction on a shortest violation.
+
 What happens when the same block must help two neighbors? We keep the whole joint path through that block, even after it has paid an extra endpoint. We also keep the surviving blocks together after a deletion. Two results follow.
 
 * On a 38-letter window, the charge certified by this calculation rises from four to five. The shared block costs two. Its neighbors can each work with it separately, and even the terminal words in the finer pair graphs are compatible. Their trajectories cannot be synchronized.

@@ -1,0 +1,45 @@
+size 5 eligible 2 positive 0
+size 6 eligible 10 positive 0
+size 7 eligible 68 positive 15
+size 8 eligible 500 positive 43
+size 9 eligible 4174 positive 738
+size 10 eligible 38774 positive 5556
+size 11 eligible 397584 positive 69107
+7 15 15 0
+8 43 35 0
+9 738 683 0
+10 5556 4744 773
+11 69107 59561 9016
+ordinary alphabet 74827
+single histories 345
+joint histories 1518
+uncapped alphabet 0 15 37 718 5401 66569 1
+uncapped alphabet 1 15 37 718 5401 66569 1
+distinct records 444
+two orientations plus C 70764 inequalities 3650
+mixed histories replayed 696
+direct witnesses 323
+exceptions at defects 8 through 11 2 118 4639 186498
+exceptions at defects 12 and 13 24 226561 triples 184 15
+75461 444
+0 1 0
+1 1 0
+2 7 0
+3 23 0
+4 72 0
+5 263 0
+6 448 0
+7 994 0
+8 1553 2
+9 2031 118
+10 2635 4639
+11 2865 186498
+overall 191257
+191257 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+reverse check 12 4529003 24
+reverse check 13 2164207982281137 226561
+Counter({0: 140641, 1: 140641}) 281282
+190934 verified with 7072033 cuts, D=179450 P=11484
+226386 verified with 7660344 cuts, D=279060 P=173712
+stride 3: 3495546 states, masks 0 8 14
+stride 6: 1535306 states, masks 0 8 14
